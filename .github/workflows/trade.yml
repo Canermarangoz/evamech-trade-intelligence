@@ -21,8 +21,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout
+      - name: Checkout latest main (safe for reruns)
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Sync latest upstream before refresh
+        run: git pull --ff-only origin main
       - name: Python
         uses: actions/setup-python@v5
         with:
@@ -41,7 +46,10 @@ jobs:
           git add data/trade.json
           if ! git diff --cached --quiet; then
             git commit -m 'chore: refresh official trade data'
+            git pull --rebase origin main
             git push origin HEAD:main
+          else
+            echo "Snapshot unchanged; no data commit needed."
           fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
