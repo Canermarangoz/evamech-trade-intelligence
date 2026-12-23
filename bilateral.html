@@ -1,0 +1,40 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ülke ve Ticaret Ortakları · Evamech Trade Intelligence</title><link rel="stylesheet" href="./assets/site.css"></head><body>
+<header><div class="head"><div class="brand">EVAMECH<small>TRADE INTELLIGENCE · BILATERAL COMTRADE</small></div><a style="color:#dce8f9" target="_blank" rel="noopener" href="https://github.com/Canermarangoz/evamech-trade-intelligence">GitHub / Kaynak</a></div></header><nav id="global-nav"></nav>
+<main><h1>Hangi ülke hangi ülkeden alıyor?</h1><p class="subtitle">UN Comtrade'in raporlayan ülke ve ticaret ortağına göre HS kodu, yıl, USD değer, miktar ve ortalama birim değer verileri.</p>
+<div class="notice warn"><b>Önemli ayrım:</b> “Almanya Çin'den ithal etti” bir ülke toplamıdır; ithalatçı firmanın Çinli hangi satıcıdan ne fiyata aldığı anlamına gelmez. <b>USD/kg = ticaret değeri / net kg</b> hesaplaması dönem ortalamasıdır, fatura veya adet fiyatı değildir.</div>
+<div class="notice" id="status">UN Comtrade ülke–ortak veri dosyası yükleniyor…</div>
+<section class="panel"><h2>İthalat / ihracat rotası arama</h2><div class="filters">
+<div class="field"><label for="country">Raporlayan ülke</label><select id="country"></select></div>
+<div class="field"><label for="flow">Ticaret yönü</label><select id="flow"><option value="M">İthalat (aldığı ülke)</option><option value="X">İhracat (sattığı ülke)</option></select></div>
+<div class="field"><label for="hs">HS kodu</label><select id="hs"></select></div>
+<div class="field"><label for="partner">Ticaret ortağı</label><select id="partner"></select></div></div>
+<div class="actions"><button class="primary" id="export">Tüm filtrelenmiş rotaları CSV indir</button><button id="reload">Veri dosyasını yeniden oku</button></div></section>
+<div class="cards" style="margin-top:18px"><div class="kpi"><label>Seçili ülkelerin toplam ticaret değeri</label><strong id="total">—</strong></div><div class="kpi"><label>Ticaret rotası satırı</label><strong id="count">—</strong></div><div class="kpi"><label>Yıllık raporlama dönemi</label><strong id="year">—</strong></div></div>
+<section class="panel"><h2>Ticaret ortağı dağılımı <span class="tag blue">USD</span></h2><div id="bars" class="muted">İlk veri yüklenmesi bekleniyor.</div></section>
+<section class="panel"><h2>Ülke–ticaret ortağı veri tablosu</h2><p class="muted">Tabloda ilk 250 kayıt gösterilir; CSV çıktısı filtreyle eşleşen tüm satırları içerir. Ortak isimleri UN Comtrade kaynak dilinde olabilir.</p>
+<div class="tablewrap"><table><thead><tr><th>Raporlayan</th><th>Ortak ülke</th><th>Yıl</th><th>HS kodu</th><th>Yön</th><th>USD değer</th><th>Net kg</th><th>USD/kg*</th><th>Kaynak</th></tr></thead><tbody id="rows"><tr><td colspan="9">Yükleniyor…</td></tr></tbody></table></div></section>
+<section class="panel"><h2>Kaynak, tarih ve güvenilirlik</h2><p>Kaynak: <a href="https://comtrade.un.org/en/api-docs" target="_blank" rel="noopener">UN Comtrade API</a>. Her satırın API sorgu linki bulunur. Sorgu kesintilerinde sistem son doğrulanmış veriyi korur; sorgu eksikliği “sıfır ticaret” anlamına gelmez. Net ağırlığı bulunmayan satırlarda birim değer hesaplanmaz.</p></section></main>
+<div class="footer">EVAMECH · UN Comtrade resmî ülke/ülke toplamları · Şirket ve bireysel sevkiyat kayıtları değildir.</div>
+<script src="./assets/common.js"></script><script>
+'use strict';let data=null,all=[],shown=[];const {$,h,n,usd,json,selectOptions,csv,status,barList}=TI;
+function render(){
+if(!data)return;
+const country=$('country').value,flow=$('flow').value,hs=$('hs').value,partner=$('partner').value;
+shown=all.filter(x=>(country==='all'||x.reporter_code===country)&&x.flow===flow&&(hs==='all'||x.hs===hs)&&(partner==='all'||x.partner_code===partner)).sort((a,b)=>b.value_usd-a.value_usd);
+$('total').textContent=shown.length?usd(shown.reduce((sum,x)=>sum+x.value_usd,0)):'—';
+$('count').textContent=n(shown.length);$('year').textContent=data.reference_year||'—';
+$('rows').innerHTML=shown.length?shown.slice(0,250).map(x=>'<tr><td>'+h(x.country)+'</td><td>'+h(x.partner_country)+'</td><td>'+h(x.year)+'</td><td>'+h(x.hs)+'</td><td>'+(x.flow==='M'?'İthalat':'İhracat')+'</td><td><b>'+usd(x.value_usd)+'</b></td><td>'+n(x.net_weight_kg)+'</td><td>'+ (typeof x.average_usd_per_kg==='number'?'$'+n(x.average_usd_per_kg):'—')+'</td><td><a href="'+h(x.source_url)+'" target="_blank" rel="noopener noreferrer">UN Comtrade</a></td></tr>').join(''):'<tr><td colspan="9" class="empty">Bu filtre için doğrulanmış rotaya ait kayıt henüz yok.</td></tr>';
+const by={};shown.forEach(x=>by[x.partner_country]=(by[x.partner_country]||0)+x.value_usd);
+barList($('bars'),Object.entries(by).map(([name,value])=>({name,value})).sort((a,b)=>b.value-a.value),r=>r.value,r=>r.name);
+}
+async function load(){try{data=await json('./data/bilateral.json');if(data.type!=='official_bilateral_aggregates')throw new Error('Geçersiz veri biçimi');all=data.records||[];
+selectOptions('country',[['all','Seçili tüm raporlayan ülkeler'],...[...new Set(all.map(x=>x.reporter_code))].sort().map(x=>[x,all.find(z=>z.reporter_code===x).country])]);
+selectOptions('hs',[['all','Tüm izlenen HS kodları'],...[...new Set(all.map(x=>x.hs))].sort().map(x=>[x,'HS '+x])]);
+selectOptions('partner',[['all','Tüm ticaret ortakları'],...[...new Set(all.map(x=>x.partner_code))].sort((a,b)=>+a-+b).map(x=>[x,all.find(z=>z.partner_code===x).partner_country])]);
+status(all.length?'Kaynaklı '+n(all.length)+' ülke-ortak kaydı · Son başarılı güncelleme: '+TI.date(data.last_success)+' · Hatalı sorgu: '+(data.errors||[]).length:'Ülke-ortak veri dosyası henüz boş. İlk otomatik senkronizasyon tamamlanınca burada gerçek kayıtlar belirecek.',all.length?'good':'warn');render();}
+catch(e){status('Bilateral veriler okunamadı: '+e.message,'error');}}
+for(const id of ['country','flow','hs','partner'])$(id).addEventListener('change',render);
+$('reload').addEventListener('click',load);
+$('export').addEventListener('click',()=>csv('evamech-ulke-ticaret-ortaklari.csv',['Raporlayan ülke','Raporlayan kodu','Ortak ülke','Ortak kodu','Yıl','Yön','HS','Ürün','Toplam USD','Net kg','Miktar','Miktar birimi','Ortalama USD/kg (fatura fiyatı değil)','Kaynak'],shown.map(x=>[x.country,x.reporter_code,x.partner_country,x.partner_code,x.year,x.flow,x.hs,x.product,x.value_usd,x.net_weight_kg,x.quantity,x.quantity_unit,x.average_usd_per_kg,x.source_url])));
+load();
+</script></body></html>
