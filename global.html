@@ -19,7 +19,7 @@
 <nav id="global-nav"></nav>
 <main>
 <div class="hero"><h1>Küresel müşteri bulma motoru</h1><p>Tel çekme, bakır/alüminyum iletken, çelik tel, kablo, otomotiv kabloları, ekstrüzyon ve büküm üreticileri. Evamech ürünlerine göre adayları araştırın, mevcut portföyünüzle özel olarak eşleştirin.</p></div>
-<div class="notice warn">**Not:** Firma adının bir üretici listesinde bulunması, belirli bir Voge, DeMa, QE, Eichler+Meier ürününü satın aldığı anlamına gelmez. Kaynaklı alıcı–satıcı/konşimento bilgileri mevcutsa ayrı gösterilir. “Uyum puanı” ürün/proses eşleşmesidir; satın alma ihtimali veya ticaret hacmi değildir.</div>
+<div class="notice warn"><b>Not:</b> Firma adının bir üretici listesinde bulunması, belirli bir Voge, DeMa, QE, Eichler+Meier ürününü satın aldığı anlamına gelmez. Kaynaklı alıcı–satıcı/konşimento bilgileri mevcutsa ayrı gösterilir. “Uyum puanı” ürün/proses eşleşmesidir; satın alma ihtimali veya ticaret hacmi değildir.</div>
 <div class="notice" id="status">Küresel firma listesi yükleniyor…</div>
 <div class="cards" style="margin-top:15px">
 <div class="kpi"><label>Kaynaklı firma / tesis adayı</label><strong id="totalCompanies">—</strong></div>
@@ -42,12 +42,13 @@
 </div>
 <div class="actions">
 <button class="primary" id="download">Filtrelenmiş müşteri adaylarını CSV indir</button>
-<label class="btn" for="privateInput">🔒 Kendi müşteri listenizi yerel olarak ekleyin</label>
+<button id="loadVault" type="button">🔐 Şifreli CRM kasamdaki müşterileri aç</button>
+<label class="btn" for="privateInput">Kendi müşteri JSON dosyamı aç</label>
 <input type="file" id="privateInput" accept=".json,application/json" style="display:none">
 <button id="clearPrivate" style="display:none">Özel listeyi kaldır</button>
 <button id="reset">Filtreleri temizle</button>
 </div>
-<p class="muted" style="margin-top:10px">Özel JSON yalnızca tarayıcınızda okunur ve dosya sunucuya gönderilmez. Sekmeyi kapatınca bu ekranın geçici özel bilgileri kaybolur. Kaynaklar arasında <a href="https://europacable.eu/" target="_blank" rel="noopener">Europacable</a>, <a href="https://wcmainc.org/wcmadirectory/index" target="_blank" rel="noopener">WCMA</a> ve <a href="https://mcma.org.my/member/" target="_blank" rel="noopener">MCMA</a> var.</p>
+<p class="muted" style="margin-top:10px">Özel JSON ve şifreli CRM kasa bilgileri yalnızca tarayıcınızda okunur; parola veya müşteri listesi sunucuya gönderilmez. Şifreli kasanız varsa önce onunla eşleştirebilirsiniz. Sekmeyi kapatınca bu ekranın geçici özel bilgileri kaybolur. Kaynaklar arasında <a href="https://europacable.eu/" target="_blank" rel="noopener">Europacable</a>, <a href="https://wcmainc.org/wcmadirectory/index" target="_blank" rel="noopener">WCMA</a> ve <a href="https://mcma.org.my/member/" target="_blank" rel="noopener">MCMA</a> var.</p>
 </section>
 <div class="customer-layout">
 <section class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2>Hedef müşteri listesi</h2><span class="tag blue" id="resultLabel">—</span></div>
