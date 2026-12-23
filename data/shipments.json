@@ -673,6 +673,30 @@
       "verified_at": "2026-12-23",
       "note": "ABD ithalat konşimentosunda Er-Bakır gönderici / C.N. Wire alıcıdır. Er-Bakır'ın başka firmadan satın alması değildir. Çoklu ürün kalemlerinde brüt kg ürün bazında ayrılamaz.",
       "calculated_usd_per_nominal_unit": null
+    },
+    {
+      "id": "S0029",
+      "source_type": "public_bill_of_lading_preview",
+      "importer": "Sark Wire Corp.",
+      "supplier": "Sarkuysan Elektrolitik Bakır Sanayi ve Ticaret A.Ş.",
+      "arrival_date": "2026-07-15",
+      "trade_date_type": "ABD limanı varış tarihi",
+      "origin_country": "Türkiye",
+      "destination_country": "ABD",
+      "product_description": "Kimyasal malzeme; Solderon asit; hidrolik ünite, kaliper, winder, bakım malzemeleri ve yedek parçalar (çok kalemli)",
+      "hs_code": null,
+      "bill_of_lading": "TRKU10255978",
+      "gross_weight_kg": 11030,
+      "quantity_text": "249 PCS",
+      "trade_value_usd": null,
+      "unit_price_usd": null,
+      "calculated_usd_per_nominal_unit": null,
+      "invoice_currency": null,
+      "price_status": "not_disclosed",
+      "source_url": "https://www.importgenius.com/suppliers/sarkuysan-elekt-bakir-san-ve-tic",
+      "evidence_status": "search_index_public_bill_of_lading_preview",
+      "verified_at": "2026-12-23",
+      "note": "Sarkuysan kaynaklı ihracat/gönderim kaydı; Sarkuysan'ın ithalatı değildir. Brüt ağırlık karma yük içindir; kalem bazında adet/fiyat çıkmaz."
     }
   ]
 }
