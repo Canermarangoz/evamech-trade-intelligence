@@ -1,0 +1,27 @@
+<!doctype html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firmalar · Evamech Trade Intelligence</title><link rel="stylesheet" href="./assets/site.css"></head><body>
+<header><div class="head"><div class="brand">EVAMECH<small>TRADE INTELLIGENCE · COMPANY RESEARCH</small></div><a style="color:#dce8f9" href="https://github.com/Canermarangoz/evamech-trade-intelligence" target="_blank" rel="noopener">Kaynak / GitHub</a></div></header><nav id="global-nav"></nav>
+<main><h1>Doğrulanabilir şirket araştırması</h1><p class="subtitle">Resmî şirket sayfalarından veya açık konşimento önizlemelerinden belirlenen üretici ve tedarikçiler. İşlem kanıtı bulunmayan firma, “ithalatçı” olarak etiketlenmez.</p>
+<div class="notice warn"><b>Kanıt ayrımı:</b> Bir firmanın kablo veya tel üretmesi, DeMa/Voge/QE/Eichler ürünlerini ithal ettiğini ispatlamaz. Firma faaliyet profili ayrı, kaynakta görülen alıcı–satıcı kaydı ayrı gösterilir.</div>
+<div class="notice" id="status">Şirket kayıtları okunuyor…</div>
+<section class="panel"><h2>Firma filtreleri</h2><div class="filters"><div class="field"><label for="query">Firma / ürün / faaliyet</label><input id="query" placeholder="Örn. Nexans, PCD, bakır..." type="search"></div><div class="field"><label for="country">Ülke</label><select id="country"></select></div><div class="field"><label for="role">Firma sınıfı</label><select id="role"></select></div><div class="field"><label for="evidence">Sevkiyat kanıtı</label><select id="evidence"><option value="all">Hepsi</option><option value="yes">Açık sevkiyat kanıtı bulunan</option><option value="no">İşlem kanıtı bulunmayan</option></select></div></div><div class="actions"><button class="primary" id="export">Filtrelenmiş firmaları CSV indir</button></div></section>
+<div class="cards" style="margin-top:18px"><div class="kpi"><label>Kaynaklı firma profilleri</label><strong id="total">—</strong></div><div class="kpi"><label>Açık sevkiyat kaydında adı geçenler</label><strong id="proven">—</strong></div><div class="kpi"><label>Filtrelenen kayıt</label><strong id="visible">—</strong></div></div>
+<section class="panel"><h2>Firma listesi</h2><div class="tablewrap"><table><thead><tr><th>Firma</th><th>Ülke</th><th>Tür</th><th>Doğrulanan faaliyet / ürün</th><th>Sevkiyat kanıtı</th><th>Kaynak</th></tr></thead><tbody id="rows"><tr><td colspan="6">Yükleniyor…</td></tr></tbody></table></div></section>
+<section class="panel"><h2>Sonraki veri seviyesi</h2><p>Firma bazlı doğrulanmış sevkiyatlar için <a href="./shipments.html">Gerçek Sevkiyatlar</a> sekmesini kullanın. Firma tarihçesi, işlem tutarı, satış fiyatı ve tedarikçi bağlantısı yalnızca birincil belge veya açık kayıt desteklediğinde gösterilir. Bu tablo otomatik bir şirket sicil taraması değildir; kaynak kontrol tarihi saklanır.</p></section>
+</main><div class="footer">EVAMECH · Kaynağı açık şirket araştırması · Kayıtlar satın alma garantisi veya ithalat kanıtı değildir.</div>
+<script src="./assets/common.js"></script><script>
+'use strict';let all=[],shown=[];const { $,h,n,json,selectOptions,csv,status}=TI;
+function render(){
+ const q=$('query').value.trim().toLocaleLowerCase('tr-TR'),country=$('country').value,role=$('role').value,ev=$('evidence').value;
+ shown=all.filter(x=>(!q||[x.name,x.country,x.role,x.evidence,...x.tags].join(' ').toLocaleLowerCase('tr-TR').includes(q))&&(country==='all'||x.country===country)&&(role==='all'||x.role===role)&&(ev==='all'||String(x.shipment_proven)===(ev==='yes'?'true':'false')));
+ $('visible').textContent=n(shown.length);
+ $('rows').innerHTML=shown.length?shown.map(x=>'<tr><td><b>'+h(x.name)+'</b></td><td>'+h(x.country)+'</td><td>'+h(x.role)+'</td><td><span class="detail">'+h(x.evidence)+'</span></td><td>'+(x.shipment_proven?'<span class="tag good">Açık kayıtta görünüyor</span>':'<span class="tag warn">İşlem kanıtı yok</span>')+'</td><td><a href="'+h(x.source_url)+'" target="_blank" rel="noopener noreferrer">Kaynağı aç</a><small>Kontrol: '+h(x.verified_at)+'</small></td></tr>').join(''):'<tr><td colspan="6" class="empty">Eşleşen firma bulunamadı.</td></tr>';
+}
+async function load(){try{const d=await json('./data/companies.json');all=d.companies||[];
+selectOptions('country',[['all','Tüm ülkeler'],...[...new Set(all.map(x=>x.country))].sort().map(x=>[x,x])]);
+selectOptions('role',[['all','Tüm firma türleri'],...[...new Set(all.map(x=>x.role))].sort().map(x=>[x,x])]);
+$('total').textContent=n(all.length);$('proven').textContent=n(all.filter(x=>x.shipment_proven).length);
+status(all.length+' kaynaklı şirket profili yüklendi · Son kaynak kontrolü: '+d.checked_at,'good');render();}catch(e){status('Şirket verileri yüklenemedi: '+e.message,'error');}}
+for(const id of ['query','country','role','evidence'])$(id).addEventListener(id==='query'?'input':'change',render);
+$('export').addEventListener('click',()=>csv('evamech-firma-arastirmasi.csv',['Firma','Ülke','Rol','Faaliyet','Sevkiyat kanıtı','Kaynak','Kontrol'],shown.map(x=>[x.name,x.country,x.role,x.evidence,x.shipment_proven?'Açık kaynak kaydı':'İşlem kanıtı yok',x.source_url,x.verified_at])));
+load();
+</script></body></html>
