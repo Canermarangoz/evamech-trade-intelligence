@@ -109,14 +109,14 @@
       "name": "Er-Bakır Elektrolitik Bakır Mamulleri A.Ş.",
       "country": "Türkiye",
       "role": "Potansiyel kullanıcı / üretici",
-      "evidence": "Bakır filmaşin, tel çekme, çok telli büküm üretimi",
+      "evidence": "Bakır filmaşin, tel çekme, çok telli büküm üretimi; Kaynaklı 2024–2025 ABD konşimentolarında C.N. Wire'a gönderici (ihracatçı); bu bir ithalat/alış kanıtı değildir.",
       "source_url": "https://www.erbakir.com.tr/en/cekme",
       "tags": [
         "wire_drawing",
         "copper"
       ],
       "verified_at": "2026-12-23",
-      "shipment_proven": false,
+      "shipment_proven": true,
       "invoice_price_available": false,
       "purchase_from_specific_supplier_proven": false,
       "country_iso": "TR",
@@ -125,7 +125,8 @@
         "fine_wire",
         "copper_rod"
       ],
-      "evidence_level": "official_business_activity"
+      "evidence_level": "public_export_shipment_preview",
+      "export_shipment_proven": true
     },
     {
       "id": "C007",
@@ -706,6 +707,29 @@
         "copper_drawing",
         "extrusion"
       ]
+    },
+    {
+      "id": "C033",
+      "name": "C.N.Wire Corporation",
+      "country": "ABD",
+      "country_iso": "US",
+      "role": "Açık konşimento kaydında alıcı / ithalatçı",
+      "evidence": "ABD konşimento önizlemelerinde Türkiye'deki Er-Bakır'dan bakır tel, bobin ve karma üretim parçaları alıcısı.",
+      "source_url": "https://www.importgenius.com/importers/c-n-wire-corporation",
+      "tags": [
+        "cable",
+        "copper_drawing",
+        "verified_shipment"
+      ],
+      "process_tags": [
+        "copper_drawing",
+        "fine_wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": true,
+      "invoice_price_available": false,
+      "evidence_level": "public_import_shipment_preview",
+      "purchase_from_specific_supplier_proven": true
     }
   ]
 }
