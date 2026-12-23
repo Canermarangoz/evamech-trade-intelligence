@@ -1,4 +1,19 @@
-# Evamech Trade Intelligence 3.0
+# Evamech Trade Intelligence — Küresel Müşteri Bulma
+
+## Yeni ana ekran: Küresel Müşteri Bulma
+
+`global.html` — tel/kablo/iletken üreticilerinden kaynaklı hedef müşteri arama ekranı.
+
+- 159 bölgesel dernek veya üretici sitesinden kaynaklı ek şirket/tesis adayı, 37 ülke.
+- `data/companies.json` içindeki ilave firma profilleriyle birleştirilir; listede tekrarlar azaltılır.
+- Bölge, ülke, üretim grubu, Evamech ürünleri (hadde, bow, filtre, ekstrüzyon, makine, kılavuz) ve ilişki durumuna göre filtreler.
+- Firma detayında kaynak bağlantısı, imalatla teknik ürün eşleşmesi, mümkünse alıcı/satıcı adı içeren açık sevkiyat örnekleri ve araştırma bağlantıları.
+- **Kendi müşterileriniz:** `/vault.html` üzerinde şifreli kasa oluşturup özel JSON portföyünü bir kez içe alın. `global.html` → "Şifreli CRM kasamdaki müşterileri aç" ile aynı tarayıcıdaki özel listeyi şifre çözüp geçici olarak karşılaştırın. Parola sunucuya gönderilmez. İsterseniz açık JSON'yu sadece tarayıcı belleğine yükleyebilirsiniz; açık dosyayı GitHub'a yüklemeyin.
+- GitHub Pages + tarayıcı yerel depolama tek kullanıcı / tek cihaz çözümüdür; kurumsal çok kullanıcılı CRM/kalıcı yedek yerine geçmez.
+- Wikipedia kategori isimlerinden gelen 41 yeni **doğrulanmamış araştırma adayı**, normal üretici listesinden ayrı filtrede tutulur. `.github/workflows/discover.yml` bu listeyi haftalık günceller.
+
+**Temel sınır:** 180 civarı kamuya açık kaynaklı üretici/profil kaydı, dünyadaki tüm firmalar demek değildir. Arama sisteminde ürün ihtiyacı, tahmini uygunluk, şirket faaliyeti veya ülke ithalat değeri **belirli firmanın kimden ne kadar satın aldığına kanıt değildir.** Bu alanlar sadece açık sevkiyat/fatura belgesi bulunduğunda doğrulanmış olarak gösterilir. Ticari veri platformlarının otomatik ücretli veri erişimini ücretsizmiş gibi taklit etmiyoruz.
+
 
 Ücretsiz, kaynak gösterebilen uluslararası tel / kablo ticareti araştırma prototipi.
 
