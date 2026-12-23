@@ -1,0 +1,218 @@
+{
+  "status": "publicly_source_checked",
+  "checked_at": "2026-12-23",
+  "notice": "Şirket faaliyetinin doğrulanması belirli ürünü satın aldığını veya belirli tarihte ticaret yaptığını kanıtlamaz. Yalnızca açık konşimento kaynaklı şirketler işlem kaydıyla eşleştirildi.",
+  "companies": [
+    {
+      "id": "C001",
+      "name": "Voge Composites LLC",
+      "country": "ABD",
+      "role": "Tedarikçi",
+      "evidence": "Karbon fiber buncher bow, kılavuz, makara ve yedek parça",
+      "source_url": "https://vogecomposites.com/products/",
+      "tags": [
+        "bow",
+        "guides"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C002",
+      "name": "DeMa Tools GmbH",
+      "country": "Almanya",
+      "role": "Tedarikçi",
+      "evidence": "PCD, ND, monodie, TC haddeler ve yeniden işleme",
+      "source_url": "https://www.dema-tools.de/english/index.php",
+      "tags": [
+        "dies",
+        "extrusion"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C003",
+      "name": "Henan QE Diamond Die Co., Ltd.",
+      "country": "Çin",
+      "role": "Tedarikçi",
+      "evidence": "Elmas çekme haddeleri, PCD blank, toz, macun ve ekipman",
+      "source_url": "https://www.qediamonddie.com/",
+      "tags": [
+        "dies",
+        "diamond"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C004",
+      "name": "Eichler + Meier Verschleißtechnik GmbH & Co. KG",
+      "country": "Almanya",
+      "role": "Tedarikçi",
+      "evidence": "Tel kılavuzları, seramik makaralar, çekme takımları ve haddeler",
+      "source_url": "https://eichler-meier.de/?lang=en",
+      "tags": [
+        "guides",
+        "wear_parts"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C005",
+      "name": "Evamech Mühendislik",
+      "country": "Türkiye",
+      "role": "Çözüm ortağı",
+      "evidence": "Emülsiyon filtreleri, hadde, bow ve tel-kablo makineleri",
+      "source_url": "https://evamech.com/en/about-us/",
+      "tags": [
+        "filters",
+        "dies",
+        "bow"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C006",
+      "name": "Er-Bakır Elektrolitik Bakır Mamulleri A.Ş.",
+      "country": "Türkiye",
+      "role": "Potansiyel kullanıcı / üretici",
+      "evidence": "Bakır filmaşin, tel çekme, çok telli büküm üretimi",
+      "source_url": "https://www.erbakir.com.tr/en/cekme",
+      "tags": [
+        "wire_drawing",
+        "copper"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C007",
+      "name": "Nexans Lens",
+      "country": "Fransa",
+      "role": "Potansiyel kullanıcı / üretici",
+      "evidence": "Lens tesisinde bakır tel çekme ve bakır geri dönüşüm",
+      "source_url": "https://www.nexans.fr/en/company/Nexans-in-France/Usine-de-Lens.html",
+      "tags": [
+        "wire_drawing",
+        "copper"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C008",
+      "name": "STP Global Cable (STP Group)",
+      "country": "Azerbaycan",
+      "role": "Potansiyel kullanıcı / üretici",
+      "evidence": "Güç, endüstriyel ve haberleşme kablosu üretimi",
+      "source_url": "https://www.stp.az/en/companies/3",
+      "tags": [
+        "cable",
+        "extrusion"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C009",
+      "name": "Prysmian Netherlands (Delft)",
+      "country": "Hollanda",
+      "role": "Potansiyel kullanıcı / üretici",
+      "evidence": "Delft tesisinde düşük/orta gerilim kabloları üretimi",
+      "source_url": "https://nl.prysmian.com/en/markets/utilities-and-power-grids/power-distribution/mid-voltage-cables",
+      "tags": [
+        "cable",
+        "extrusion"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C010",
+      "name": "NKT",
+      "country": "Danimarka",
+      "role": "Potansiyel kullanıcı / üretici",
+      "evidence": "Bakır ve alüminyum iletkenli enerji kabloları üretimi",
+      "source_url": "https://www.nkt.com/products-solutions/medium-voltage/medium-voltage-cables",
+      "tags": [
+        "cable",
+        "extrusion"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C011",
+      "name": "LEONI Group",
+      "country": "Almanya",
+      "role": "Potansiyel kullanıcı / üretici",
+      "evidence": "Otomotiv kablo, iletken ve kablo demeti üretimi",
+      "source_url": "https://www.leoni.com/about-us",
+      "tags": [
+        "cable",
+        "wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C012",
+      "name": "Southwire",
+      "country": "ABD",
+      "role": "Potansiyel kullanıcı / üretici",
+      "evidence": "Bakır filmaşin üretim sistemi ve tel sektörü",
+      "source_url": "https://www.southwire.com/scr-technologies/scr-copper-rod-systems",
+      "tags": [
+        "wire",
+        "copper"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C013",
+      "name": "Paramount Die Company, Inc.",
+      "country": "ABD",
+      "role": "Açık sevkiyat kaydında ithalatçı",
+      "evidence": "2020 konşimento kaydında tungsten karbür çekme haddesi alıcısı",
+      "source_url": "https://www.importgenius.com/suppliers/idee-parfait-pty-ltd",
+      "tags": [
+        "verified_shipment",
+        "dies"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": true,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C014",
+      "name": "Idee Parfait Pty Ltd",
+      "country": "Avustralya",
+      "role": "Açık sevkiyat kaydında tedarikçi",
+      "evidence": "2020 konşimento kaydında kullanılmış tungsten karbür hadde göndericisi",
+      "source_url": "https://www.importgenius.com/suppliers/idee-parfait-pty-ltd",
+      "tags": [
+        "verified_shipment",
+        "dies"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": true,
+      "invoice_price_available": false
+    }
+  ]
+}
