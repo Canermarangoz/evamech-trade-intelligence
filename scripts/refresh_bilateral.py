@@ -28,9 +28,9 @@ PARTNERS={"12":"Cezayir","31":"Azerbaycan","36":"Avustralya","56":"Belçika","12
 YEAR=dt.datetime.now(dt.timezone.utc).year-1
 def stamp():
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-def fetch(reporter, code, flow, key):
+def fetch(reporter, codes, flow, key):
     params=dict(period=YEAR,reporterCode=reporter,partnerCode=",".join(PARTNERS),
-       cmdCode=code,flowCode=flow,partner2Code="0",motCode="0",
+       cmdCode=",".join(codes),flowCode=flow,partner2Code="0",motCode="0",
        customsCode="C00",maxRecords=500)
     url=BASE+"?"+urllib.parse.urlencode(params)
     req=urllib.request.Request(url,headers={"Accept":"application/json",
@@ -45,7 +45,7 @@ def fetch(reporter, code, flow, key):
         except urllib.error.HTTPError as exc:
             if exc.code in (429,502,503,504) and trial<2:
                 delay=[7,19][trial]
-                print("Retry",exc.code,reporter,code,flow,delay,"sec")
+                print("Retry",exc.code,reporter,codes,flow,delay,"sec")
                 time.sleep(delay)
                 continue
             raise
@@ -60,7 +60,8 @@ def fetch(reporter, code, flow, key):
         partner=str(item.get("partnerCode",0))
         if partner in ("0","None","") or str(item.get("reporterCode"))!=reporter:
             continue
-        if str(item.get("cmdCode"))!=code or str(item.get("flowCode"))!=flow or str(item.get("period"))!=str(YEAR):
+        code=str(item.get("cmdCode"))
+        if code not in codes or str(item.get("flowCode"))!=flow or str(item.get("period"))!=str(YEAR):
             continue
         if str(item.get("partner2Code",0))!="0" or str(item.get("motCode",0))!="0":
             continue
@@ -93,7 +94,7 @@ def main():
     last=old.get("last_success")
     if last and os.getenv("FORCE_REFRESH")!="1":
         try:
-            if (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(last)).total_seconds()<6*86400 and set(old.get('tracked_codes',[]))==set(PRODUCTS):
+            if (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(last)).total_seconds()<6*86400 and set(old.get('tracked_codes',[]))==set(PRODUCTS) and not old.get('errors',[]):
                 print("Valid weekly snapshot exists:",last)
                 return
         except ValueError: pass
@@ -102,20 +103,20 @@ def main():
         k=(str(x["reporter_code"]),str(x["year"]),x["flow"],x["hs"],str(x["partner_code"]))
         rows[k]=x
     successes,errors=[],[]
+    chunks=[list(PRODUCTS)[i:i+5] for i in range(0,len(PRODUCTS),5)]
     for rep in REPORTERS:
-        for hs in PRODUCTS:
-            for flow in ("M","X"):
-                ident=(rep,str(YEAR),flow,hs)
+        for flow in ("M","X"):
+            for codes in chunks:
                 try:
-                    new=fetch(rep,hs,flow,key)
-                    for k in [k for k in rows if k[:4]==ident]:
+                    new=fetch(rep,codes,flow,key)
+                    for k in [k for k in rows if k[:3]==(rep,str(YEAR),flow) and k[3] in codes]:
                         del rows[k]
                     rows.update(new)
-                    successes.append(dict(reporter=rep,hs=hs,flow=flow,count=len(new)))
-                    print("OK",YEAR,rep,hs,flow,len(new))
+                    successes.append(dict(reporter=rep,codes=codes,flow=flow,count=len(new)))
+                    print("OK",YEAR,rep,codes,flow,len(new))
                 except Exception as e:
-                    errors.append(dict(reporter=rep,hs=hs,flow=flow,error=type(e).__name__+": "+str(e)[:130]))
-                    print("WARN",YEAR,rep,hs,flow,type(e).__name__,str(e)[:130])
+                    errors.append(dict(reporter=rep,codes=codes,flow=flow,error=type(e).__name__+": "+str(e)[:130]))
+                    print("WARN",YEAR,rep,codes,flow,type(e).__name__,str(e)[:130])
                 time.sleep(2.0)
     if not successes:
         raise SystemExit("No successful requests: existing snapshot preserved")
