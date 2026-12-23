@@ -159,12 +159,13 @@ function render(){
  const q=$('query').value.toLocaleLowerCase('tr-TR').trim(),r=$('region').value,co=$('country').value,
  se=$('segment').value,it=$('interest').value,src=$('source').value,rel=$('relstatus').value,order=$('order').value;
  view=leads.filter(c=>{
+   if(c.source_class==='wikimedia_category_lead'&&src!=='research')return false;
    if(isSupplier(c)&&rel!=='suppliers')return false;
    if(rel==='suppliers'&&!isSupplier(c))return false;
    const text=[c.name,c.country,c.region,c.segment,c.private_interest,...(c.processes||[]),...(c.evamech_matches||[])].join(' ').toLocaleLowerCase('tr-TR');
    return (!q||text.includes(q))&&(r==='all'||c.region===r)&&(co==='all'||c.country===co)&&
     (se==='all'||c.segment===se)&&(it==='all'||interests(c).includes(it))&&
-    (src==='all'||(src==='private'&&c.private_record)||(src==='public'&&c.source_class!=='private_local_entry')||(src==='manufacturer'&&c.source_class==='manufacturer_official_site')||(src==='association'&&c.source_class==='industry_association_membership'))&&
+    (src==='all'||(src==='private'&&c.private_record)||(src==='public'&&c.source_class!=='private_local_entry')||(src==='manufacturer'&&c.source_class==='manufacturer_official_site')||(src==='association'&&c.source_class==='industry_association_membership')||(src==='research'&&c.source_class==='wikimedia_category_lead'))&&
     (rel==='all'||rel==='suppliers'||(rel==='known'&&c.private_record)||(rel==='new'&&!c.private_record)||(rel===c.relationship));
  });
  view.sort((a,b)=>order==='name'?a.name.localeCompare(b.name,'tr'):order==='country'?a.country.localeCompare(b.country,'tr'):order==='relation'?(STAGE_PRIORITY[b.relationship]||0)-(STAGE_PRIORITY[a.relationship]||0):fit(b)-fit(a)||a.name.localeCompare(b.name,'tr'));
@@ -175,13 +176,13 @@ function render(){
  dossier(view.find(c=>c.id===chosen)||null);
 }
 function configure(){
- $('totalCompanies').textContent=n(leads.filter(x=>!isSupplier(x)).length);
- $('totalCountries').textContent=n(new Set(leads.filter(x=>!isSupplier(x)).map(x=>x.country)).size);
+ $('totalCompanies').textContent=n(leads.filter(x=>!isSupplier(x)&&x.source_class!=='wikimedia_category_lead').length);
+ $('totalCountries').textContent=n(new Set(leads.filter(x=>!isSupplier(x)&&x.source_class!=='wikimedia_category_lead').map(x=>x.country)).size);
  selectOptions('region',[['all','Tüm bölgeler'],...[...new Set(leads.map(x=>x.region))].sort().map(x=>[x,x])]);
  selectOptions('country',[['all','Tüm ülkeler'],...[...new Set(leads.map(x=>x.country))].sort().map(x=>[x,x])]);
  selectOptions('segment',[['all','Tüm üretim alanları'],...[...new Set(leads.map(x=>x.segment))].sort().map(x=>[x,SEG[x]||x])]);
  selectOptions('interest',[['all','Tüm Evamech ürünleri'],...FAMILY.map(x=>[x[0],x[1]])]);
- selectOptions('source',[['all','Tüm kaynaklar'],['association','Sektör birliği'],['manufacturer','Üreticinin resmî sitesi'],['public','Kamuya açık firma profili'],['private','Benim özel listem']]);
+ selectOptions('source',[['all','Tüm kaynaklar'],['association','Sektör birliği'],['manufacturer','Üreticinin resmî sitesi'],['public','Kamuya açık firma profili'],['private','Benim özel listem'],['research','Henüz doğrulanmamış Wiki adayları']]);
  const stages=[...new Set(leads.filter(x=>x.private_record).map(x=>x.relationship).filter(Boolean))].sort();
  selectOptions('relstatus',[['all','Tüm müşteri adayları'],['known','Özel listemde olanlar'],['new','Özel listemde olmayanlar'],['suppliers','Sadece tedarikçiler'],...stages.filter(x=>x!=='Tedarikçi').map(x=>[x,x])]);
  render();
@@ -192,6 +193,7 @@ async function load(){
   leads=[];publicCompanies=p.companies||[];shipments=s.records||[];relations=rl.links||[];
   for(const c of (g.candidates||[]))addCompany({...c,relationship:null,private_record:false});
   for(const c of publicCompanies)addCompany(mapPublic(c));
+  try{const w=await json('./data/discovery_queue.json');for(const x of w.candidates||[])addCompany(x);}catch(err){/* Discovery is optional */}
   for(const p of personal)overlayPrivate(p);
   configure();
   status(leads.filter(x=>!isSupplier(x)).length+' müşteri adayı / profil · '+new Set(leads.filter(x=>!isSupplier(x)).map(x=>x.country)).size+' ülke · '+shipments.length+' açık sevkiyat örneği. '+(privateLoaded?'Özel listeniz geçici olarak eşleştirildi.':'Özel müşteri listeniz henüz bu sayfaya eklenmedi.'),'good');
