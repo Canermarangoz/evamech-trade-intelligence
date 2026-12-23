@@ -199,6 +199,26 @@ async function load(){
   status(leads.filter(x=>!isSupplier(x)).length+' müşteri adayı / profil · '+new Set(leads.filter(x=>!isSupplier(x)).map(x=>x.country)).size+' ülke · '+shipments.length+' açık sevkiyat örneği. '+(privateLoaded?'Özel listeniz geçici olarak eşleştirildi.':'Özel müşteri listeniz henüz bu sayfaya eklenmedi.'),'good');
  }catch(e){status('Firma havuzu açılamadı: '+e.message,'error');}
 }
+$('loadVault').addEventListener('click',async()=>{
+ try {
+  const stored=localStorage.getItem('EVAMECH_ENCRYPTED_ACCOUNT_VAULT_V1');
+  if(!stored){status('Bu tarayıcıda şifreli CRM kasası bulunamadı. Önce Özel CRM Kasası sayfasında oluşturup müşteri listenizi içe alın.','warn');return;}
+  const pass=prompt('Bu cihazdaki Evamech CRM kasa parolanız (yalnızca tarayıcı içinde çözülür):');
+  if(pass===null)return;
+  if(!pass){status('Kasa parolası girilmedi.','warn');return;}
+  const item=JSON.parse(stored);
+  const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(item.salt),iterations:item.rounds||250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(item.iv)},key,b64(item.ciphertext));
+  const data=JSON.parse(new TextDecoder().decode(decoded));
+  if(!Array.isArray(data.accounts))throw Error('Kasa biçimi beklenenden farklı.');
+  personal=data.accounts.filter(a=>a&&typeof a.name==='string');privateLoaded=true;
+  $('clearPrivate').style.display='inline-flex';
+  await load();
+  status(personal.length+' özel müşteri/tedarikçi kaydı şifreli kasadan yalnızca bu sekmenin belleğine yüklendi. Parola ve bilgiler sunucuya gönderilmedi.','good');
+ } catch(e){status('Şifreli kasa açılamadı. Parola veya kasa biçimini kontrol edin.','error');}
+});
 $('privateInput').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
  try{const x=JSON.parse(await file.text());if(!Array.isArray(x.accounts))throw Error('Seçilen dosyada accounts listesi yok.');
