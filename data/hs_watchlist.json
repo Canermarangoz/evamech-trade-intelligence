@@ -1,0 +1,118 @@
+{
+  "version": "2026-12-23",
+  "notice": "Bunlar araştırma amaçlı HS6 adaylarıdır, ürünün kesin GTİP'i değildir. Kodun tüm ticareti firmanın kendi ürünü anlamına gelmez. Voge karbon bow ve zirkonya kılavuz gibi sınıflandırması belirsiz ürünlere kod tahminen atanmadı.",
+  "items": [
+    {
+      "code": "820720",
+      "description": "Metal çekme veya ekstrüzyon için değiştirilebilir haddeler",
+      "related_portfolio": "DeMa, QE, Eichler+Meier",
+      "caution": "Hadde; tüm ürün aileleri değil",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/2089/8207",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "847940",
+      "description": "Halat ve kablo yapım makineleri",
+      "related_portfolio": "Eastmac / büküm hatları",
+      "caution": "Bow yedek parçasının otomatik kodu değildir",
+      "source_url": "https://comtrade.un.org/en/api-docs",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "847720",
+      "description": "Kauçuk veya plastik işleme ekstrüderleri",
+      "related_portfolio": "Eastmac kablo izolasyon ekstrüderleri",
+      "caution": "Nipel/kalıp takımının otomatik kodu değildir",
+      "source_url": "https://comtrade.un.org/en/api-docs",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "846310",
+      "description": "Metal çubuk, boru, tel vb. için çekme tezgâhları",
+      "related_portfolio": "Tel çekme makineleri",
+      "caution": "Hat bütününün kodu ve konfigürasyon ayrıca incelenmeli",
+      "source_url": "https://comtrade.un.org/en/api-docs",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "846330",
+      "description": "Tel işlemeye mahsus diğer makineler",
+      "related_portfolio": "Tel işleme yardımcı makineleri",
+      "caution": "Spesifik makine kontrolü gerekli",
+      "source_url": "https://comtrade.un.org/en/api-docs",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "842129",
+      "description": "Sıvıları filtreleme veya arıtma makinaları (diğer)",
+      "related_portfolio": "Emülsiyon filtre sistemleri",
+      "caution": "Filtre rulosu/medyası değildir; ekipman başlığı",
+      "source_url": "https://comtrade.un.org/en/api-docs",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "560312",
+      "description": "Sentetik filament dokusuz tekstil, 25–70 g/m²",
+      "related_portfolio": "PES/PP filtre medyası olası pazar çevresi",
+      "caution": "Yalnızca emülsiyon filtresi ürünlerini kapsamaz; yapım yöntemi kontrolü",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/2089/5603",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "560313",
+      "description": "Sentetik filament dokusuz tekstil, 70–150 g/m²",
+      "related_portfolio": "Filtrasyon medyası olası pazar çevresi",
+      "caution": "Geniş tekstil sınıfı; filtrasyona özgü değil",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/2089/5603",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "560314",
+      "description": "Sentetik filament dokusuz tekstil, 150 g/m² üzeri",
+      "related_portfolio": "Filtrasyon medyası olası pazar çevresi",
+      "caution": "Geniş tekstil sınıfı; filtrasyona özgü değil",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/2089/5603",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "560392",
+      "description": "Diğer dokusuz tekstiller, 25–70 g/m²",
+      "related_portfolio": "İğnelenmiş / staple filtre medyası olası",
+      "caution": "Filtrasyon malzemesi olduğunun kanıtı değil",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/2089/5603",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "560393",
+      "description": "Diğer dokusuz tekstiller, 70–150 g/m²",
+      "related_portfolio": "İğnelenmiş / staple filtre medyası olası",
+      "caution": "Filtrasyon malzemesi olduğunun kanıtı değil",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/2089/5603",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "560394",
+      "description": "Diğer dokusuz tekstiller, 150 g/m² üzeri",
+      "related_portfolio": "İğnelenmiş / staple filtre medyası olası",
+      "caution": "Filtrasyon malzemesi olduğunun kanıtı değil",
+      "source_url": "https://unstats.un.org/unsd/classifications/Econ/Structure/Detail/en/2089/5603",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "591190",
+      "description": "Teknik kullanıma mahsus diğer tekstil eşya",
+      "related_portfolio": "Yapılmış teknik filtre malzemesi/ürünü",
+      "caution": "Bitmiş filtre ile rulo medya ayrılmalı; karara bağlı",
+      "source_url": "https://rulings.cbp.gov/ruling/N255542",
+      "classification_status": "broad_hs_family_not_product_specific"
+    },
+    {
+      "code": "710510",
+      "description": "Elmas tozu ve kırıntıları",
+      "related_portfolio": "DeMa / QE elmas parlatma sarfı",
+      "caution": "Kesim/polisaj materyali ve karışım içeriği incelenmeli",
+      "source_url": "https://comtrade.un.org/en/api-docs",
+      "classification_status": "broad_hs_family_not_product_specific"
+    }
+  ]
+}
