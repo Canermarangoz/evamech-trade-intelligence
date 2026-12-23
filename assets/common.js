@@ -20,7 +20,7 @@ window.TI = (() => {
   }
   function status(message,level=''){const x=$('status');if(x){x.className='notice '+level;x.textContent=message;}}
   function nav(){
-    const pages=[['index.html','Genel Bakış'],['bilateral.html','Ticaret Ortakları'],['companies.html','Firmalar'],['shipments.html','Gerçek Sevkiyatlar'],['catalog.html','Ürün Kataloğu']];
+    const pages=[['index.html','Genel Bakış'],['radar.html','Firma Radar'],['bilateral.html','Ticaret Ortakları'],['companies.html','Firmalar'],['shipments.html','Gerçek Sevkiyatlar'],['catalog.html','Ürün Kataloğu'],['vault.html','Özel CRM Kasası']];
     const active=location.pathname.split('/').pop()||'index.html';
     const el=document.getElementById('global-nav');
     if(el)el.innerHTML='<div class="items">'+pages.map(([url,label])=>'<a class="'+(active===url?'active':'')+'" href="./'+url+'">'+label+'</a>').join('')+'</div>';
