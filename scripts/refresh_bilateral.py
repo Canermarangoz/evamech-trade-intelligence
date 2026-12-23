@@ -16,11 +16,13 @@ REPORTERS={"276":"Almanya","616":"Polonya","792":"Türkiye","380":"İtalya","842
 PRODUCTS={"820720":"Metal çekme / ekstrüzyon haddeleri",
           "847940":"Halat / kablo yapım makineleri",
           "847720":"Plastik ekstrüderler"}
+# Deliberately bounded and auditable partner coverage; not the complete world.
+PARTNERS={str(x):str(x) for x in [12,31,36,56,124,156,250,276,356,380,392,410,484,504,616,643,702,704,724,752,784,788,792,826,842]}
 YEAR=dt.datetime.now(dt.timezone.utc).year-1
 def stamp():
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 def fetch(reporter, code, flow, key):
-    params=dict(period=YEAR,reporterCode=reporter,partnerCode="all",
+    params=dict(period=YEAR,reporterCode=reporter,partnerCode=",".join(PARTNERS),
        cmdCode=code,flowCode=flow,partner2Code="0",motCode="0",
        customsCode="C00",maxRecords=500)
     url=BASE+"?"+urllib.parse.urlencode(params)
@@ -110,8 +112,10 @@ def main():
                 time.sleep(2.0)
     if not successes:
         raise SystemExit("No successful requests: existing snapshot preserved")
+    if not rows:
+        raise SystemExit("No partner rows returned; empty snapshot NOT published")
     data=dict(provider="UN Comtrade",type="official_bilateral_aggregates",
-      last_success=stamp(),reference_year=YEAR,records=sorted(
+      last_success=stamp(),reference_year=YEAR,partner_scope="Selected 25 trade partner codes; not worldwide coverage",partner_codes=list(PARTNERS),records=sorted(
       (r for r in rows.values() if int(r["year"])==YEAR),
       key=lambda r:(r["hs"],r["flow"],r["country"],-r["value_usd"])),
       successful_queries=successes,errors=errors,
