@@ -56,8 +56,8 @@ const DETAILS_HINT={
  guides:'Aşınma ve tel yoluna göre seramik, zirkonya ve tungsten karbür kılavuzlar değerlendirilebilir.'
 };
 let leads=[],publicCompanies=[],shipments=[],relations=[],personal=[],chosen=null,view=[],privateLoaded=false;
-function norm(s){return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
-function sameName(a,b){let x=norm(a),y=norm(b);if(!x||!y)return false;return x===y||(Math.min(x.length,y.length)>6&&(x.startsWith(y)||y.startsWith(x))&&Math.min(x.length,y.length)/Math.max(x.length,y.length)>.47);}
+function norm(s){return String(s||'').toLowerCase().replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+function sameName(a,b){let x=norm(a),y=norm(b);if(!x||!y)return false;return x===y||(Math.min(x.length,y.length)>=6&&(x.startsWith(y)||y.startsWith(x))&&(Math.min(x.length,y.length)/Math.max(x.length,y.length)>.20));}
 function isSupplier(c){return /tedarikçi|supplier|solution partner/i.test(c.relationship||'')||c.segment==='technical_supplier';}
 function interests(c){
  const out=new Set();
@@ -171,7 +171,7 @@ function render(){
  $('visibleCompanies').textContent=n(view.length);$('resultLabel').textContent=n(view.length)+' firma';
  $('leadList').innerHTML=view.length?view.map(c=>'<button data-id="'+h(c.id)+'" class="lead-option'+(chosen===c.id?' selected':'')+'"><span style="float:right" class="match-pill">'+fit(c)+'/100</span><b>'+h(c.name)+'</b><small>'+h(c.country)+' · '+h(SEG[c.segment]||'Proses araştırılacak')+' '+(c.private_record?' · Özel: '+h(c.relationship||'Araştırma'):'')+'</small></button>').join(''):'<div class="empty">Bu filtrede firma bulunamadı. Ülke veya ürün filtresini genişletin.</div>';
  $('leadList').querySelectorAll('[data-id]').forEach(x=>x.addEventListener('click',()=>{chosen=x.dataset.id;render();}));
- if(!view.find(c=>c.id===chosen))chosen=view[0]?.id||null;
+ if(!view.find(c=>c.id===chosen)){chosen=view[0]?.id||null;const first=$('leadList').querySelector('[data-id]');if(first)first.classList.add('selected');}
  dossier(view.find(c=>c.id===chosen)||null);
 }
 function configure(){
