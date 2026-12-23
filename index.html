@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Evamech Trade Intelligence — UN Comtrade resmî ticaret istatistikleri"><title>Evamech Trade Intelligence</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#14223b;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}
+header{background:#101e38;color:white;padding:23px max(22px,calc((100vw - 1150px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header strong{font-size:22px;letter-spacing:.05em}header small{display:block;color:#aac0df;margin-top:4px}
+header a{color:#e2eafe;font-size:13px}main{max-width:1160px;margin:auto;padding:35px 18px}
+h1{font-size:30px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}p{line-height:1.55;color:#52627a}
+.info{border-radius:12px;padding:14px 17px;background:#e7f0ff;border:1px solid #c6d9f3;margin:22px 0;font-size:14px}
+.info.warn{background:#fff5e9;border-color:#f6d5a3}.info.good{background:#e6f7ef;border-color:#bce8d0}
+.panel{background:white;border:1px solid #e1e7f0;border-radius:14px;padding:20px;margin-top:17px;box-shadow:0 3px 12px #10264209}
+.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+label{font-size:12px;color:#516179;font-weight:700;display:block;margin-bottom:6px}
+select{width:100%;padding:10px 12px;border:1px solid #cbd6e5;border-radius:8px;background:white;color:#16243d;font:inherit}
+button{padding:10px 14px;border:1px solid #cad7ea;background:#e8effa;border-radius:8px;cursor:pointer;font-weight:700;color:#1f3c6a}
+button.primary{background:#1e4a88;color:white;border-color:#1e4a88}button:disabled{opacity:.5;cursor:default}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
+.kpi{border:1px solid #e4eaf2;border-radius:11px;padding:18px;background:#fff}
+.kpi small{display:block;color:#67758d;margin-bottom:7px}.kpi strong{font-size:22px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #e7ecf3}th{background:#f7f9fc;color:#566783;white-space:nowrap}
+td:nth-child(5){font-weight:700}.tablewrap{overflow-x:auto}.muted{font-size:13px;color:#6a788e}
+.tag{background:#edf3fb;border-radius:20px;font-size:11px;color:#315485;padding:5px 9px}
+.bar{display:flex;align-items:center;gap:10px;margin:10px 0}.bar label{width:90px;margin:0}.bar span{background:#4473b3;height:20px;border-radius:4px;min-width:2px}.bar em{font-style:normal;font-size:12px;color:#51617b}
+footer{text-align:center;color:#758398;padding:35px 15px;font-size:12px}
+@media(max-width:750px){.filters{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body>
+<header><div><strong>EVAMECH</strong><small>TRADE INTELLIGENCE · OPEN DATA</small></div><a href="https://github.com/Canermarangoz/evamech-trade-intelligence" target="_blank" rel="noopener">Kaynak kodu / GitHub</a></header>
+<main><h1>Küresel dış ticaret verileri</h1>
+<p>UN Comtrade kaynağından alınan ülke, ürün ve yıl bazında resmî ithalat–ihracat istatistikleri. Evamech'in iş geliştirme araştırmaları için.</p>
+<div class="info warn"><strong>Veri kapsamı:</strong> Bu ekran <b>firma isimleri, gümrük beyannameleri veya sevkiyat detayları içermez.</b> Değerler yıllık ülke toplamlarıdır. Kaynağın raporlama takvimine göre güncellenir.</div>
+<div class="info" id="status" role="status">Resmî veri dosyası yükleniyor…</div>
+<section class="panel"><h2>Filtreler</h2><div class="filters">
+<div><label for="hs">HS kodu / ürün</label><select id="hs"></select></div>
+<div><label for="flow">Ticaret yönü</label><select id="flow"><option value="M">İthalat</option><option value="X">İhracat</option></select></div>
+<div><label for="year">Yıl</label><select id="year"></select></div>
+<div><label for="country">Raporlayan ülke</label><select id="country"></select></div></div>
+<div class="actions"><button class="primary" id="reload">Yayımlanan veriyi kontrol et</button><button id="csv">CSV indir</button></div></section>
+<div class="kpis"><div class="kpi"><small>Seçili kayıtların toplam değeri</small><strong id="total">—</strong></div><div class="kpi"><small>Ülke sayısı</small><strong id="count">—</strong></div><div class="kpi"><small>Veri dönemi</small><strong id="period">—</strong></div></div>
+<section class="panel"><h2>Ülkelere göre ticaret hacmi</h2><div id="bars" class="muted">Veriler yükleniyor.</div></section>
+<section class="panel"><h2>Doğrulanabilir resmî kayıtlar <span class="tag" id="rowscount">0 kayıt</span></h2>
+<div class="tablewrap"><table><thead><tr><th>Ülke</th><th>HS</th><th>Yıl</th><th>Yön</th><th>Değer (USD)</th><th>Kaynak</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2>Veri nasıl güncelleniyor?</h2><p>GitHub Actions düzenli olarak resmî UN Comtrade API'sini kontrol eder. Son başarılı veri çekimi depoda saklanır. API başarısızsa doğrulanmamış rakam üretilmez; mevcut veriler korunur. Tarih güncelleme anıdır, gümrük işlem tarihi değildir.</p><p class="muted">Ürün sınıflandırmaları analitik amaçlıdır; bütün Evamech ürünlerini kapsamaz.</p></section>
+</main><footer>Evamech Trade Intelligence · Resmî açık ticaret istatistikleri · Kaynak: UN Comtrade</footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);let state=null,view=[];
+const fnum=n=>new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0}).format(n);
+const money=n=>Number.isFinite(Number(n))?'$'+fnum(Number(n)):'—';
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function opts(node,arr){const old=node.value;node.innerHTML=arr.map(([v,t])=>'<option value="'+escapeHTML(v)+'">'+escapeHTML(t)+'</option>').join('');if(arr.some(([v])=>String(v)===old))node.value=old;}
+function render(){if(!state)return;view=(state.records||[]).filter(r=>r.hs===el('hs').value&&r.flow===el('flow').value&&String(r.year)===el('year').value&&(el('country').value==='all'||r.reporter===el('country').value)).sort((a,b)=>b.value_usd-a.value_usd);
+el('total').textContent=view.length?money(view.reduce((s,r)=>s+r.value_usd,0)):'—';el('count').textContent=view.length?String(view.length):'0';el('period').textContent=el('year').value||'—';el('rowscount').textContent=view.length+' kayıt';
+el('rows').innerHTML=view.map(r=>'<tr><td>'+escapeHTML(r.country)+'</td><td>'+escapeHTML(r.hs)+'</td><td>'+escapeHTML(r.year)+'</td><td>'+(r.flow==='M'?'İthalat':'İhracat')+'</td><td>'+money(r.value_usd)+'</td><td><a href="'+escapeHTML(r.source_url)+'" target="_blank" rel="noopener">UN Comtrade</a></td></tr>').join('')||'<tr><td colspan="6">Bu filtrede doğrulanmış kayıt bulunmuyor.</td></tr>';
+const max=Math.max(1,...view.map(r=>r.value_usd));el('bars').innerHTML=view.length?view.map(r=>'<div class="bar"><label>'+escapeHTML(r.country)+'</label><span style="width:'+Math.round(100*r.value_usd/max)+'%"></span><em>'+money(r.value_usd)+'</em></div>').join(''):'Bu filtreye ait veri henüz yayımlanmadı veya indirilemedi.';}
+async function load(){el('status').textContent='Resmî veri kontrol ediliyor…';try{const response=await fetch('./data/trade.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Veri dosyası bulunamadı: HTTP '+response.status);const obj=await response.json();if(obj.type!=='official_country_aggregate'||!Array.isArray(obj.records))throw new Error('Geçersiz veri biçimi');state=obj;
+opts(el('hs'),Object.entries(obj.products||{}).map(([id,n])=>[id,'HS '+id+' · '+n]));opts(el('year'),(obj.coverage_years||[]).slice().reverse().map(x=>[String(x),String(x)]));opts(el('country'),[['all','Tüm ülkeler'],...Object.entries(obj.countries||{}).map(([k,v])=>[k,v])]);render();
+const date=obj.last_success?new Date(obj.last_success).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'}):'Henüz yok';
+el('status').className='info '+(obj.records.length?'good':'warn');
+el('status').textContent=obj.records.length?obj.records.length+' doğrulanmış ülke toplamı yüklendi. Son başarılı API güncellemesi: '+date+'. Sorgu hata sayısı: '+(obj.query_errors||0):'Henüz resmî veri yüklenmedi. GitHub Actions üzerinden ilk senkronizasyonu başlatın.';}
+catch(err){el('status').className='info warn';el('status').textContent='Veri okunamadı: '+err.message;}}
+function download(){if(!view.length){alert('İndirilecek resmî kayıt yok');return;}const safeCSV=x=>{let s=String(x??'');if(/^[=+@-]/.test(s.trimStart()))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};const rows=[['country','reporter','year','hs','flow','value_usd','source_url'],...view.map(r=>[r.country,r.reporter,r.year,r.hs,r.flow,r.value_usd,r.source_url])];const blob=new Blob(['\ufeff'+rows.map(r=>r.map(safeCSV).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='evamech-trade.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+for(const id of ['hs','flow','year','country'])el(id).addEventListener('change',render);el('reload').addEventListener('click',load);el('csv').addEventListener('click',download);load();setInterval(load,30*60*1000);
+</script></body></html>
