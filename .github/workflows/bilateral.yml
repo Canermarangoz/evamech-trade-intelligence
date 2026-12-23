@@ -15,6 +15,7 @@ concurrency:
 jobs:
   update-bilateral:
     runs-on: ubuntu-latest
+    timeout-minutes: 18
     steps:
       - name: Checkout latest main
         uses: actions/checkout@v4
