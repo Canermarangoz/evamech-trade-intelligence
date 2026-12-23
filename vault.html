@@ -11,6 +11,23 @@
 <div class="cards" style="margin-top:16px"><div class="kpi"><label>Özel firmalar</label><strong id="accountCount">0</strong></div><div class="kpi"><label>Teklif / sevkiyat / kanıt kayıtları</label><strong id="tradeCount">0</strong></div><div class="kpi"><label>Kaynaklı işlem / belge</label><strong id="proofCount">0</strong></div></div>
 <div class="private-col" style="margin-top:18px"><section class="panel"><h2>Özel firma takip listesi</h2><input class="secure-input" id="search" type="search" placeholder="Firma, ülke, ihtiyaç, aşama ara"><div id="accounts" style="margin-top:10px"></div></section>
 <section class="panel"><div id="accountDetail" class="empty">Düzenlemek için firma seçin.</div></section></div>
+<section class="panel hide" id="tradeEditor"><h2 id="tradeTitle">Ticari kanıt veya fiyat kaydı</h2><p class="muted">Boş alanları tahmini doldurmayın. Belgenin türünü, birim fiyat mı toplam tutar mı olduğunu ve son doğrulama kaynağını ayırın.</p>
+<form id="tradeForm"><div class="secure-grid">
+<div><label for="taccount">İlgili firma</label><select id="taccount" class="secure-input"></select></div>
+<div><label for="tkind">Kayıt tipi</label><select id="tkind" class="secure-input">
+<option>RFQ / talep</option><option>Tedarikçi teklifi</option><option>Kendi satış teklifimiz</option><option>Müşteri siparişi</option><option>Satın alma / fatura</option><option>Doğrulanmış konşimento</option><option>Üçüncü taraf ticari veri önizlemesi</option><option>Önceki görüşme</option></select></div>
+<div><label for="tdate">Tarih (belgeye göre)</label><input id="tdate" class="secure-input" type="date"></div>
+<div><label for="tcounterparty">Karşı taraf / tedarikçi / alıcı</label><input id="tcounterparty" class="secure-input" placeholder="Belgede geçen tam şirket adı"></div>
+<div class="full"><label for="tproduct">Malzeme / ürün / çap / spesifikasyon *</label><input id="tproduct" class="secure-input" required placeholder="Örn. 0.178 mm ND drawing die"></div>
+<div><label for="tquantity">Miktar</label><input id="tquantity" class="secure-input" inputmode="decimal" placeholder="Örn. 24"></div>
+<div><label for="tunit">Birim</label><input id="tunit" class="secure-input" placeholder="pcs / kg / roll / set"></div>
+<div><label for="tunitprice">Birim fiyat</label><input id="tunitprice" class="secure-input" inputmode="decimal" placeholder="Açıklanmıyorsa boş"></div>
+<div><label for="ttotal">Toplam tutar</label><input id="ttotal" class="secure-input" inputmode="decimal" placeholder="Belgedeki toplam"></div>
+<div><label for="tcurrency">Para birimi</label><select id="tcurrency" class="secure-input"><option value="">Açıklanmıyor</option><option>USD</option><option>EUR</option><option>TRY</option><option>CNY</option><option>GBP</option></select></div>
+<div><label for="tevidence">Kanıt düzeyi</label><select id="tevidence" class="secure-input"><option>Belge doğrulaması bekleniyor</option><option>Resmî sipariş / fatura</option><option>Orijinal ithalat/ihracat beyannamesi</option><option>Konşimento (B/L)</option><option>Proforma / tedarikçi teklifi</option><option>Alıcı/satıcı e-postası</option><option>Açık ticari veri önizlemesi</option><option>Sözlü görüşme</option></select></div>
+<div class="full"><label for="tsource">Belge / kaynak bağlantısı</label><input id="tsource" class="secure-input" placeholder="https://... (varsa)"></div>
+<div class="full"><label for="tnotes">Teslim şekli / HS / sevkiyat no / açıklama</label><textarea id="tnotes" class="secure-input"></textarea></div>
+</div><div class="actions"><button type="submit" class="primary">Şifreli kasaya kaydet</button><button type="button" id="tradeCancel">Vazgeç</button></div></form></section>
 <section class="panel"><h2>Alım–satım / kaynak–fiyat kayıtları</h2><p class="muted">Şirketin satın aldığını gösteren belge ile kendi satış teklifiniz birbirinden ayrılır. Fiyat alanına yalnızca gerçekten bilinen tutarı yazın; başka firmaya ait ticaret değerini müşteri fiyatı gibi kaydetmeyin.</p><div id="records" class="tablewrap"></div></section></div>
 </main><div class="footer">EVAMECH · Veriler sunucuya gönderilmez; yalnızca kullanıcı tarafından içe aktarılan içerik kasa içinde tutulur.</div>
 <script src="./assets/common.js"></script><script src="./assets/vault.js"></script></body></html>
