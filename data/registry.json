@@ -1,8 +1,37 @@
 {
   "provider": "GLEIF Global LEI Index",
-  "checked_at": null,
-  "records": [],
-  "search_count": 0,
+  "checked_at": "2026-12-23T11:41:45.188444+00:00",
+  "records": [
+    {
+      "account_id": "C019",
+      "searched_name": "Özyaşar Tel ve Galvanizleme A.Ş.",
+      "lei": "789000YXKKIC8WA1U963",
+      "legal_name": "ÖZYAŞAR TEL VE GALVANİZLEME SANAYİ ANONİM ŞİRKETİ",
+      "country_code": "TR",
+      "city": "İSTANBUL",
+      "entity_status": "ACTIVE",
+      "registration_status": "ISSUED",
+      "match_score": 1.0,
+      "evidence_status": "identity_candidate_requires_review",
+      "source_url": "https://search.gleif.org/#/record/789000YXKKIC8WA1U963",
+      "does_not_prove_trade": true
+    },
+    {
+      "account_id": "C031",
+      "searched_name": "LEONI Kablo ve Teknolojileri",
+      "lei": "529900I5FSY8PC80L906",
+      "legal_name": "LEONI Kablo ve Teknolojileri Sanayi ve Ticaret Limited Sirketi",
+      "country_code": "TR",
+      "city": "Nilüfer/Bursa",
+      "entity_status": "ACTIVE",
+      "registration_status": "ISSUED",
+      "match_score": 1.0,
+      "evidence_status": "identity_candidate_requires_review",
+      "source_url": "https://search.gleif.org/#/record/529900I5FSY8PC80L906",
+      "does_not_prove_trade": true
+    }
+  ],
+  "search_count": 19,
   "failed_searches": [],
-  "notice": "GLEIF hukuki tüzel kişi kaydıdır; ithalat/satış belgesi değildir. İlk kontrol henüz yapılmadı."
+  "notice": "Possible corporate registration matches only; not proof of imports, exporter relationships or purchases."
 }
