@@ -1,0 +1,29 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ürün Kataloğu · Evamech Trade Intelligence</title><link rel="stylesheet" href="./assets/site.css"></head><body>
+<header><div class="head"><div class="brand">EVAMECH<small>TRADE INTELLIGENCE · PRODUCT INTELLIGENCE</small></div><a style="color:#dce8f9" href="https://github.com/Canermarangoz/evamech-trade-intelligence" target="_blank" rel="noopener">GitHub projesi</a></div></header><nav id="global-nav"></nav>
+<main><h1>Çözüm ortakları ve ürün kataloğu</h1><p class="subtitle">Voge Composites, DeMa Tools, QE Diamond, Eichler+Meier, Evamech emülsiyon filtreleri ve tel–kablo üretim makinelerinin kaynaklı ürün aileleri.</p>
+<div class="notice warn"><b>Katalog kapsamı:</b> Üreticilerin kamuya açık ürün grupları listelenmiştir; tüm model/ölçü/SKU seçenekleri, stok bilgisi veya güncel teklif fiyatları değildir. HS/GTİP bir ürünün malzemesi ve kullanımına göre değişebileceğinden uzman incelemesine tabi tutulmalıdır.</div><div class="notice" id="status">Ürün kataloğu yükleniyor…</div>
+<section class="panel"><h2>Ürün araştırması</h2><div class="filters"><div class="field"><label for="query">Ürün / malzeme / kod</label><input id="query" type="search" placeholder="Örn. CVD, PET, bow, 820720"></div><div class="field"><label for="brand">Marka / tedarikçi</label><select id="brand"></select></div><div class="field"><label for="group">Ürün grubu</label><select id="group"></select></div><div class="field"><label for="hsstatus">HS kodu durumu</label><select id="hsstatus"><option value="all">Tüm durumlar</option><option value="example">Örnek HS grubu var</option><option value="review">GTİP incelemesi gerekli</option></select></div></div><div class="actions"><button id="export" class="primary">Ürün listesini CSV indir</button><a class="btn" href="./bilateral.html">Bu ürünlerin ticaretini analiz et</a></div></section>
+<div class="cards" style="margin-top:18px"><div class="kpi"><label>Kaynaklı ürün ailesi</label><strong id="total">—</strong></div><div class="kpi"><label>Marka / çözüm grubu</label><strong id="brands">—</strong></div><div class="kpi"><label>Gösterilen ürün</label><strong id="visible">—</strong></div></div>
+<section class="panel"><h2>Ürün aileleri</h2><div class="tablewrap"><table><thead><tr><th>Marka</th><th>Ürün grubu / ürün</th><th>Teknik bilgi</th><th>HS sınıflandırması</th><th>Resmî kaynak</th></tr></thead><tbody id="rows"><tr><td colspan="5">Yükleniyor…</td></tr></tbody></table></div></section>
+<section class="panel"><h2>GTİP ve ürün ayrıştırma notu</h2><p>Örneğin şekilli tel çekme haddesiyle ekstrüzyon nipeli farklı tarife yorumlarına tabi olabilir. Benzer şekilde PET/PES ve PP emülsiyon filtre medyası, ağırlık, kaplama ve kullanımına göre farklı tarife pozisyonlarında yer alabilir. Henüz doğrulanmamış ürünleri yanlış HS kodundan otomatik müşteri eşleştirmesine sokmuyoruz.</p></section></main>
+<div class="footer">EVAMECH · Ürün kaynakları ilgili satırda belirtilmiştir · Teknik özellik ve tarife kararı kontrol edilmelidir.</div>
+<script src="./assets/common.js"></script><script>
+'use strict';let all=[],shown=[];const {$,h,n,json,selectOptions,csv,status}=TI;
+function render(){
+const q=$('query').value.trim().toLocaleLowerCase('tr-TR'),b=$('brand').value,g=$('group').value,hs=$('hsstatus').value;
+shown=all.filter(x=>(!q||[x.brand,x.group,x.name,x.details,x.hs_code].join(' ').toLocaleLowerCase('tr-TR').includes(q))&&(b==='all'||x.brand===b)&&(g==='all'||x.group===g)&&(hs==='all'||(hs==='example'&&x.hs_status==='category_example')||(hs==='review'&&x.hs_status==='requires_customs_review')));
+$('visible').textContent=n(shown.length);
+$('rows').innerHTML=shown.length?shown.map(x=>'<tr><td><b>'+h(x.brand)+'</b></td><td><small>'+h(x.group)+'</small><b>'+h(x.name)+'</b></td><td>'+h(x.details)+'</td><td>'+(x.hs_code?'<span class="tag blue">HS örneği '+h(x.hs_code)+'</span>':'<span class="tag warn">GTİP kontrolü gerekli</span>')+'<small>'+h(x.note)+'</small></td><td><a href="'+h(x.source_url)+'" target="_blank" rel="noopener noreferrer">Katalog kaynağı</a></td></tr>').join(''):'<tr><td colspan="5" class="empty">Ürün bulunamadı.</td></tr>';
+}
+async function load(){
+ try{const data=await json('./data/catalog.json');all=data.products||[];
+ selectOptions('brand',[['all','Tüm markalar'],...[...new Set(all.map(x=>x.brand))].sort().map(x=>[x,x])]);
+ selectOptions('group',[['all','Tüm gruplar'],...[...new Set(all.map(x=>x.group))].sort().map(x=>[x,x])]);
+ $('total').textContent=n(all.length);$('brands').textContent=n(new Set(all.map(x=>x.brand)).size);
+ status(all.length+' ürün ailesi · '+new Set(all.map(x=>x.brand)).size+' marka / çözüm grubu · Kaynak kontrolü: '+data.version,'good');render();
+ }catch(e){status('Katalog açılamadı: '+e.message,'error');}
+}
+for(const id of ['query','brand','group','hsstatus'])$(id).addEventListener(id==='query'?'input':'change',render);
+$('export').addEventListener('click',()=>csv('evamech-urun-katalogu.csv',['Marka','Grup','Ürün','Teknik bilgi','HS örneği','HS durumu','Kaynak'],shown.map(x=>[x.brand,x.group,x.name,x.details,x.hs_code,x.note,x.source_url])));
+load();
+</script></body></html>
