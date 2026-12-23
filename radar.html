@@ -1,0 +1,72 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Firma Radar · Evamech Trade Intelligence</title><link rel="stylesheet" href="./assets/site.css"><style>
+.radar{display:grid;grid-template-columns:minmax(310px,1fr) minmax(360px,1.4fr);gap:18px;align-items:start}.radar-list{max-height:70vh;overflow:auto}.company-button{width:100%;display:block;text-align:left;background:#fff;border:0;border-bottom:1px solid #e8eef7;padding:13px;cursor:pointer;color:#172d4f}.company-button strong{display:block;font-size:14px}.company-button small{display:block;color:#61718a;margin-top:5px;font-weight:400}.company-button.active{background:#e7f0fd;border-left:4px solid #225ca1}.score{font-size:12px;border-radius:999px;background:#e4eefc;padding:3px 9px;color:#235b99;font-weight:800}.pill{padding:4px 8px;border:1px solid #d4e0ef;border-radius:999px;color:#46617e;font-size:11px;display:inline-block;margin:3px}.proof{background:#e9f7ed;border:1px solid #bee0cb;border-radius:8px;padding:12px;margin:12px 0}.uncertain{background:#fff5e6;border:1px solid #eddbb6;border-radius:8px;padding:12px;margin:12px 0}.radar table td{padding:9px}.rowlinks{display:flex;flex-wrap:wrap;gap:8px}.rowlinks a{padding:9px 12px;border-radius:8px;background:#e9f1fd;text-decoration:none;font-size:12px;border:1px solid #cadaf0}@media(max-width:900px){.radar{grid-template-columns:1fr}.radar-list{max-height:380px}}</style></head><body>
+<header><div class="head"><div class="brand">EVAMECH<small>TRADE INTELLIGENCE · ACCOUNT RADAR</small></div><a style="color:#dce8f9" href="https://github.com/Canermarangoz/evamech-trade-intelligence" target="_blank" rel="noopener">Kaynak kodu</a></div></header><nav id="global-nav"></nav>
+<main><h1>Firma Radar — müşteri ve tedarikçi araştırması</h1><p class="subtitle">Önceki çalışmalarımızda adı geçen sektör firmalarını ve uluslararası üreticileri, kamuya açık kaynaklı faaliyetleri üzerinden araştırın. İşlem kanıtını, ürün uyumu önerisini ve ülke pazarını birbirinden ayırıyoruz.</p>
+<div class="notice warn"><b>Özel ticari bilgiler bu sitede bulunmaz.</b> Mevcut teklifleriniz, müşteri ilişkisi, komisyonlar ve pazarlık fiyatları yalnızca <a href="./vault.html">şifreli özel çalışma alanında</a> tutulmalıdır. Firma bazlı alım miktarı/tutarı belgeyle doğrulanmadıysa “bilinmiyor” görünür.</div>
+<div class="notice" id="status">Kayıtlar yükleniyor…</div>
+<section class="panel"><div class="filters"><div class="field"><label for="query">Firma / sektör / malzeme</label><input type="search" id="query" placeholder="Er-Bakır, CVD, galvanizli tel..."></div><div class="field"><label for="country">Ülke</label><select id="country"></select></div><div class="field"><label for="type">Firma türü</label><select id="type"></select></div><div class="field"><label for="evidence">İşlem kanıtı</label><select id="evidence"><option value="all">Hepsi</option><option value="yes">Adı geçen sevkiyatı olan</option><option value="no">Doğrulanmış sevkiyatı olmayan</option></select></div></div></section>
+<div class="cards" style="margin-top:18px"><div class="kpi"><label>Kaynaklı firma profili</label><strong id="total">—</strong></div><div class="kpi"><label>İsmi açıklanan sevkiyat tarafı</label><strong id="known">—</strong></div><div class="kpi"><label>Filtreye uyan firma</label><strong id="visible">—</strong></div></div>
+<div class="radar" style="margin-top:18px"><section class="panel"><h2>Firma listesi</h2><p class="muted">Sıralama uygulama/ürün uyumu önceliğidir, satın alma ispatı değildir.</p><div class="radar-list" id="list"></div></section>
+<section class="panel"><div id="dossier" class="empty">Ayrıntıları görüntülemek için soldan firma seçin.</div></section></div>
+<section class="panel"><h2>Doğrudan işlem verisini aramak için</h2><p>Alıcı–satıcı adı ve gerçek ürün bilgisi yer alan ücretsiz kayıtlar ülkeye göre farklıdır. Bu sayfadaki “Açık sevkiyatları araştır” bağlantıları ilgili firma ismini kaynaklarda aramaya yarar; kendisi kanıt oluşturmaz. Arama sonuçlarından belge numarasını, tarih, ürün, ağırlık, taraflar ve açıklanmış fiyatı <a href="./vault.html">özel çalışma alanına</a> kanıt URL'siyle kaydedebilirsiniz.</p></section>
+</main><div class="footer">EVAMECH · Firma bazında alım/satım kanıtı yalnızca kaynaklı sevkiyat veya birincil belgeye dayanır.</div>
+<script src="./assets/common.js"></script><script>
+'use strict';
+const {$,h,n,usd,json,selectOptions,status}=TI;
+let companies=[],shipments=[],market=[],selected=null,visible=[];
+const countryMap={TR:'792',DE:'276',PL:'616',IT:'380',US:'842'};
+const rules={
+ copper_drawing:[['ND / PCD / CVD / Nano hadde',96,'820720'],['Hadde yenileme ve ölçüm',90,'820720'],['Emülsiyon filtreleri (PES / PP)',88,'560312'],['Tel çekme makineleri',75,'846310']],
+ fine_wire:[['İnce tel ND / Nano hadde',98,'820720'],['Filtre medyası',89,'560312'],['PCD kompaktlama',78,'820720']],
+ cable:[['Ekstrüzyon ayna ve nipel',92,'847720'],['Buncher bow ve kılavuzları',90,'847940'],['Büküm ve sarım makineleri',80,'847940'],['Emülsiyon filtreleri',65,'560312']],
+ bunching:[['Voge karbon fiber bow ve kılavuz',98,'847940'],['Yıpranma parçaları',92,'847940']],
+ steel_drawing:[['TC / PCD hadde',98,'820720'],['Karbür kılavuzlar',88,'820720'],['Filtrasyon / soğutma',78,'591190']],
+ steel_wire:[['Karbür hadde ve tel kılavuzlar',95,'820720'],['Hadde polisaj ekipmanları',70,'820720']],
+ copper_rod:[['RBD ve tavlama hatları',90,'846310'],['PCD / TC büyük çap hadde',83,'820720'],['Emülsiyon filtre ve soğutma',81,'560312']],
+ extrusion:[['Kablo ekstrüzyon kafa / nipeller',96,'847720'],['Ekstrüzyon makinesi / yedek parça',90,'847720']],
+ welding_wire:[['TC / PCD tel çekme haddeleri',95,'820720'],['Seramik kılavuz ve rulolar',85,'820720']],
+ electrical_equipment:[['Bakır/iletken işleme parçaları (proses incelemesi)',48,'820720']]
+};
+function scoreCompany(c){
+const tags=c.process_tags?.length?c.process_tags:c.tags||[];
+const options=tags.flatMap(t=>rules[t]||[]);
+const max=options.length?Math.max(...options.map(x=>x[1])):18;
+return Math.min(99,max);
+}
+function suggestions(c){const seen=new Map();for(const t of (c.process_tags||c.tags||[]))for(const r of rules[t]||[]){if(!seen.has(r[0])||seen.get(r[0])[1]<r[1])seen.set(r[0],r);}return [...seen.values()].sort((a,b)=>b[1]-a[1]).slice(0,7);}
+function sourceSearch(c,site){const query='"'+c.name+'" '+(site?'site:'+site+' ':'')+'("wire drawing" OR "buncher" OR "dies" OR "filter" OR "shipment")';return 'https://www.google.com/search?q='+encodeURIComponent(query);}
+function renderList(){let q=$('query').value.trim().toLocaleLowerCase('tr-TR'),country=$('country').value,type=$('type').value,proof=$('evidence').value;
+visible=companies.filter(c=>(!q||[c.name,c.country,c.evidence,...(c.process_tags||[])].join(' ').toLocaleLowerCase('tr-TR').includes(q))&&(country==='all'||c.country===country)&&(type==='all'||c.role===type)&&(proof==='all'||(proof==='yes')===Boolean(c.shipment_proven)));
+visible.sort((a,b)=>scoreCompany(b)-scoreCompany(a)||a.name.localeCompare(b.name,'tr'));
+$('visible').textContent=n(visible.length);
+$('list').innerHTML=visible.length?visible.map(c=>'<button class="company-button '+(selected===c.id?'active':'')+'" data-id="'+h(c.id)+'"><span class="score" style="float:right">'+scoreCompany(c)+'/100</span><strong>'+h(c.name)+'</strong><small>'+h(c.country)+' · '+h(c.shipment_proven?'Açık kayıtta geçen taraf':'Faaliyet kanıtı; alım kanıtı yok')+'</small></button>').join(''):'<div class="empty">Eşleşen firma bulunamadı.</div>';
+document.querySelectorAll('.company-button').forEach(btn=>btn.addEventListener('click',()=>select(btn.dataset.id)));
+if(!visible.some(c=>c.id===selected)){selected=visible[0]?.id||null;renderDossier();}
+}
+function select(id){selected=id;document.querySelectorAll('.company-button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));renderDossier();}
+function renderDossier(){
+const c=companies.find(c=>c.id===selected);if(!c){$('dossier').innerHTML='<div class="empty">Firma seçin.</div>';return;}
+const sug=suggestions(c);
+const related=shipments.filter(s=>[s.importer,s.supplier].some(n=>n&&n.toLocaleLowerCase('tr-TR').includes(c.name.toLocaleLowerCase('tr-TR'))));
+const iso=c.country_iso;
+const cc=countryMap[iso];
+const codes=new Set(sug.map(s=>s[2]));
+const imp=market.filter(s=>s.reporter_code===cc&&s.flow==='M'&&codes.has(s.hs)).sort((a,b)=>b.value_usd-a.value_usd).slice(0,6);
+let html='<div class="meta"><span class="tag blue">Kaynaklı firma</span><span class="score">Ürün uyumu '+scoreCompany(c)+'/100</span></div><h2 style="margin-top:12px">'+h(c.name)+'</h2><p class="muted">'+h(c.country)+' · '+h(c.role)+'</p><p>'+h(c.evidence)+'</p><div class="rowlinks"><a target="_blank" rel="noopener noreferrer" href="'+h(c.source_url)+'">Faaliyet kaynağı</a><a target="_blank" rel="noopener noreferrer" href="'+h(sourceSearch(c,''))+'">Açık kaynak araması</a><a target="_blank" rel="noopener noreferrer" href="'+h(sourceSearch(c,'importgenius.com'))+'">Konşimento araması</a><a target="_blank" rel="noopener noreferrer" href="'+h(sourceSearch(c,'volza.com'))+'">Ticari veri önizlemeleri</a><a href="./vault.html">Özel çalışma alanı</a></div>';
+html+='<div class="'+(related.length?'proof':'uncertain')+'"><b>Firma bazlı satınalma/tedarikçi kanıtı: '+(related.length?related.length+' açık kayıt':'Şu anda bulunmuyor')+'</b><div class="muted">'+(related.length?'Aşağıdaki satırlar ayrı kamuya açık sevkiyat önizlemelerindendir.':'Firma üretiminden hangi tedarikçiden ne kadar aldığı sonucu çıkarılamaz.')+'</div></div>';
+if(related.length){html+='<div class="tablewrap"><table><thead><tr><th>Tarih</th><th>Mal</th><th>Taraflar</th><th>Tutar</th></tr></thead><tbody>'+related.slice(0,9).map(r=>'<tr><td>'+h(r.arrival_date)+'</td><td>'+h(r.product_description)+'</td><td>'+h(r.supplier||'Gizli')+' → '+h(r.importer||'Gizli')+'</td><td>'+usd(r.trade_value_usd)+' <a href="'+h(r.source_url)+'" target="_blank" rel="noopener">Kaynak</a></td></tr>').join('')+'</tbody></table></div>';}
+html+='<h3 style="margin-top:20px">Üretim prosesine göre olası Evamech ürünleri</h3><p class="muted">Bu eşleştirmeler teknik uygunluk tahminidir. Satın alındığı kanıtlanmamıştır.</p>';
+html+=sug.length?'<div class="tablewrap"><table><thead><tr><th>Önerilen ürün ailesi</th><th>Teknik uyum*</th><th>HS pazar referansı</th></tr></thead><tbody>'+sug.map(s=>'<tr><td>'+h(s[0])+'</td><td>'+s[1]+'/100</td><td>'+h(s[2])+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">Firma prosesi için henüz güvenilir otomatik ürün eşlemesi yapılamadı.</p>';
+html+='<h3 style="margin-top:20px">Firmanın ülkesinde görülen ilgili ithalat yolları</h3><p class="muted">Bunlar <b>firma alışları değil</b>, bulunduğu ülkedeki 2025 HS bazlı toplam ticaret akışlarıdır. Sadece beş raporlayan ülke ve seçilmiş ticaret ortakları kapsamdadır.</p>';
+html+=imp.length?'<div class="tablewrap"><table><thead><tr><th>HS</th><th>Tedarikçi ülke</th><th>Toplam USD</th><th>USD/kg†</th></tr></thead><tbody>'+imp.map(s=>'<tr><td>'+h(s.hs)+'</td><td>'+h(s.partner_country)+'</td><td>'+usd(s.value_usd)+'</td><td>'+usd(s.average_usd_per_kg)+'</td></tr>').join('')+'</tbody></table></div>':'<div class="notice warn">Bu firma ülkesi / izlenen ürünler için mevcut seçilmiş ülke–ortak veri havuzunda sonuç yok. Bu, firmanın ithalat yapmadığını göstermez.</div>';
+html+='<p class="muted">* Skor ihtiyaç ihtimalini gösteren basit kural eşleştirmesidir; ticari kanıt veya satınalma olasılığı yüzdesi değildir. † USD/kg ulusal değer / net kg; fatura fiyatı değil. Son kaynak kontrolü: '+h(c.verified_at||'—')+'.</p>';
+$('dossier').innerHTML=html;
+}
+async function load(){try{const [c,s,b]=await Promise.all([json('./data/companies.json'),json('./data/shipments.json'),json('./data/bilateral.json')]);
+companies=c.companies||[];shipments=s.records||[];market=b.records||[];
+selectOptions('country',[['all','Tüm ülkeler'],...[...new Set(companies.map(x=>x.country))].sort().map(x=>[x,x])]);selectOptions('type',[['all','Tüm türler'],...[...new Set(companies.map(x=>x.role))].sort().map(x=>[x,x])]);
+$('total').textContent=n(companies.length);$('known').textContent=n(companies.filter(x=>x.shipment_proven).length);
+status(companies.length+' kaynaklı firma · '+shipments.length+' açık sevkiyat örneği · '+market.length+' ülke-ortak verisi. Firma ticaret bağlantısı varsayımlardan değil, kanıtlardan oluşturulur.','good');renderList();}catch(e){status('Veri yükleme sorunu: '+e.message,'error');}}
+for(const id of ['query','country','type','evidence'])$(id).addEventListener(id==='query'?'input':'change',renderList);
+load();
+</script></body></html>
