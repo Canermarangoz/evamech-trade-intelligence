@@ -114,7 +114,7 @@ function tradeEditor(record=null){
   activeTradeEdit=record?.id||null;
   $('tradeTitle').textContent=record?'İşlem veya fiyat kaydını düzenle':'Yeni işlem, sevkiyat veya fiyat kaydı';
   $('taccount').innerHTML=data.accounts.map(a=>option(a.id,a.name,record?.account_id||(getAccount()?.id||data.accounts[0].id))).join('');
-  const val=(id,value)=>$(id).value=String(value||'');
+  const val=(id,value)=>{const ctl=$(id),v=String(value??'');if(ctl.tagName==='SELECT'&&v&&![...ctl.options].some(o=>o.value===v))ctl.add(new Option(v,v));ctl.value=v;};
   val('tkind',record?.kind||'Tedarikçi teklifi');val('tdate',record?.date||new Date().toISOString().slice(0,10));
   val('tcounterparty',record?.counterparty);val('tproduct',record?.product);val('tquantity',record?.quantity);
   val('tunit',record?.unit);val('tunitprice',record?.unit_price);val('ttotal',record?.total_value);
