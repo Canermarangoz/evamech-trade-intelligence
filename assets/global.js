@@ -198,7 +198,7 @@ async function load(){
   try{const w=await json('./data/discovery_queue.json');for(const x of w.candidates||[])addCompany(x);}catch(err){/* Discovery is optional */}
   for(const p of personal)overlayPrivate(p);
   configure();
-  status(leads.filter(x=>!isSupplier(x)&&x.source_class!=='wikimedia_category_lead').length+' kaynaklı müşteri adayı / profil · '+new Set(leads.filter(x=>!isSupplier(x)).map(x=>x.country)).size+' ülke · '+shipments.length+' açık sevkiyat örneği. '+(privateLoaded?'Özel listeniz geçici olarak eşleştirildi.':'Özel müşteri listeniz henüz bu sayfaya eklenmedi.'),'good');
+  status(leads.filter(x=>!isSupplier(x)&&x.source_class!=='wikimedia_category_lead').length+' kaynaklı müşteri adayı / profil · '+new Set(leads.filter(x=>!isSupplier(x)&&x.source_class!=='wikimedia_category_lead').map(x=>x.country)).size+' ülke · '+shipments.length+' açık sevkiyat örneği. '+(privateLoaded?'Özel listeniz geçici olarak eşleştirildi.':'Özel müşteri listeniz henüz bu sayfaya eklenmedi.'),'good');
  }catch(e){status('Firma havuzu açılamadı: '+e.message,'error');}
 }
 $('loadVault').addEventListener('click',async()=>{
