@@ -1,0 +1,38 @@
+name: Discover additional public wire-cable company names
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '32 4 * * 3'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/discover.yml'
+permissions:
+  contents: write
+concurrency:
+  group: evamech-wikimedia-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve public sector-category suggestions
+        run: python scripts/discover_public.py
+      - name: Save research queue
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/discovery_queue.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: update Wikimedia research-only lead suggestions'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
