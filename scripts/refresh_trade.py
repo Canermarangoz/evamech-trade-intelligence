@@ -10,7 +10,20 @@ import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/"data"/"trade.json"
-PRODUCTS={"820720":"Metal çekme ve ekstrüzyon haddeleri","847940":"Halat ve kablo yapım makineleri","847720":"Ekstrüderler"}
+PRODUCTS={"820720":"Metal çekme / ekstrüzyon haddeleri (HS6 genel)",
+"847940":"Halat / kablo yapım makineleri (HS6 genel)",
+"847720":"Plastik ekstrüderler (HS6 genel)",
+"846310":"Tel / profil çekme tezgahları (HS6 genel)",
+"846330":"Tel işleme makineleri (HS6 genel)",
+"842129":"Sıvı filtreleme ve arıtma makineleri (HS6 genel)",
+"560312":"Sentetik filament dokusuz yüzey 25–70 g/m² (yalnız filtre değil)",
+"560313":"Sentetik filament dokusuz yüzey 70–150 g/m² (yalnız filtre değil)",
+"560314":"Sentetik filament dokusuz yüzey >150 g/m² (yalnız filtre değil)",
+"560392":"Diğer dokusuz yüzey 25–70 g/m² (yalnız filtre değil)",
+"560393":"Diğer dokusuz yüzey 70–150 g/m² (yalnız filtre değil)",
+"560394":"Diğer dokusuz yüzey >150 g/m² (yalnız filtre değil)",
+"591190":"Teknik tekstil eşya (yalnız filtre değil)",
+"710510":"Elmas tozu ve kırıntıları (HS6 genel)"}
 REPORTERS={"276":"Almanya","616":"Polonya","250":"Fransa","380":"İtalya","792":"Türkiye","156":"Çin","356":"Hindistan","842":"ABD","031":"Azerbaycan","012":"Cezayir"}
 # Actual numeric reporter IDs have no leading zeros.
 REPORTERS={str(int(k)):v for k,v in REPORTERS.items()}
@@ -69,7 +82,7 @@ def main():
     if stamp and os.getenv("FORCE_REFRESH")!="1":
         try:
             age=dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(stamp)
-            if age.total_seconds()<6*86400:
+            if age.total_seconds()<6*86400 and set(old.get("products", {}))==set(PRODUCTS):
                 print("Recent successful snapshot retained:",stamp)
                 return
         except ValueError:
