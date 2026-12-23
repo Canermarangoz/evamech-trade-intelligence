@@ -213,6 +213,38 @@
       "verified_at": "2026-12-23",
       "shipment_proven": true,
       "invoice_price_available": false
+    },
+    {
+      "id": "C015",
+      "name": "LINKZ CABLES MEXICO S DE R L DE C V",
+      "country": "Meksika",
+      "role": "Açık sevkiyat kaydında ithalatçı / consignee",
+      "evidence": "2026 konşimento önizlemesinde tel çekme makinesi ve farklı üretim ekipmanları içeren yükün alıcı/consignee kaydı",
+      "source_url": "https://www.importgenius.com/suppliers/jin-s-copper-industries-co-limite",
+      "tags": [
+        "verified_shipment",
+        "wire_drawing",
+        "machines"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": true,
+      "invoice_price_available": false
+    },
+    {
+      "id": "C016",
+      "name": "JIN'S COPPER INDUSTRIES CO., LIMITE",
+      "country": "Çin / Hong Kong (kaynak adresi)",
+      "role": "Açık sevkiyat kaydında gönderici / shipper",
+      "evidence": "2026 konşimento önizlemelerinde LINKZ CABLES MEXICO için tel çekme makinesi, işlik ekipmanları ve hadde dahil çeşitli sevkiyatlar",
+      "source_url": "https://www.importgenius.com/suppliers/jin-s-copper-industries-co-limite",
+      "tags": [
+        "verified_shipment",
+        "machines",
+        "dies"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": true,
+      "invoice_price_available": false
     }
   ]
 }
