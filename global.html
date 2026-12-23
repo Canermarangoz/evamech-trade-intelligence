@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Küresel Müşteri Bulma · Evamech Trade Intelligence</title>
+<link rel="stylesheet" href="./assets/site.css">
+<style>
+.hero{background:linear-gradient(125deg,#142d51,#315f92);padding:25px 26px;border-radius:15px;color:white;margin:20px 0}
+.hero h1{color:white;margin:0}.hero p{color:#d4e5f8;margin:9px 0 0;max-width:840px}
+.customer-layout{display:grid;grid-template-columns:minmax(330px,.92fr) minmax(360px,1.38fr);gap:16px;margin-top:16px}
+.customer-list{max-height:720px;overflow-y:auto}.lead-option{display:block;text-align:left;width:100%;border:0;border-bottom:1px solid #e6ecf3;border-radius:0;background:#fff;padding:13px 11px;color:#172a47;cursor:pointer}.lead-option:hover{background:#f4f8fe}.lead-option.selected{background:#e7f1ff;border-left:4px solid #1b599b;padding-left:7px}.lead-option b{font-size:14px;display:block}.lead-option small{color:#677890;font-size:12px;display:block;margin-top:5px;line-height:1.4}
+.match-pill{display:inline-block;background:#e6f0ff;color:#244d84;padding:4px 7px;font-size:11px;border-radius:20px;font-weight:650}
+.dossier-line{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.score-chip{background:#e8f0ff;color:#275b96;border-radius:9px;padding:7px 10px;font-weight:750;font-size:13px}
+.dossier table th,.dossier table td{font-size:12px;padding:9px}.mini-note{background:#f6f8fc;border-left:3px solid #7e99bc;padding:12px;margin:12px 0;font-size:13px;line-height:1.5}
+.privacy-box{background:#fff4e5;border-color:#eccb97}.switch-line{display:flex;align-items:center;gap:7px;color:#62748c;font-size:13px}.switch-line input{width:16px;height:16px}
+@media(max-width:950px){.customer-layout{grid-template-columns:1fr}.customer-list{max-height:420px}}@media(max-width:600px){.hero{padding:20px}.hero h1{font-size:23px}}
+</style>
+</head><body>
+<header><div class="head"><div class="brand">EVAMECH<small>GLOBAL CUSTOMER DISCOVERY · BUSINESS DEVELOPMENT</small></div><a href="https://github.com/Canermarangoz/evamech-trade-intelligence" target="_blank" rel="noopener" style="color:#e1eeff">GitHub / Kaynak</a></div></header>
+<nav id="global-nav"></nav>
+<main>
+<div class="hero"><h1>Küresel müşteri bulma motoru</h1><p>Tel çekme, bakır/alüminyum iletken, çelik tel, kablo, otomotiv kabloları, ekstrüzyon ve büküm üreticileri. Evamech ürünlerine göre adayları araştırın, mevcut portföyünüzle özel olarak eşleştirin.</p></div>
+<div class="notice warn">**Not:** Firma adının bir üretici listesinde bulunması, belirli bir Voge, DeMa, QE, Eichler+Meier ürününü satın aldığı anlamına gelmez. Kaynaklı alıcı–satıcı/konşimento bilgileri mevcutsa ayrı gösterilir. “Uyum puanı” ürün/proses eşleşmesidir; satın alma ihtimali veya ticaret hacmi değildir.</div>
+<div class="notice" id="status">Küresel firma listesi yükleniyor…</div>
+<div class="cards" style="margin-top:15px">
+<div class="kpi"><label>Kaynaklı firma / tesis adayı</label><strong id="totalCompanies">—</strong></div>
+<div class="kpi"><label>Kapsanan ülke</label><strong id="totalCountries">—</strong></div>
+<div class="kpi"><label>Eşleşen hedef firma</label><strong id="visibleCompanies">—</strong></div>
+</div>
+<section class="panel">
+<h2>Hedef müşterileri filtreleyin</h2>
+<div class="filters">
+<div class="field"><label for="query">Firma / ürün / ülke / proses</label><input id="query" type="search" placeholder="Örn. Canada, Nexans, PCD, büküm..." autocomplete="off"></div>
+<div class="field"><label for="region">Bölge</label><select id="region"></select></div>
+<div class="field"><label for="country">Ülke</label><select id="country"></select></div>
+<div class="field"><label for="segment">Üretim alanı</label><select id="segment"></select></div>
+</div>
+<div class="filters" style="margin-top:13px">
+<div class="field"><label for="interest">Evamech ürün ailesi</label><select id="interest"></select></div>
+<div class="field"><label for="source">Kaynak türü</label><select id="source"></select></div>
+<div class="field"><label for="relstatus">Özel portföy aşaması</label><select id="relstatus"></select></div>
+<div class="field"><label for="order">Sıralama</label><select id="order"><option value="fit">Teknik ürün uyumu</option><option value="name">Firma adı (A–Z)</option><option value="country">Ülke (A–Z)</option><option value="relation">Özel ilişki / satış aşaması</option></select></div>
+</div>
+<div class="actions">
+<button class="primary" id="download">Filtrelenmiş müşteri adaylarını CSV indir</button>
+<label class="btn" for="privateInput">🔒 Kendi müşteri listenizi yerel olarak ekleyin</label>
+<input type="file" id="privateInput" accept=".json,application/json" style="display:none">
+<button id="clearPrivate" style="display:none">Özel listeyi kaldır</button>
+<button id="reset">Filtreleri temizle</button>
+</div>
+<p class="muted" style="margin-top:10px">Özel JSON yalnızca tarayıcınızda okunur ve dosya sunucuya gönderilmez. Sekmeyi kapatınca bu ekranın geçici özel bilgileri kaybolur. Kaynaklar arasında <a href="https://europacable.eu/" target="_blank" rel="noopener">Europacable</a>, <a href="https://wcmainc.org/wcmadirectory/index" target="_blank" rel="noopener">WCMA</a> ve <a href="https://mcma.org.my/member/" target="_blank" rel="noopener">MCMA</a> var.</p>
+</section>
+<div class="customer-layout">
+<section class="panel"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h2>Hedef müşteri listesi</h2><span class="tag blue" id="resultLabel">—</span></div>
+<div class="customer-list" id="leadList"><div class="empty">Yükleniyor…</div></div></section>
+<section class="panel dossier"><div id="dossier" class="empty">Bir firma seçin; üretim alanı, önerilen Evamech ürünleri ve mevcut işlem kanıtlarını inceleyin.</div></section>
+</div>
+<section class="panel"><h2>Gerçek alım/satım bilgilerini nereden bulacağız?</h2>
+<p>Açık konşimento veri örnekleri varsa firma kartında görünür. Diğer firmalarda, hazır aramalarla üretim tesisi, teknik satın alma sayfası, ithalatçı kayıtları ve konşimento kaynaklarına geçebilirsiniz. Yalnızca doğrulanan tedarikçi, ürün, tarih, miktar ve fiyatlar “kanıtlı” sayılabilir; bilinmeyenler açık kalır.</p>
+<p>Hedef ülkenin ilgili HS kodu ithalat toplamını firmanın kişisel alım tutarı olarak göstermiyoruz. Hesaplanan USD/kg, birim satış fiyatı değildir. Genel pazar karşılaştırmaları için <a href="./bilateral.html">ülke–ticaret ortağı analizini</a> kullanın.</p></section>
+</main>
+<div class="footer">Evamech Global Customer Discovery · Kamuya açık firma/üretici kaynakları · Ticaret verileri kanıt seviyesiyle ayrıştırılır · Özel müşteriler sunucuya kaydedilmez.</div>
+<script src="./assets/common.js"></script>
+<script src="./assets/global.js"></script>
+</body></html>
