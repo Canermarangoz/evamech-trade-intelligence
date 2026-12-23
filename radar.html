@@ -13,7 +13,7 @@
 <script src="./assets/common.js"></script><script>
 'use strict';
 const {$,h,n,usd,json,selectOptions,status}=TI;
-let companies=[],shipments=[],market=[],selected=null,visible=[];
+let companies=[],shipments=[],market=[],registry=[],selected=null,visible=[];
 const countryMap={TR:'792',DE:'276',PL:'616',IT:'380',US:'842'};
 const rules={
  copper_drawing:[['ND / PCD / CVD / Nano hadde',96,'820720'],['Hadde yenileme ve ölçüm',90,'820720'],['Emülsiyon filtreleri (PES / PP)',88,'560312'],['Tel çekme makineleri',75,'846310']],
@@ -55,6 +55,8 @@ const imp=market.filter(s=>s.reporter_code===cc&&s.flow==='M'&&codes.has(s.hs)).
 let html='<div class="meta"><span class="tag blue">Kaynaklı firma</span><span class="score">Ürün uyumu '+scoreCompany(c)+'/100</span></div><h2 style="margin-top:12px">'+h(c.name)+'</h2><p class="muted">'+h(c.country)+' · '+h(c.role)+'</p><p>'+h(c.evidence)+'</p><div class="rowlinks"><a target="_blank" rel="noopener noreferrer" href="'+h(c.source_url)+'">Faaliyet kaynağı</a><a target="_blank" rel="noopener noreferrer" href="'+h(sourceSearch(c,''))+'">Açık kaynak araması</a><a target="_blank" rel="noopener noreferrer" href="'+h(sourceSearch(c,'importgenius.com'))+'">Konşimento araması</a><a target="_blank" rel="noopener noreferrer" href="'+h(sourceSearch(c,'volza.com'))+'">Ticari veri önizlemeleri</a><a href="./vault.html">Özel çalışma alanı</a></div>';
 html+='<div class="'+(related.length?'proof':'uncertain')+'"><b>Firma bazlı satınalma/tedarikçi kanıtı: '+(related.length?related.length+' açık kayıt':'Şu anda bulunmuyor')+'</b><div class="muted">'+(related.length?'Aşağıdaki satırlar ayrı kamuya açık sevkiyat önizlemelerindendir.':'Firma üretiminden hangi tedarikçiden ne kadar aldığı sonucu çıkarılamaz.')+'</div></div>';
 if(related.length){html+='<div class="tablewrap"><table><thead><tr><th>Tarih</th><th>Mal</th><th>Taraflar</th><th>Tutar</th></tr></thead><tbody>'+related.slice(0,9).map(r=>'<tr><td>'+h(r.arrival_date)+'</td><td>'+h(r.product_description)+'</td><td>'+h(r.supplier||'Gizli')+' → '+h(r.importer||'Gizli')+'</td><td>'+usd(r.trade_value_usd)+' <a href="'+h(r.source_url)+'" target="_blank" rel="noopener">Kaynak</a></td></tr>').join('')+'</tbody></table></div>';}
+const registryMatches=registry.filter(x=>x.account_id===c.id);
+if(registryMatches.length){html+='<h3 style="margin-top:20px">GLEIF tüzel kişi eşleşme adayları</h3><p class="muted">Sicil adayları otomatik isim+ülke eşlemesidir; manuel kimlik kontrolü gerekir. İthalat belgesi değildir.</p><div class="tablewrap"><table><thead><tr><th>Resmî ad</th><th>LEI</th><th>Ad eşleşmesi</th><th>Kaynak</th></tr></thead><tbody>'+registryMatches.map(x=>'<tr><td>'+h(x.legal_name)+'</td><td class="mono">'+h(x.lei)+'</td><td>'+Math.round(100*x.match_score)+'%*</td><td><a href="'+h(x.source_url)+'" target="_blank" rel="noopener">GLEIF</a></td></tr>').join('')+'</tbody></table></div>';}
 html+='<h3 style="margin-top:20px">Üretim prosesine göre olası Evamech ürünleri</h3><p class="muted">Bu eşleştirmeler teknik uygunluk tahminidir. Satın alındığı kanıtlanmamıştır.</p>';
 html+=sug.length?'<div class="tablewrap"><table><thead><tr><th>Önerilen ürün ailesi</th><th>Teknik uyum*</th><th>HS pazar referansı</th></tr></thead><tbody>'+sug.map(s=>'<tr><td>'+h(s[0])+'</td><td>'+s[1]+'/100</td><td>'+h(s[2])+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">Firma prosesi için henüz güvenilir otomatik ürün eşlemesi yapılamadı.</p>';
 html+='<h3 style="margin-top:20px">Firmanın ülkesinde görülen ilgili ithalat yolları</h3><p class="muted">Bunlar <b>firma alışları değil</b>, bulunduğu ülkedeki 2025 HS bazlı toplam ticaret akışlarıdır. Sadece beş raporlayan ülke ve seçilmiş ticaret ortakları kapsamdadır.</p>';
@@ -63,7 +65,7 @@ html+='<p class="muted">* Skor ihtiyaç ihtimalini gösteren basit kural eşleş
 $('dossier').innerHTML=html;
 }
 async function load(){try{const [c,s,b]=await Promise.all([json('./data/companies.json'),json('./data/shipments.json'),json('./data/bilateral.json')]);
-companies=c.companies||[];shipments=s.records||[];market=b.records||[];
+companies=c.companies||[];shipments=s.records||[];market=b.records||[];try{const reg=await json('./data/registry.json');registry=reg.records||[];}catch{registry=[];}
 selectOptions('country',[['all','Tüm ülkeler'],...[...new Set(companies.map(x=>x.country))].sort().map(x=>[x,x])]);selectOptions('type',[['all','Tüm türler'],...[...new Set(companies.map(x=>x.role))].sort().map(x=>[x,x])]);
 $('total').textContent=n(companies.length);$('known').textContent=n(companies.filter(x=>x.shipment_proven).length);
 status(companies.length+' kaynaklı firma · '+shipments.length+' açık sevkiyat örneği · '+market.length+' ülke-ortak verisi. Firma ticaret bağlantısı varsayımlardan değil, kanıtlardan oluşturulur.','good');renderList();}catch(e){status('Veri yükleme sorunu: '+e.message,'error');}}
