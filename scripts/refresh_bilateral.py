@@ -15,7 +15,14 @@ BASE="https://comtradeapi.un.org/data/v1/get/C/A/HS"
 REPORTERS={"276":"Almanya","616":"Polonya","792":"Türkiye","380":"İtalya","842":"ABD"}
 PRODUCTS={"820720":"Metal çekme / ekstrüzyon haddeleri",
           "847940":"Halat / kablo yapım makineleri",
-          "847720":"Plastik ekstrüderler"}
+          "847720":"Plastik ekstrüderler",
+          "846310":"Tel/metal çekme tezgahları",
+          "842129":"Sıvı filtrasyon makineleri (genel)",
+          "560312":"Filament dokusuz yüzey 25–70 g/m² (genel)",
+          "560313":"Filament dokusuz yüzey 70–150 g/m² (genel)",
+          "560393":"Diğer dokusuz yüzey 70–150 g/m² (genel)",
+          "591190":"Teknik tekstil eşya (genel)",
+          "710510":"Elmas tozu/kırıntıları (genel)"}
 # Deliberately bounded and auditable partner coverage; not the complete world.
 PARTNERS={"12":"Cezayir","31":"Azerbaycan","36":"Avustralya","56":"Belçika","124":"Kanada","156":"Çin","250":"Fransa","276":"Almanya","356":"Hindistan","380":"İtalya","392":"Japonya","410":"Güney Kore","484":"Meksika","504":"Fas","616":"Polonya","643":"Rusya","702":"Singapur","704":"Vietnam","724":"İspanya","752":"İsveç","784":"Birleşik Arap Emirlikleri","788":"Tunus","792":"Türkiye","826":"Birleşik Krallık","842":"ABD"}
 YEAR=dt.datetime.now(dt.timezone.utc).year-1
@@ -86,7 +93,7 @@ def main():
     last=old.get("last_success")
     if last and os.getenv("FORCE_REFRESH")!="1":
         try:
-            if (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(last)).total_seconds()<6*86400:
+            if (dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(last)).total_seconds()<6*86400 and set(old.get('tracked_codes',[]))==set(PRODUCTS):
                 print("Valid weekly snapshot exists:",last)
                 return
         except ValueError: pass
@@ -115,7 +122,7 @@ def main():
     if not rows:
         raise SystemExit("No partner rows returned; empty snapshot NOT published")
     data=dict(provider="UN Comtrade",type="official_bilateral_aggregates",
-      last_success=stamp(),reference_year=YEAR,partner_scope="Selected 25 trade partner codes; not worldwide coverage",partner_codes=list(PARTNERS),records=sorted(
+      last_success=stamp(),reference_year=YEAR,partner_scope="Selected 25 trade partner codes; not worldwide coverage",partner_codes=list(PARTNERS),tracked_codes=list(PRODUCTS),records=sorted(
       (r for r in rows.values() if int(r["year"])==YEAR),
       key=lambda r:(r["hs"],r["flow"],r["country"],-r["value_usd"])),
       successful_queries=successes,errors=errors,
