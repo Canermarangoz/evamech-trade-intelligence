@@ -1,0 +1,16 @@
+{
+  "provider": "UN Comtrade",
+  "type": "official_country_aggregate",
+  "last_success": null,
+  "coverage_years": [],
+  "products": {
+    "820720": "Metal çekme ve ekstrüzyon haddeleri",
+    "847720": "Ekstrüderler",
+    "847940": "Halat ve kablo yapım makineleri"
+  },
+  "countries": {},
+  "records": [],
+  "query_successes": 0,
+  "query_errors": 0,
+  "notice": "Only official country/year/HS aggregates; not companies or shipments."
+}
