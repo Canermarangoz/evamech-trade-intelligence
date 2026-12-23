@@ -1,0 +1,37 @@
+name: Verify company identities (GLEIF)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 3 * * 3'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/registry.yml'
+permissions:
+  contents: write
+concurrency:
+  group: evamech-registry
+  cancel-in-progress: false
+jobs:
+  refresh-gleif:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Query public GLEIF entity index
+        run: python scripts/refresh_registry.py
+      - name: Commit only updated public legal entity suggestions
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/registry.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: refresh verified-company registry candidates'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
