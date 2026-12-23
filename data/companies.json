@@ -347,7 +347,7 @@
       "name": "Sarkuysan Elektrolitik Bakır Sanayi ve Ticaret A.Ş.",
       "country": "Türkiye",
       "role": "Sektörel üretici / firma profili",
-      "evidence": "Elektrolitik bakır, bakır tel, emaye tel ve iletken üretimi",
+      "evidence": "Elektrolitik bakır, bakır tel, emaye tel ve iletken üretimi; ABD konşimento önizlemesinde Sark Wire Corp'a 15.07.2026 tarihli karma yedek parça sevkiyatında gönderici olarak yer alıyor; ithalat kanıtı değil.",
       "source_url": "https://www.sarkuysan.com/sayfalar/kurumsal-yonetim-bilgileri",
       "tags": [
         "copper_drawing",
@@ -355,16 +355,17 @@
         "copper_rod"
       ],
       "verified_at": "2026-12-23",
-      "shipment_proven": false,
+      "shipment_proven": true,
       "invoice_price_available": false,
       "country_iso": "TR",
-      "evidence_level": "official_business_activity",
+      "evidence_level": "public_export_shipment_preview",
       "purchase_from_specific_supplier_proven": false,
       "process_tags": [
         "copper_drawing",
         "fine_wire",
         "copper_rod"
-      ]
+      ],
+      "export_shipment_proven": true
     },
     {
       "id": "C018",
@@ -720,6 +721,29 @@
         "cable",
         "copper_drawing",
         "verified_shipment"
+      ],
+      "process_tags": [
+        "copper_drawing",
+        "fine_wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": true,
+      "invoice_price_available": false,
+      "evidence_level": "public_import_shipment_preview",
+      "purchase_from_specific_supplier_proven": true
+    },
+    {
+      "id": "C034",
+      "name": "Sark Wire Corp.",
+      "country": "ABD",
+      "country_iso": "US",
+      "role": "Açık sevkiyat kaydında ithalatçı / alıcı",
+      "evidence": "Sarkuysan tarafından gönderilen 15 Temmuz 2026 tarihli karma bakım ve yedek parça sevkiyatının kayıtlı alıcısı.",
+      "source_url": "https://www.importgenius.com/suppliers/sarkuysan-elekt-bakir-san-ve-tic",
+      "tags": [
+        "verified_shipment",
+        "wire",
+        "copper"
       ],
       "process_tags": [
         "copper_drawing",
