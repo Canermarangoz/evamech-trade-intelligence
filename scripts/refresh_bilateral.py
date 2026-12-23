@@ -17,7 +17,7 @@ PRODUCTS={"820720":"Metal çekme / ekstrüzyon haddeleri",
           "847940":"Halat / kablo yapım makineleri",
           "847720":"Plastik ekstrüderler"}
 # Deliberately bounded and auditable partner coverage; not the complete world.
-PARTNERS={str(x):str(x) for x in [12,31,36,56,124,156,250,276,356,380,392,410,484,504,616,643,702,704,724,752,784,788,792,826,842]}
+PARTNERS={"12":"Cezayir","31":"Azerbaycan","36":"Avustralya","56":"Belçika","124":"Kanada","156":"Çin","250":"Fransa","276":"Almanya","356":"Hindistan","380":"İtalya","392":"Japonya","410":"Güney Kore","484":"Meksika","504":"Fas","616":"Polonya","643":"Rusya","702":"Singapur","704":"Vietnam","724":"İspanya","752":"İsveç","784":"Birleşik Arap Emirlikleri","788":"Tunus","792":"Türkiye","826":"Birleşik Krallık","842":"ABD"}
 YEAR=dt.datetime.now(dt.timezone.utc).year-1
 def stamp():
     return dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -70,7 +70,7 @@ def fetch(reporter, code, flow, key):
         k=(reporter,str(YEAR),flow,code,partner)
         if k in result:raise ValueError("Non-unique partner aggregate: "+repr(k))
         result[k]=dict(country=REPORTERS[reporter],reporter_code=reporter,
-           partner_country=str(item.get("partnerDesc") or "Bilinmeyen / kod "+partner),
+           partner_country=PARTNERS.get(partner) or str(item.get("partnerDesc") or "Bilinmeyen / kod "+partner),
            partner_code=partner,year=YEAR,flow=flow,hs=code,product=PRODUCTS[code],
            value_usd=val,net_weight_kg=kg,quantity=qty,
            quantity_unit=item.get("qtyUnitAbbr"),average_usd_per_kg=average,
