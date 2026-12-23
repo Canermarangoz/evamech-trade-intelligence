@@ -101,29 +101,43 @@ function renderRecords(){
  const rows=data.records.filter(x=>!selected||x.account_id===selected).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  $('records').innerHTML=rows.length?'<table><thead><tr><th>Tarih</th><th>Kayıt türü</th><th>Ürün / taraf</th><th>Miktar / fiyat / tutar</th><th>Kanıt</th><th>İşlem</th></tr></thead><tbody>'+rows.map(x=>{
   const url=/^https?:\/\//.test(x.source_url||'')?'<a target="_blank" rel="noopener noreferrer" href="'+h(x.source_url)+'">Belge / Kaynak</a>':'';
-  return '<tr><td>'+h(x.date)+'</td><td>'+h(x.kind)+'</td><td><b>'+h(x.product)+'</b><small>'+h(x.counterparty||'Taraf bilgisi yok')+'</small></td><td>'+h(x.quantity||'—')+' '+h(x.unit||'')+'<small>Fiyat: '+h(x.unit_price||'—')+' '+h(x.currency||'')+' · Toplam: '+h(x.total_value||'—')+' '+h(x.currency||'')+'</small></td><td>'+h(x.evidence||'—')+'<small>'+h(x.notes||'')+'</small>'+url+'</td><td><button data-delete="'+h(x.id)+'">Sil</button></td></tr>';
+  return '<tr><td>'+h(x.date)+'</td><td>'+h(x.kind)+'</td><td><b>'+h(x.product)+'</b><small>'+h(x.counterparty||'Taraf bilgisi yok')+'</small></td><td>'+h(x.quantity||'—')+' '+h(x.unit||'')+'<small>Fiyat: '+h(x.unit_price||'—')+' '+h(x.currency||'')+' · Toplam: '+h(x.total_value||'—')+' '+h(x.currency||'')+'</small></td><td>'+h(x.evidence||'—')+'<small>'+h(x.notes||'')+'</small>'+url+'</td><td><button data-edit="'+h(x.id)+'">Düzenle</button> <button data-delete="'+h(x.id)+'">Sil</button></td></tr>';
  }).join('')+'</tbody></table>':'<div class="empty">Seçili firma için kayıt yok. “Ticaret / teklif kaydı” ekleyebilirsiniz.</div>';
+ $('records').querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',()=>{const row=data.records.find(x=>x.id===btn.dataset.edit);if(row)tradeEditor(row);}));
  $('records').querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',async()=>{if(!confirm('Bu ticaret/teklif kaydı silinsin mi?'))return;data.records=data.records.filter(x=>x.id!==btn.dataset.delete);await save();render();}));
 }
 $('search').addEventListener('input',render);
 $('newAccount').addEventListener('click',async()=>{const name=prompt('Yeni özel firma adı:');if(!name||!name.trim())return;const x={id:uid(),name:name.trim(),country:'',stage:'Araştırma',interest:'',notes:'',next_action:'',source:'Kullanıcı tarafından eklendi',updated_at:new Date().toISOString()};data.accounts.push(x);selected=x.id;await save();render();msg('Yeni firma eklendi. Sağdaki karttan düzenleyin.','good');});
-$('newTrade').addEventListener('click',async()=>{
- if(!data.accounts.length){msg('Önce firma kaydı oluşturun.','warn');return;}
- const account=getAccount()||data.accounts[0];
- const product=prompt('Ürün / hizmet açıklaması:');if(!product||!product.trim())return;
- const kind=prompt('Kayıt türü (Örn. Tedarikçi teklifi / Müşteri siparişi / Açık konşimento / Kendi satış teklifi / RFQ):','Tedarikçi teklifi')||'Not';
- const date=prompt('İşlem veya teklif tarihi (YYYY-AA-GG):',new Date().toISOString().slice(0,10))||'';
- const counterparty=prompt('Karşı taraf adı (belgede geçiyorsa):','')||'';
- const quantity=prompt('Miktar (biliniyorsa):','')||'';
- const unit=prompt('Birim (pcs, kg, m, rolls...):','')||'';
- const unit_price=prompt('Birim fiyat (bilinmiyorsa boş bırakın):','')||'';
- const total_value=prompt('Toplam tutar (bilinmiyorsa boş bırakın):','')||'';
- const currency=prompt('Para birimi (EUR, USD, TRY...):','')||'';
- const evidence=prompt('Kanıt tipi (belge, proforma, e-posta, halka açık önizleme, sadece görüşme):','Sadece görüşme')||'';
- const source_url=prompt('Kaynak/belge URL (varsa, tercihen özel bağlantı):','')||'';
- const notes=prompt('Ek not / incoterm / çap / kalite / tedarikçi bilgisi:','')||'';
- data.records.push({id:uid(),account_id:account.id,date,kind,product:product.trim(),counterparty,quantity,unit,unit_price,total_value,currency,evidence,source_url,notes});
- try{await save();render();msg('İşlem/teklif kaydı şifreli kasaya kaydedildi.','good');}catch(err){msg('Kaydetme hatası: '+err.message,'error');}
+let activeTradeEdit=null;
+function tradeEditor(record=null){
+  if(!data.accounts.length){msg('Önce özel firma kaydı oluşturun.','warn');return;}
+  activeTradeEdit=record?.id||null;
+  $('tradeTitle').textContent=record?'İşlem veya fiyat kaydını düzenle':'Yeni işlem, sevkiyat veya fiyat kaydı';
+  $('taccount').innerHTML=data.accounts.map(a=>option(a.id,a.name,record?.account_id||(getAccount()?.id||data.accounts[0].id))).join('');
+  const val=(id,value)=>$(id).value=String(value||'');
+  val('tkind',record?.kind||'Tedarikçi teklifi');val('tdate',record?.date||new Date().toISOString().slice(0,10));
+  val('tcounterparty',record?.counterparty);val('tproduct',record?.product);val('tquantity',record?.quantity);
+  val('tunit',record?.unit);val('tunitprice',record?.unit_price);val('ttotal',record?.total_value);
+  val('tcurrency',record?.currency);val('tevidence',record?.evidence||'Belge doğrulaması bekleniyor');
+  val('tsource',record?.source_url);val('tnotes',record?.notes);
+  $('tradeEditor').classList.remove('hide');
+  $('tradeEditor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('newTrade').addEventListener('click',()=>tradeEditor());
+$('tradeCancel').addEventListener('click',()=>{$('tradeEditor').classList.add('hide');activeTradeEdit=null;});
+$('tradeForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const obj={account_id:$('taccount').value,date:$('tdate').value,kind:$('tkind').value,
+    counterparty:$('tcounterparty').value.trim(),product:$('tproduct').value.trim(),
+    quantity:$('tquantity').value.trim(),unit:$('tunit').value.trim(),
+    unit_price:$('tunitprice').value.trim(),total_value:$('ttotal').value.trim(),
+    currency:$('tcurrency').value,evidence:$('tevidence').value,
+    source_url:$('tsource').value.trim(),notes:$('tnotes').value.trim()};
+  if(!obj.product){msg('Ürün açıklaması gerekli.','warn');return;}
+  if(activeTradeEdit){const row=data.records.find(x=>x.id===activeTradeEdit);if(!row){msg('Düzenlenen kayıt bulunamadı.','error');return;}Object.assign(row,obj);}
+  else data.records.push({id:uid(),...obj});
+  try{await save();selected=obj.account_id;$('tradeEditor').classList.add('hide');activeTradeEdit=null;render();msg('Belge ve fiyat bilgileri şifreli kasaya kaydedildi.','good');}
+  catch(err){msg('Kaydetme hatası: '+err.message,'error');}
 });
 if(!window.crypto?.subtle||!window.localStorage){msg('Tarayıcı Web Crypto veya yerel depolamayı desteklemiyor. HTTPS ve güncel tarayıcı kullanın.','error');$('unlock').disabled=true;}else setupGate();
 })();
