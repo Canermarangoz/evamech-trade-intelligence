@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -40,8 +41,19 @@ def get_data(reporter,year,flow,key):
     request=urllib.request.Request(url,headers={"Accept":"application/json",
         "User-Agent":"EvamechTradeIntelligence/1.0",
         "Ocp-Apim-Subscription-Key":key})
-    with urllib.request.urlopen(request,timeout=40) as response:
-        payload=json.load(response)
+    payload=None
+    for trial in range(3):
+        try:
+            with urllib.request.urlopen(request,timeout=40) as response:
+                payload=json.load(response)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code in (429,500,502,503,504) and trial<2:
+                delay=(10,25)[trial]
+                print("Retry",exc.code,"reporter",reporter,"year",year,"flow",flow,"after",delay,"seconds")
+                time.sleep(delay)
+                continue
+            raise
     if not isinstance(payload,dict) or not isinstance(payload.get("data"),list):
         raise ValueError("Unexpected response shape")
     if payload.get("error"):
@@ -82,7 +94,7 @@ def main():
     if stamp and os.getenv("FORCE_REFRESH")!="1":
         try:
             age=dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(stamp)
-            if age.total_seconds()<6*86400 and set(old.get("products", {}))==set(PRODUCTS):
+            if age.total_seconds()<6*86400 and set(old.get("products", {}))==set(PRODUCTS) and old.get("query_errors",1)==0:
                 print("Recent successful snapshot retained:",stamp)
                 return
         except ValueError:
@@ -109,7 +121,7 @@ def main():
                     print("ERROR",errors[-1])
                     if len(errors)>=6 and success==0:
                         break
-                time.sleep(.3)
+                time.sleep(1.0)
             if len(errors)>=6 and success==0:
                 break
         if len(errors)>=6 and success==0:
