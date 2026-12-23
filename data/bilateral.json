@@ -1,0 +1,10 @@
+{
+  "provider": "UN Comtrade",
+  "type": "official_bilateral_aggregates",
+  "last_success": null,
+  "reference_year": 2025,
+  "records": [],
+  "successful_queries": [],
+  "errors": [],
+  "notice": "Henüz ilk başarılı ülke-ortak sorgusu yapılmadı; sıfır ticaret anlamına gelmez."
+}
