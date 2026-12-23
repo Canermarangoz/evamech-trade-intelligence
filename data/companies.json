@@ -1,7 +1,7 @@
 {
   "status": "publicly_source_checked",
   "checked_at": "2026-12-23",
-  "notice": "Şirket faaliyetinin doğrulanması belirli ürünü satın aldığını veya belirli tarihte ticaret yaptığını kanıtlamaz. Yalnızca açık konşimento kaynaklı şirketler işlem kaydıyla eşleştirildi.",
+  "notice": "Firma üretim sürecinden olası ürün kullanımı çıkarılabilir; hiçbir tahmini eşleştirme doğrudan satınalma, tedarikçi ya da fiyat kanıtı değildir. Evamech'in özel CRM ilişkileri kamuya açık dosyaya aktarılmamıştır.",
   "companies": [
     {
       "id": "C001",
@@ -16,7 +16,12 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "bow"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C002",
@@ -31,7 +36,13 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "dies",
+        "extrusion"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C003",
@@ -46,7 +57,12 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "dies"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C004",
@@ -61,7 +77,10 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C005",
@@ -77,7 +96,13 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "dies",
+        "bow"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C006",
@@ -92,7 +117,15 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "country_iso": "TR",
+      "process_tags": [
+        "copper_drawing",
+        "fine_wire",
+        "copper_rod"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C007",
@@ -107,7 +140,14 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "country_iso": "FR",
+      "process_tags": [
+        "copper_rod",
+        "copper_drawing"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C008",
@@ -122,7 +162,15 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "country_iso": "AZ",
+      "process_tags": [
+        "cable",
+        "copper_drawing",
+        "extrusion"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C009",
@@ -137,7 +185,14 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "country_iso": "NL",
+      "process_tags": [
+        "cable",
+        "extrusion"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C010",
@@ -152,7 +207,14 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "country_iso": "DK",
+      "process_tags": [
+        "cable",
+        "extrusion"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C011",
@@ -167,7 +229,13 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "country_iso": "DE",
+      "process_tags": [
+        "cable"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C012",
@@ -182,7 +250,14 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": false,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": false,
+      "country_iso": "US",
+      "process_tags": [
+        "copper_rod",
+        "copper_drawing"
+      ],
+      "evidence_level": "official_business_activity"
     },
     {
       "id": "C013",
@@ -197,7 +272,12 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": true,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": true,
+      "process_tags": [
+        "dies"
+      ],
+      "evidence_level": "public_shipment_preview"
     },
     {
       "id": "C014",
@@ -212,7 +292,12 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": true,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": true,
+      "process_tags": [
+        "dies"
+      ],
+      "evidence_level": "public_shipment_preview"
     },
     {
       "id": "C015",
@@ -228,7 +313,12 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": true,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": true,
+      "process_tags": [
+        "wire_drawing"
+      ],
+      "evidence_level": "public_shipment_preview"
     },
     {
       "id": "C016",
@@ -244,7 +334,378 @@
       ],
       "verified_at": "2026-12-23",
       "shipment_proven": true,
-      "invoice_price_available": false
+      "invoice_price_available": false,
+      "purchase_from_specific_supplier_proven": true,
+      "process_tags": [
+        "dies"
+      ],
+      "evidence_level": "public_shipment_preview"
+    },
+    {
+      "id": "C017",
+      "name": "Sarkuysan Elektrolitik Bakır Sanayi ve Ticaret A.Ş.",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Elektrolitik bakır, bakır tel, emaye tel ve iletken üretimi",
+      "source_url": "https://www.sarkuysan.com/sayfalar/kurumsal-yonetim-bilgileri",
+      "tags": [
+        "copper_drawing",
+        "fine_wire",
+        "copper_rod"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "copper_drawing",
+        "fine_wire",
+        "copper_rod"
+      ]
+    },
+    {
+      "id": "C018",
+      "name": "Adaylar Bakır Sanayi ve Ticaret",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Oksijensiz OFHC bakır filmaşin ve tel üretimi",
+      "source_url": "https://adaylarbakir.com.tr/tr/urunler",
+      "tags": [
+        "copper_drawing",
+        "copper_rod"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "copper_drawing",
+        "copper_rod"
+      ]
+    },
+    {
+      "id": "C019",
+      "name": "Özyaşar Tel ve Galvanizleme A.Ş.",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Soğuk çekilmiş ve sıcak daldırma galvanizli çelik tel",
+      "source_url": "https://www.ozyasar.com.tr/kurumsal/hakkimizda",
+      "tags": [
+        "steel_drawing",
+        "steel_wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "steel_drawing",
+        "steel_wire"
+      ]
+    },
+    {
+      "id": "C020",
+      "name": "Pamukkale Kablo",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Kablo, bakır filmaşin, çoklu tel çekme ve büküm prosesleri",
+      "source_url": "https://www.pk.com.tr/uretimtesisleri3.html",
+      "tags": [
+        "copper_drawing",
+        "cable",
+        "fine_wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "copper_drawing",
+        "cable",
+        "fine_wire"
+      ]
+    },
+    {
+      "id": "C021",
+      "name": "Göldağı Kablo",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Elektrik kablosu, bakır eritme, tel çekme ve büküm",
+      "source_url": "https://www.kablo.com/hakkimizda/uretim-tesisleri/bakir-isleme-tesisi/",
+      "tags": [
+        "copper_drawing",
+        "cable",
+        "bunching"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "copper_drawing",
+        "cable"
+      ]
+    },
+    {
+      "id": "C022",
+      "name": "Ünal Kablo",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Enerji, data, silikon, sinyal, kontrol ve özel kablolar",
+      "source_url": "https://www.unalkablo.com/tr-tr/Corporate/AboutUs",
+      "tags": [
+        "cable",
+        "bunching",
+        "extrusion"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "cable",
+        "extrusion"
+      ]
+    },
+    {
+      "id": "C023",
+      "name": "Boyhes Kablolama",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Bakır LAN/data kablosu üretimi",
+      "source_url": "https://boyhes.com/Home/About",
+      "tags": [
+        "copper_drawing",
+        "cable",
+        "fine_wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "copper_drawing",
+        "cable",
+        "fine_wire"
+      ]
+    },
+    {
+      "id": "C024",
+      "name": "Astor Enerji A.Ş.",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Transformatör, enerji dağıtım ve OG anahtarlama ürünleri imalatı",
+      "source_url": "https://astoras.com.tr/hakkimizda/",
+      "tags": [
+        "electrical_equipment"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": []
+    },
+    {
+      "id": "C025",
+      "name": "Magmaweld",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "MIG/MAG, TIG ve özlü kaynak teli ile kaynak ekipmanı üretimi",
+      "source_url": "https://www.magmaweld.com/company-presentation-g-241",
+      "tags": [
+        "welding_wire",
+        "steel_wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "welding_wire",
+        "steel_wire"
+      ]
+    },
+    {
+      "id": "C026",
+      "name": "Baku Cable Goknur LTD",
+      "country": "Azerbaycan",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Enerji ve elektrik kablosu, bakır iletkenli kablo üretimi",
+      "source_url": "https://www.goknurbaki.az/about-us",
+      "tags": [
+        "cable",
+        "copper_drawing",
+        "extrusion"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "AZ",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "cable",
+        "copper_drawing",
+        "extrusion"
+      ]
+    },
+    {
+      "id": "C027",
+      "name": "Atom Metal SARL",
+      "country": "Cezayir",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Çelik tel çekme, galvanizli tel, kaynaklı tel örgü ve panel çit imalatı",
+      "source_url": "https://pagesjaunes-dz.com/Companies/detail/323317a53cab7f5aa4f677823683d17b/atom-metal",
+      "tags": [
+        "steel_wire",
+        "steel_drawing"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "DZ",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "steel_wire",
+        "steel_drawing"
+      ]
+    },
+    {
+      "id": "C028",
+      "name": "Aeris Stream Copper Manufacturing LLC",
+      "country": "Birleşik Arap Emirlikleri",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Continuus-Properzi teknolojili bakır filmaşin üretimi",
+      "source_url": "https://aeriscopper.ae/",
+      "tags": [
+        "copper_rod",
+        "copper_drawing"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "AE",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "copper_rod",
+        "copper_drawing"
+      ]
+    },
+    {
+      "id": "C029",
+      "name": "Reka Cables (Nexans) – Keuruu",
+      "country": "Finlandiya",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Keuruu tesisinde bakır tel çekme, enerji ve özel kablo üretimi",
+      "source_url": "https://www.rekacables.com/about-reka/our-production-plants/",
+      "tags": [
+        "cable",
+        "copper_drawing",
+        "fine_wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "FI",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "cable",
+        "copper_drawing",
+        "fine_wire"
+      ]
+    },
+    {
+      "id": "C030",
+      "name": "LTC by Nexans (La Triveneta Cavi)",
+      "country": "İtalya",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Alçak/orta gerilim kablosu ve entegre bakır tel çekme",
+      "source_url": "https://latrivenetacavi.nexans.com/en/company.html",
+      "tags": [
+        "cable",
+        "copper_drawing",
+        "extrusion"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "IT",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "cable",
+        "copper_drawing",
+        "extrusion"
+      ]
+    },
+    {
+      "id": "C031",
+      "name": "LEONI Kablo ve Teknolojileri",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Gemlik/Bursa'da otomotiv ve endüstriyel kablo üretimi",
+      "source_url": "https://www.leonicables.com/about-us/locations",
+      "tags": [
+        "cable",
+        "copper_drawing",
+        "fine_wire"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "cable",
+        "copper_drawing",
+        "fine_wire"
+      ]
+    },
+    {
+      "id": "C032",
+      "name": "Türk Prysmian Kablo ve Sistemleri A.Ş.",
+      "country": "Türkiye",
+      "role": "Sektörel üretici / firma profili",
+      "evidence": "Mudanya'da enerji ve haberleşme kabloları üretimi",
+      "source_url": "https://delegations.tim.org.tr/event/ghana-accra-2025/company/prysmian-4",
+      "tags": [
+        "cable",
+        "copper_drawing",
+        "extrusion"
+      ],
+      "verified_at": "2026-12-23",
+      "shipment_proven": false,
+      "invoice_price_available": false,
+      "country_iso": "TR",
+      "evidence_level": "official_business_activity",
+      "purchase_from_specific_supplier_proven": false,
+      "process_tags": [
+        "cable",
+        "copper_drawing",
+        "extrusion"
+      ]
     }
   ]
 }
