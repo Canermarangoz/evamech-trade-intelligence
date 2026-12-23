@@ -2,7 +2,7 @@
   "version": 1,
   "refreshed_at": "2026-12-23",
   "scope": "Publicly sourced companies from regional associations and manufacturer sites, NOT worldwide exhaustive directory",
-  "count": 125,
+  "count": 159,
   "attribution": [
     "https://europacable.eu/",
     "https://wcmainc.org/wcmadirectory/index",
@@ -18,7 +18,15 @@
     "https://www.shenghua-cable.com/",
     "https://www.lscns.com/",
     "https://sumitomoelectric.com/",
-    "https://www.furukawaelectric.com/en/company/group/cs_america.html"
+    "https://www.furukawaelectric.com/en/company/group/cs_america.html",
+    "https://kabloder.org/kurumsal-uyelerimiz/",
+    "https://www.elsewedyelectric.com/product?id=4",
+    "https://www.elsewedyelectric.com/facility?id=3",
+    "https://jeddahcables.com/",
+    "https://bahra-electric.com/about-us/",
+    "https://ducab.com/our-companies/",
+    "https://www.voksel.co.id/en",
+    "https://www.riyadh-cables.com/"
   ],
   "candidates": [
     {
@@ -4063,6 +4071,1056 @@
       "confirmed_supplier": null,
       "confirmed_price": null,
       "record_type": "public_market_prospect"
+    },
+    {
+      "id": "G0126",
+      "name": "2M Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0127",
+      "name": "Başoğlu Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0128",
+      "name": "Demirer Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0129",
+      "name": "Emek Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0130",
+      "name": "Erse Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0131",
+      "name": "Etabir Birleşik Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0132",
+      "name": "Hes Hacılar Elektrik",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0133",
+      "name": "Mega Metal",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "metal_wire",
+      "processes": [
+        "copper_aluminium_drawing",
+        "fine_wire_drawing"
+      ],
+      "evamech_matches": [
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines",
+        "ND / Nano drawing dies",
+        "Filter media"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0134",
+      "name": "Nexans Türkiye",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0135",
+      "name": "Önder Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0136",
+      "name": "Öznur Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0137",
+      "name": "Pamukkale Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0138",
+      "name": "Reçber Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "data_cable",
+      "processes": [
+        "data_cable_extrusion",
+        "fine_wire_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "ND / Nano drawing dies",
+        "Filter media"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0139",
+      "name": "Şahinler Metal",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "metal_wire",
+      "processes": [
+        "copper_aluminium_drawing",
+        "fine_wire_drawing"
+      ],
+      "evamech_matches": [
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines",
+        "ND / Nano drawing dies",
+        "Filter media"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0140",
+      "name": "Samm Teknoloji",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "fiber_cable",
+      "processes": [
+        "fiber_extrusion",
+        "fiber_stranding"
+      ],
+      "evamech_matches": [
+        "Polymer extrusion tools (technical verification required)",
+        "Stranding machinery (technical verification required)"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0141",
+      "name": "Türk Prysmian",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0142",
+      "name": "Turkuaz Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0143",
+      "name": "Unika Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0144",
+      "name": "Untel Kabloları",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0145",
+      "name": "Vatan Kablo",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0146",
+      "name": "Er-Bakır",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "metal_wire",
+      "processes": [
+        "copper_aluminium_drawing",
+        "fine_wire_drawing"
+      ],
+      "evamech_matches": [
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines",
+        "ND / Nano drawing dies",
+        "Filter media"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0147",
+      "name": "Sarkuysan",
+      "country": "Türkiye",
+      "region": "Türkiye",
+      "segment": "metal_wire",
+      "processes": [
+        "copper_aluminium_drawing",
+        "fine_wire_drawing"
+      ],
+      "evamech_matches": [
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines",
+        "ND / Nano drawing dies",
+        "Filter media"
+      ],
+      "source_url": "https://kabloder.org/kurumsal-uyelerimiz/",
+      "website": null,
+      "source_class": "industry_association_membership",
+      "confidence": "association_membership",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0148",
+      "name": "Elsewedy Electric Cables Egypt",
+      "country": "Mısır",
+      "region": "Afrika",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://www.elsewedyelectric.com/product?id=4",
+      "website": "https://www.elsewedyelectric.com/",
+      "source_class": "manufacturer_official_site",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0149",
+      "name": "Elsewedy Electric Special Cables",
+      "country": "Mısır",
+      "region": "Afrika",
+      "segment": "specialty_cable",
+      "processes": [
+        "cable_extrusion",
+        "fine_wire_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "ND / Nano drawing dies",
+        "Filter media"
+      ],
+      "source_url": "https://www.elsewedyelectric.com/facility?id=3",
+      "website": "https://www.elsewedyelectric.com/",
+      "source_class": "manufacturer_official_site",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0150",
+      "name": "Jeddah Cables",
+      "country": "Suudi Arabistan",
+      "region": "Orta Doğu",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://jeddahcables.com/",
+      "website": "https://jeddahcables.com/",
+      "source_class": "manufacturer_official_site",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0151",
+      "name": "Bahra Electric (Bahra Cables)",
+      "country": "Suudi Arabistan",
+      "region": "Orta Doğu",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://bahra-electric.com/about-us/",
+      "website": "https://bahra-electric.com/",
+      "source_class": "manufacturer_official_site",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0152",
+      "name": "National Cables Factory Oman",
+      "country": "Umman",
+      "region": "Orta Doğu",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://ducab.com/our-companies/",
+      "website": "https://ducab.com/",
+      "source_class": "manufacturer_official_site",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0153",
+      "name": "Ducab",
+      "country": "Birleşik Arap Emirlikleri",
+      "region": "Orta Doğu",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://ducab.com/our-companies/",
+      "website": "https://ducab.com/",
+      "source_class": "manufacturer_official_site",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0154",
+      "name": "Voksel Electric",
+      "country": "Endonezya",
+      "region": "Güneydoğu Asya",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://www.voksel.co.id/en",
+      "website": "https://www.voksel.co.id/en",
+      "source_class": "manufacturer_official_site",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0155",
+      "name": "Riyadh Cables Group",
+      "country": "Suudi Arabistan",
+      "region": "Orta Doğu",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://www.riyadh-cables.com/",
+      "website": "https://www.riyadh-cables.com/",
+      "source_class": "manufacturer_site_unchecked",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0156",
+      "name": "Elsewedy Electric Ethiopia",
+      "country": "Etiyopya",
+      "region": "Afrika",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://www.elsewedyelectric.com/product?id=4",
+      "website": "https://www.elsewedyelectric.com/",
+      "source_class": "manufacturer_group_country_activity",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0157",
+      "name": "Elsewedy Electric Algeria",
+      "country": "Cezayir",
+      "region": "Afrika",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://www.elsewedyelectric.com/product?id=4",
+      "website": "https://www.elsewedyelectric.com/",
+      "source_class": "manufacturer_group_country_activity",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0158",
+      "name": "Elsewedy Electric Qatar",
+      "country": "Katar",
+      "region": "Orta Doğu",
+      "segment": "power_cable",
+      "processes": [
+        "cable_extrusion",
+        "conductor_stranding",
+        "copper_aluminium_drawing"
+      ],
+      "evamech_matches": [
+        "Extrusion dies/nipples",
+        "Extrusion line equipment",
+        "Voge carbon-fibre bows",
+        "Bunching machines",
+        "Zirconia guides",
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines"
+      ],
+      "source_url": "https://www.elsewedyelectric.com/product?id=4",
+      "website": "https://www.elsewedyelectric.com/",
+      "source_class": "manufacturer_group_country_activity",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
+    },
+    {
+      "id": "G0159",
+      "name": "Condumex Plant Brazil",
+      "country": "Brezilya",
+      "region": "Latin Amerika",
+      "segment": "metal_wire",
+      "processes": [
+        "copper_aluminium_drawing",
+        "fine_wire_drawing"
+      ],
+      "evamech_matches": [
+        "ND / PCD / TC drawing dies",
+        "PES/PP emulsion filters",
+        "Drawing machines",
+        "ND / Nano drawing dies",
+        "Filter media"
+      ],
+      "source_url": "https://www.condumex.com/en/quienes-somos/",
+      "website": "https://www.condumex.com/",
+      "source_class": "manufacturer_official_site",
+      "confidence": "manufacturer_site",
+      "record_type": "public_market_prospect",
+      "verified_on": "2026-12-23",
+      "purchasing_evidence": false,
+      "confirmed_supplier": null,
+      "confirmed_price": null,
+      "evidence": "Firma / grup üretimi açık kaynak veya dernek üyesi olarak geçmektedir; tesisin üretim hattı ve Evamech ürün kullanımı ayrıca teyit gerektirir."
     }
   ]
 }
