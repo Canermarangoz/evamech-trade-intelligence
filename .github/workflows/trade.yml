@@ -1,56 +1,31 @@
-name: Update trade data and publish
+name: Publish Evamech Trade Intelligence
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '47 5 * * *'
   push:
     branches: [main]
-    paths-ignore:
-      - 'data/trade.json'
+    paths:
+      - '*.html'
+      - 'assets/**'
+      - 'data/**'
+      - '.github/workflows/trade.yml'
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 concurrency:
   group: evamech-trade-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
-  refresh-and-deploy:
+  publish:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout latest main (safe for reruns)
+      - name: Checkout current main
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
-      - name: Sync latest upstream before refresh
-        run: git pull --ff-only origin main
-      - name: Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Fetch official statistics
-        id: fetch
-        continue-on-error: true
-        env:
-          COMTRADE_API_KEY: ${{ secrets.COMTRADE_API_KEY }}
-        run: python scripts/refresh_trade.py
-      - name: Commit verified data when changed
-        if: steps.fetch.outcome == 'success'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/trade.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'chore: refresh official trade data'
-            git pull --rebase origin main
-            git push origin HEAD:main
-          else
-            echo "Snapshot unchanged; no data commit needed."
-          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static website
