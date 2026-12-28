@@ -1,5 +1,8 @@
 name: Publish Evamech Trade Intelligence
 on:
+  workflow_run:
+    workflows: ['Daily sales intelligence source status']
+    types: [completed]
   workflow_dispatch:
   push:
     branches: [main]
@@ -17,6 +20,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
