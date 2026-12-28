@@ -1,6 +1,6 @@
 {
   "provider": "GLEIF Global LEI Index",
-  "checked_at": "2026-12-23T11:41:45.188444+00:00",
+  "checked_at": "2026-12-28T18:48:35.497092+00:00",
   "records": [
     {
       "account_id": "C019",
@@ -31,7 +31,7 @@
       "does_not_prove_trade": true
     }
   ],
-  "search_count": 19,
+  "search_count": 20,
   "failed_searches": [],
   "notice": "Possible corporate registration matches only; not proof of imports, exporter relationships or purchases."
 }
