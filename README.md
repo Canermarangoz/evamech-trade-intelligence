@@ -1,68 +1,49 @@
-# Evamech Trade Intelligence — Küresel Müşteri Bulma
+# Evamech Trade Intelligence — Günlük İş Geliştirme
 
-## Yeni ana ekran: Küresel Müşteri Bulma
+Evamech için tel, kablo ve iletken üreticilerini araştıran; resmî uluslararası ticaret istatistiklerini, açık kaynak firma/konşimento verilerini ve kullanıcıya özel şifreli satış aksiyonlarını tek projede birleştiren web uygulaması.
 
-`global.html` — tel/kablo/iletken üreticilerinden kaynaklı hedef müşteri arama ekranı.
+**[Günlük Satış Komuta Merkezi](https://canermarangoz.github.io/evamech-trade-intelligence/cockpit.html)** · **[Küresel Müşteri Bulma](https://canermarangoz.github.io/evamech-trade-intelligence/global.html)** · **[Türkçe Kullanım Kılavuzu](KULLANIM_KILAVUZU.md)**
 
-- 159 bölgesel dernek veya üretici sitesinden kaynaklı ek şirket/tesis adayı, 37 ülke.
-- `data/companies.json` içindeki ilave firma profilleriyle birleştirilir; listede tekrarlar azaltılır.
-- Bölge, ülke, üretim grubu, Evamech ürünleri (hadde, bow, filtre, ekstrüzyon, makine, kılavuz) ve ilişki durumuna göre filtreler.
-- Firma detayında kaynak bağlantısı, imalatla teknik ürün eşleşmesi, mümkünse alıcı/satıcı adı içeren açık sevkiyat örnekleri ve araştırma bağlantıları.
-- **Kendi müşterileriniz:** `/vault.html` üzerinde şifreli kasa oluşturup özel JSON portföyünü bir kez içe alın. `global.html` → "Şifreli CRM kasamdaki müşterileri aç" ile aynı tarayıcıdaki özel listeyi şifre çözüp geçici olarak karşılaştırın. Parola sunucuya gönderilmez. İsterseniz açık JSON'yu sadece tarayıcı belleğine yükleyebilirsiniz; açık dosyayı GitHub'a yüklemeyin.
-- GitHub Pages + tarayıcı yerel depolama tek kullanıcı / tek cihaz çözümüdür; kurumsal çok kullanıcılı CRM/kalıcı yedek yerine geçmez.
-- Wikipedia kategori isimlerinden gelen 41 yeni **doğrulanmamış araştırma adayı**, normal üretici listesinden ayrı filtrede tutulur. `.github/workflows/discover.yml` bu listeyi haftalık günceller.
+## İşlevler
 
-**Temel sınır:** 180 civarı kamuya açık kaynaklı üretici/profil kaydı, dünyadaki tüm firmalar demek değildir. Arama sisteminde ürün ihtiyacı, tahmini uygunluk, şirket faaliyeti veya ülke ithalat değeri **belirli firmanın kimden ne kadar satın aldığına kanıt değildir.** Bu alanlar sadece açık sevkiyat/fatura belgesi bulunduğunda doğrulanmış olarak gösterilir. Ticari veri platformlarının otomatik ücretli veri erişimini ücretsizmiş gibi taklit etmiyoruz.
+| Modül | Kullanım |
+|---|---|
+| `cockpit.html` | Günlük kaynak sağlığı, yeni araştırma adayları, satış aksiyonları, vadesi gelen takipler, şifreli CRM |
+| `global.html` | Ülke, bölge, sektör, makine/proses, ürün eşleşmesiyle üretici arama; kaynaktan belge araştırma; özel müşteri eşleştirme |
+| `monthly.html` | UN Comtrade resmî son 6 ay HS/ülke ithalat ihracat dönemleri (ilk API senkronizasyonundan sonra) |
+| `bilateral.html` | Ülke–ticaret ortağı/HS yıllık toplamları ve hesaplanan USD/kg |
+| `index.html` | Resmî yıllık ülke/HS toplamları |
+| `shipments.html` | Belge bağlantılı, tarihli, kısmi kamuya açık konşimento/ticari veri önizlemeleri; açıklanan miktar ve tutarlar |
+| `catalog.html` | Voge, DeMa, QE, Eichler+Meier, Evamech PES/PP filtreleri ve Eastmac ürün aileleri |
+| `vault.html` | Tek cihazda AES-GCM ile şifrelenen firma/teklif/fiyat/ticari kayıt defteri |
 
+## Veri kaynaklarının kanıt düzeyi
 
-Ücretsiz, kaynak gösterebilen uluslararası tel / kablo ticareti araştırma prototipi.
+- **UN Comtrade**: Gerçek resmî ülke–ürün / ülke–ticaret ortağı değerleri, aylık/yıllık. **Firma bazında kimden ne kadar alındığını göstermez.**
+- **Üretici/dernek açık kaynakları**: Bir firmanın varlığı veya sektör ilişkisi; tek başına spesifik ürün alım kanıtı değildir.
+- **Açık konşimento/ticari platform önizlemeleri**: Kaynakta belirtilen alıcı, satıcı, ürün, tarih, ağırlık, varsa tutar. Tam dünya kapsamı veya fatura fiyatı değildir.
+- **GLEIF**: Tüzel kişi ve isim araması; yeni araştırma isimleri **üretici olduğu doğrulanmadan** ayrı filtrelenir. `data/lei_discovery.json` ve `data/discovery_queue.json` kesin müşteri listesi değildir.
+- **Özel müşteri verileri**: Tamamen tarayıcı kasasında; açık GitHub deposuna yüklenmez.
 
-## Canlı modüller
+## Otomatik yenileme
 
-- **[Genel Bakış](index.html):** UN Comtrade resmî yıllık ülke / HS6 / ithalat-ihracat toplamları.
-- **[Ticaret Ortakları](bilateral.html):** seçilmiş 5 raporlayan ülkenin 25 ticaret ortağına yönelik yıllık HS6 akışları, toplam USD, net ağırlık ve **hesaplanan ortalama USD/kg**. Bu bir şirketin fatura fiyatı değildir; tüm dünya kapsamı değildir.
-- **[Firmalar](companies.html):** kaynak doğrulaması yapılmış gerçek şirket ve faaliyet profilleri. Şirket faaliyetini kanıtlamak, belirli bir ithalat yaptığını kanıtlamak değildir.
-- **[Gerçek Sevkiyatlar](shipments.html):** kamuya açık konşimento ve ticari veri önizlemelerinden kaynağı görülebilen tarihli örnekler. Tarihsel ve kısmi; fiyatlar sadece kaynakta açıklanıyorsa görünür.
-- **[Ürün Kataloğu](catalog.html):** Voge, DeMa, QE, Eichler+Meier, Evamech emülsiyon filtreleri ve Eastmac makine aileleri. Bütün SKU'lar değildir. HS eşleştirmeleri gümrük uzmanı incelemesi gerektirebilir.
+GitHub Actions üzerinden **günlük kontrol** yapılır:
 
-## Kaynak doğruluğu
+- `trade-refresh.yml`: UN Comtrade yıllık resmî veri (API kotasını koruyarak son doğrulanmış veriyi tutar).
+- `bilateral.yml`: Ülke–partner–HS toplamları.
+- `monthly.yml`: Son altı ay için resmî aylık toplamlar.
+- `registry.yml`: GLEIF şirket kimlik adayları.
+- `lei-discovery.yml`: Üretici olduğu henüz kanıtlanmamış yeni GLEIF isim araştırmaları.
+- `discover.yml`: Wikipedia sektör adı araştırma adayları.
+- `daily-ops.yml`: Son kontrol tarihleri, kaynak hataları, kayıt sayıları, günlük değişiklik kaydı.
+- `trade.yml`: GitHub Pages yayını.
 
-| Veri dosyası | İçerik | Tedarikçi / alıcı kanıtı |
-|---|---|---|
-| `data/trade.json` | UN Comtrade ülke toplamları | Hayır |
-| `data/bilateral.json` | UN Comtrade ülke/partner toplamları | Hayır |
-| `data/companies.json` | Kamuya açık şirket faaliyet bilgileri | Sadece ayrıca kaynaklı sevkiyat varsa |
-| `data/shipments.json` | Kamuya açık örnek sevkiyatlar | Kaynakta görüldüğü ölçüde |
-| `data/catalog.json` | Üretici ürün aileleri | İthalat/satış delili değildir |
+Yayımlanan istatistiğin rapor dönemi ve günlük çalıştırma tarihi **farklı kavramlardır**. Sorgu hatasında önceki doğrulanmış veri korunur. GitHub zamanlanmış görevleri gecikebilir ve kamuya açık depolar uzun süre hareketsiz kaldığında devre dışı bırakılabilir.
 
-**Veri kuralı:** Bilinmeyen ihracatçı, alıcı, tarihler, miktarlar veya fiyatlar asla uydurulmaz. `null` değerleri “açıklanmıyor” demektir. Konşimentonun brüt kg bilgisi adet fiyatı hesaplamak için kullanılamaz.
+## Gizlilik / lisans
 
-## Otomatik güncellemeler
+Bu GitHub deposu **herkese açıktır**. Gizli müşteri fiyatı, sipariş, kişisel iletişim ve komisyonları buraya göndermeyin. Mevcut `vault.html` ve `cockpit.html` kasası tek tarayıcıda şifreli çalışır, otomatik cihazlar arası eşitleme içermez. Düzenli şifreli yedek alın. Kurumsal çok kullanıcılı kullanım için ayrı kimlik doğrulamalı özel sunucu ve izin modeli gereklidir.
 
-1. `.github/workflows/trade.yml` — her gün 05:47 UTC'de resmî ülke toplamı kontrolü; API kotasını korumak için doğrulanmış dosya 6 günden gençse yeniden indirilmez.
-2. `.github/workflows/bilateral.yml` — her Pazartesi 04:17 UTC'de ülke/ortak verisi; 5 raporlayan ülke, 25 seçili partner ve 3 doğrulanmış HS kategorisi. Diğer ülkeler veya ürün kodları için yeni kanıt ve API kotası değerlendirmesi gerekir.
-3. GitHub Actions başarılı veri senkronizasyonunda sonuçları `main` dalına kaydeder, Pages yeniden yayımlanır.
-4. API başarısızlığı sıfır ticaret anlamına gelmez. Önceki doğrulanmış dosya korunur; sorgu hataları iş akışı kayıtlarına yazılır.
+**Kritik sınır:** Ücretsiz resmî veri ve açık kaynak araştırmasıyla dünyadaki her şirketin gerçek tedarikçisini, adetini ve fatura fiyatını eksiksiz göstermek mümkün değildir. Bu uygulama belgesiz satın alma ilişkisi veya fiyat üretmez; kaynak ve doğrulama seviyesini açıkça belirtir.
 
-### Güvenli API kurulumu
-
-GitHub → Settings → Secrets and variables → Actions → **New repository secret**
-
-- Name: `COMTRADE_API_KEY`
-- Value: UN Comtrade abonelik API anahtarı
-
-Anahtarı kaynak koda, CSV'ye, ekran görüntüsüne ya da herkese açık GitHub issue'suna yazmayın.
-
-### GitHub Pages
-
-Settings → Pages → Source: GitHub Actions.
-
-`https://canermarangoz.github.io/evamech-trade-intelligence/`
-
-## Önemli kısıtlar
-
-- UN Comtrade **şirket bazlı gümrük beyannamesi** sunmaz. Firma bazlı veri uygun lisans veya açık birincil kaynak gerektirir.
-- ImportYeti ve diğer ticari veri platformlarının ücretsiz web önizlemeleri otomatik/veri tabanı düzeyinde yeniden dağıtım hakkı sağlamayabilir. Toplu izinsiz scraping yoktur.
-- Ticari sır, özel fiyat, müşteriye ait fatura, kişisel iletişim verisi bu public depoya yüklenmemelidir. Özel CRM için kimlik doğrulamalı ayrı altyapı gereklidir.
-- `trade.json` ve `bilateral.json` yıllık dönemlerdir; kaynakların gecikmesi nedeniyle günlük yeni istatistik olmayabilir.
-- Seçilmiş HS kodları (820720, 847940, 847720) her ürünün nihai GTİP'i değildir; bazı ürünlerin tarife kodları henüz kontrol bekliyor.
+Kurulum, kullanım, kontrol tarihleri ve riskler için [**KULLANIM_KILAVUZU.md**](KULLANIM_KILAVUZU.md).
