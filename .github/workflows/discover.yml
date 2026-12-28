@@ -2,7 +2,7 @@ name: Discover additional public wire-cable company names
 on:
   workflow_dispatch:
   schedule:
-    - cron: '32 4 * * 3'
+    - cron: '32 4 * * *'
   push:
     branches: [main]
     paths:
