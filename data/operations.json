@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T18:49:03+00:00",
+  "generated_at": "2026-12-28T18:50:42+00:00",
   "generated_date_tr": "2026-12-28",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -9,6 +9,7 @@
     "curated_countries": 37,
     "official_country_aggregates": 389,
     "official_bilateral_aggregates": 1478,
+    "official_monthly_aggregates": 0,
     "open_shipment_previews": 29,
     "named_parties_shipment_previews": 22,
     "public_relation_overviews": 6,
@@ -34,10 +35,19 @@
       "error_count": 0
     },
     {
+      "id": "comtrade_monthly",
+      "record_type": "monthly_country_HS_aggregate",
+      "records": 0,
+      "checked_at": null,
+      "age_days": null,
+      "status": "not_run",
+      "error_count": 0
+    },
+    {
       "id": "company_registry",
       "record_type": "legal_entity_matches_only",
       "records": 2,
-      "checked_at": "2026-12-28T18:48:35.497092+00:00",
+      "checked_at": "2026-12-28T18:49:19.314797+00:00",
       "age_days": 0.0,
       "status": "checked_recently",
       "error_count": 0
@@ -106,27 +116,17 @@
       "sample": []
     },
     "lei": {
-      "count": 451,
-      "sample": [
-        "097900CAKA0000202996",
-        "1AW6P2GG0FOINEBZUQ05",
-        "2138001XOOQHSQXBV902",
-        "213800HEKZT9IPJHDF28",
-        "213800IM2S8IEIW33C31",
-        "213800LZUP2NQ2224D40",
-        "213800MGE3ND6QSHSH83",
-        "213800O1384U5NYRCV60",
-        "213800PM922OOV5OR971",
-        "213800TKCS3W2ROQZF29",
-        "213800WDQS5DRFGDGX11",
-        "25490016NOO3L0H82C93",
-        "2549001ZB7WBUTYT0971",
-        "2549005Z7FRZ8ZBSBY70",
-        "2549006J8DOMITQM1Q58"
-      ]
+      "count": 0,
+      "sample": []
     }
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "severity": "warning",
+      "source_id": "comtrade_monthly",
+      "message": "Bu kaynak için başarılı otomatik kontrol kaydı henüz yok."
+    }
+  ],
   "seen_ids": {
     "curated": [
       "G0001",
