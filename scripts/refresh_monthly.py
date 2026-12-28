@@ -95,8 +95,13 @@ def main():
             saved[k]=row
     successful=[]
     errors=[]
+    # First run and Mondays: backfill all six months. On other days, check
+    # the latest two months only; this stays under the free API quota.
+    initial=not bool(old.get("records"))
+    full=initial or datetime.now(timezone.utc).weekday()==0
+    months_to_query=periods if full else periods[:2]
     for reporter in REPORTERS:
-        for period in periods:
+        for period in months_to_query:
             for flow in ("M","X"):
                 try:
                     rows=fetch(key,reporter,period,flow)
@@ -113,6 +118,7 @@ def main():
     body={"provider":"UN Comtrade","type":"official_monthly_country_aggregate",
           "last_success":datetime.now(timezone.utc).isoformat(timespec="seconds"),
           "periods":periods,"reporters":REPORTERS,"hs_codes":PRODUCTS,
+          "refresh_scope":"six-month-backfill" if full else "latest-two-months",
           "successful_queries":len(successful),"query_errors":errors,
           "records":sorted(saved.values(),key=lambda x:(x["period"],x["reporter"],x["hs"],x["flow"])),
           "notice":"Only country HS monthly aggregates. Some country-months are not yet published. No company names or invoice prices."}
