@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T18:45:15+00:00",
+  "generated_at": "2026-12-28T18:48:22+00:00",
   "generated_date_tr": "2026-12-28",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -73,9 +73,9 @@
       "id": "wikimedia_research",
       "record_type": "UNVERIFIED_RESEARCH_NAMES",
       "records": 41,
-      "checked_at": "2026-12-23T12:38:03.924685+00:00",
-      "age_days": 5.3,
-      "status": "needs_check",
+      "checked_at": "2026-12-28T18:48:13.021444+00:00",
+      "age_days": 0.0,
+      "status": "checked_recently",
       "error_count": null
     },
     {
@@ -111,11 +111,6 @@
     }
   },
   "alerts": [
-    {
-      "severity": "warning",
-      "source_id": "wikimedia_research",
-      "message": "Kaynak kontrol tarihi eski; veriler güncel kabul edilmemeli."
-    },
     {
       "severity": "warning",
       "source_id": "lei_research",
