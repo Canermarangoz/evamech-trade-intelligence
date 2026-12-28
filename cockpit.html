@@ -1,0 +1,93 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Günlük Satış Komuta Merkezi | Evamech Trade Intelligence</title>
+<link rel="stylesheet" href="./assets/site.css">
+<style>
+.headline{background:linear-gradient(115deg,#102b4b,#275b90);padding:27px;border-radius:15px;color:white}
+.headline h1{color:white;margin:0 0 8px}.headline p{color:#d3e4f5;margin:0}
+.health{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.statuscard{padding:16px;background:white;border:1px solid #d9e5f1;border-radius:12px}
+.statuscard small{display:block;color:#697a90;margin-bottom:5px}
+.statuscard strong{font-size:23px;display:block}.statuscard em{font-size:12px;font-style:normal;color:#668}
+.due{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+.due-list button{display:block;width:100%;background:#fff;text-align:left;border:0;border-bottom:1px solid #e5eaf2;border-radius:0;padding:13px;color:#213956}
+.due-list button:hover{background:#f5f8fc}
+.due-list small{display:block;font-weight:400;color:#627591;margin-top:4px}
+.mini-badge{display:inline-block;border-radius:999px;background:#e8f0fd;color:#2b5f9b;font-size:11px;padding:4px 8px}
+.mini-badge.overdue{background:#ffebeb;color:#a83131}.mini-badge.today{background:#fff2d4;color:#945700}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formgrid label{font-size:12px;font-weight:700;color:#60728b;display:block;margin-bottom:6px}
+.formgrid input,.formgrid select,.formgrid textarea{display:block;width:100%;min-width:0;border:1px solid #c4d1e0;border-radius:8px;padding:10px;font:inherit;color:#152940;background:white}
+.formgrid textarea{min-height:90px;resize:vertical}.wide{grid-column:1/-1}
+table a{word-break:break-word}.alert{margin:6px 0;padding:9px 12px;border-left:3px solid #b98a32;background:#fffaf0;border-radius:5px;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:870px){.health{grid-template-columns:repeat(2,1fr)}.due{grid-template-columns:1fr}}
+@media(max-width:590px){.health,.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}}
+</style></head><body>
+<header><div class="head"><div class="brand">EVAMECH<small>DAILY SALES INTELLIGENCE · OPERATIONS</small></div><a href="./global.html" style="color:#e1eefe">Küresel müşteri arama</a></div></header>
+<nav id="global-nav"></nav>
+<main><div class="headline"><h1>Günlük Satış Komuta Merkezi</h1>
+<p>Kaynak kontrolü, yeni müşteri adayları, satış fırsatları, müşteri temasları ve terminli aksiyonlar — tek ekranda.</p></div>
+<div id="status" class="notice">Günlük veri durumu yükleniyor…</div>
+<div class="health">
+<div class="statuscard"><small>Kaynaklı üretici adayları</small><strong id="leadCount">—</strong><em>Özel müşteriler hariç</em></div>
+<div class="statuscard"><small>Resmî ülke–ortak kayıtları</small><strong id="bilatCount">—</strong><em>Ülke toplamları, firma alımları değil</em></div>
+<div class="statuscard"><small>Açık sevkiyat örnekleri</small><strong id="shipCount">—</strong><em>Kapsamlı dünya veri tabanı değil</em></div>
+<div class="statuscard"><small>Son günlük kontrol</small><strong id="checkDate">—</strong><em id="checkDetail">Kaynak durumu</em></div>
+</div>
+<div class="due">
+<section class="panel"><h2>Veri kaynaklarının güncelliği</h2><p class="muted">Otomatik kontrol edilmiş olması yeni ithalat veya ihracat gerçekleştiği anlamına gelmez.</p>
+<div id="healthList"><div class="empty">Kaynaklar okunuyor…</div></div>
+<div id="alertList"></div>
+<div class="actions"><a href="./bilateral.html" class="btn">Ülke / tedarik ülkeleri</a><a href="./shipments.html" class="btn">Kaynaklı sevkiyatlar</a></div>
+</section>
+<section class="panel"><h2>Yeni araştırma fırsatları</h2>
+<p class="muted">Yeni şirket isimleri yalnızca doğrulanmamış araştırma havuzunda olabilir. Üretici veya alıcı oldukları ayrıca kontrol edilmelidir.</p>
+<div id="newLeads" class="muted">Günlük araştırma raporu yükleniyor…</div>
+<div class="actions"><a class="btn primary" href="./global.html">Yeni hedef müşterileri araştır</a><a class="btn" href="./catalog.html">Ürün eşleştirmeleri</a></div>
+</section>
+</div>
+<section class="panel" id="privatePanel">
+<h2>Özel satış ve müşteri takibi <span class="mini-badge">Tarayıcıda şifreli</span></h2>
+<p>Mevcut müşteri ilişkilerinizi, sorumluları, teklifleri ve sonraki aksiyonları GitHub'daki herkese açık dosyalara kaydetmiyoruz.</p>
+<div id="locked">
+<div class="formgrid"><div><label for="password">Şifreli CRM kasa parolası</label><input id="password" type="password" autocomplete="off" placeholder="Kasada kullandığınız parola"></div></div>
+<div class="actions"><button class="primary" id="unlock">Kasayı aç ve günlük işleri göster</button><a class="btn" href="./vault.html">İlk kez kasa oluştur / yedek yükle</a></div>
+<p class="muted">Kasa henüz oluşturulmadıysa önce yukarıdaki bağlantıyla kurun. Parolanız hiçbir sunucuya gönderilmez. Yerel şifreleme, çok kullanıcılı güvenli CRM sunucusunun yerine geçmez.</p>
+</div>
+<div id="unlocked" class="hidden">
+<div class="health" style="margin:10px 0">
+<div class="statuscard"><small>Toplam özel firma</small><strong id="myAccounts">0</strong></div>
+<div class="statuscard"><small>Açık satış aksiyonu</small><strong id="myOpen">0</strong></div>
+<div class="statuscard"><small>Geciken aksiyon</small><strong id="myOverdue">0</strong></div>
+<div class="statuscard"><small>7 gün içindeki işler</small><strong id="myWeek">0</strong></div>
+</div>
+<div class="actions"><button class="primary" id="newTask">+ Satış aksiyonu oluştur</button>
+<label class="btn" for="privateFile">Önceki müşteri portföyümü ekle (JSON)</label>
+<input type="file" id="privateFile" accept=".json,application/json" class="hidden">
+<button id="taskCsv">Aksiyonları CSV indir</button><button id="backup">Şifreli yedek indir</button><button id="lock">Kasayı kilitle</button></div>
+<div class="due"><div>
+<h3 style="margin:20px 0 8px">Öncelikli aksiyonlar</h3>
+<div id="taskList" class="due-list"><p class="muted">Henüz aksiyon yok.</p></div>
+</div><div>
+<div id="taskEditor" class="hidden">
+<h3 id="editTitle" style="margin:19px 0 10px">Yeni aksiyon</h3>
+<form id="taskForm"><div class="formgrid">
+<div><label for="tCompany">Firma *</label><input id="tCompany" list="companyOptions" required placeholder="Firma / potansiyel müşteri adı"><datalist id="companyOptions"></datalist></div>
+<div><label for="tProduct">Evamech ürün/hizmet</label><input id="tProduct" placeholder="Hadde, bow, emülsiyon filtre..."></div>
+<div class="wide"><label for="tAction">Yapılacak iş *</label><input id="tAction" required placeholder="Örn. teknik çizim ve miktarı sor"></div>
+<div><label for="tDue">Son tarih *</label><input type="date" id="tDue" required></div>
+<div><label for="tPriority">Öncelik</label><select id="tPriority"><option>Yüksek</option><option selected>Normal</option><option>Düşük</option></select></div>
+<div><label for="tStage">Satış aşaması</label><select id="tStage"><option>İlk araştırma</option><option>İlk temas</option><option>RFQ / teknik bilgi</option><option>Teklif</option><option>Numune / Test</option><option>Görüşme / Pazarlık</option><option>Sipariş / Takip</option></select></div>
+<div><label for="tStatus">İş durumu</label><select id="tStatus"><option>Açık</option><option>Beklemede</option><option>Tamamlandı</option></select></div>
+<div><label for="tOwner">Sorumlu</label><input id="tOwner" placeholder="Sorumlu kişi"></div>
+<div><label for="tValue">Fırsat bedeli (opsiyonel)</label><input id="tValue" placeholder="Örn. 2500 EUR"></div>
+<div class="wide"><label for="tNotes">Notlar, görüşme sonucu ve sonraki adım</label><textarea id="tNotes"></textarea></div>
+</div><div class="actions"><button class="primary" type="submit">Şifreli olarak kaydet</button><button type="button" id="cancelTask">Vazgeç</button><button type="button" id="deleteTask" class="hidden">Kaydı sil</button></div></form>
+</div>
+<div id="taskHint" class="notice">Bir aksiyonu seçerek düzenleyebilir veya yeni satış aksiyonu oluşturabilirsiniz.</div>
+</div></div></div>
+</section>
+<section class="panel"><h2>Günlük kullanım yöntemi</h2><p>Önce kaynak durumunu ve yeni firma adaylarını kontrol edin; ardından <a href="./global.html">Küresel Müşteri Bulma</a> ekranında ilgili üreticiyi açıp <b>Satış aksiyonuna ekle</b> seçin. Firma dosyasını şifreli kasanıza alıp teklif, numune, görüşme ve takip adımlarını yönetin.</p><p class="muted">Gerçek firma bazlı satın alma fiyatı, adet ve tedarikçi bağlantıları yalnızca açıklanan belge veya doğrulanabilir sevkiyat kaydı olduğunda gösterilir. Kaynakta yoksa “bilinmiyor” durumunda kalır.</p></section>
+</main>
+<div class="footer">EVAMECH Trade Intelligence · Resmî ticaret istatistikleri, açık şirket araştırması ve cihazınıza özel şifreli satış kayıtları.</div>
+<script src="./assets/common.js"></script>
+<script src="./assets/cockpit.js"></script></body></html>
