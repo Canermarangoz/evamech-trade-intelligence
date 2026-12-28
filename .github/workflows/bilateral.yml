@@ -2,7 +2,7 @@ name: Refresh bilateral trade statistics
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 4 * * 1'
+    - cron: '17 5 * * *'
   push:
     branches: [main]
     paths:
