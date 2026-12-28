@@ -1,0 +1,38 @@
+name: Discover potential companies in free GLEIF legal-name index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '29 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lei-discovery.yml'
+permissions:
+  contents: write
+concurrency:
+  group: evamech-lei-discovery
+  cancel-in-progress: false
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Search public LEI legal names
+        run: python scripts/discover_lei.py
+      - name: Commit unverified research candidates
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/lei_discovery.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: daily unverified public legal-name leads'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
