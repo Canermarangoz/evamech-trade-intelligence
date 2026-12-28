@@ -92,6 +92,26 @@ def main():
         new={name:[x for x in ids[name] if x not in set(old["seen_ids"].get(name,[]))] for name in ids}
     else:
         new={name:[] for name in ids}  # On first boot do not claim the existing database was added today.
+    named={
+      "curated":{str(x.get("id") or x.get("name")):x for x in markets},
+      "company_profiles":{str(x.get("id") or x.get("name")):x for x in companies},
+      "shipments":{str(x.get("id") or x.get("bill_of_lading")):x for x in docs},
+      "wikimedia":{str(x.get("name")):x for x in wikimedia.get("candidates") or []},
+      "lei":{str(x.get("lei") or x.get("name")):x for x in lei.get("candidates") or []}
+    }
+    def describe(group,record_id):
+        row=named.get(group,{}).get(record_id,{})
+        display=row.get("name") or row.get("product_description") or record_id
+        return {"name":str(display),"id":record_id,"country":row.get("country"),
+                "source_url":row.get("source_url")}
+    report_new={k:{"count":len(values),
+                   "sample":[describe(k,x) for x in values[:20]]} for k,values in new.items()}
+    old_history=[x for x in old.get("change_history",[]) if isinstance(x,dict)]
+    recent=[x for x in old_history if (today>=str(x.get("date","")) and (datetime.fromisoformat(today).date()-datetime.fromisoformat(str(x.get("date",today))).date()).days<=30)]
+    additions=[{"date":today,"group":group,"count":len(values),
+                "sample":[describe(group,x) for x in values[:30]]}
+               for group,values in new.items() if values]
+    history=(recent+additions)[-150:]
     alerts=[]
     for item in sources:
         if item["status"]=="needs_check":
@@ -118,7 +138,8 @@ def main():
         "unverified_research_names":len(wikimedia.get("candidates") or [])+len(lei.get("candidates") or []),
       },
       "sources":sources,
-      "new_since_previous_snapshot":{k:dict(count=len(v),sample=v[:15]) for k,v in new.items()},
+      "new_since_previous_snapshot":report_new,
+      "change_history":history,
       "alerts":alerts,
       "seen_ids":ids,
       "limitations":[
