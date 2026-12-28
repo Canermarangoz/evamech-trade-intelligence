@@ -1,5 +1,14 @@
 name: Daily sales intelligence source status
 on:
+  workflow_run:
+    workflows:
+      - 'Refresh official UN Comtrade yearly statistics'
+      - 'Refresh bilateral trade statistics'
+      - 'Refresh official monthly HS trade intelligence'
+      - 'Verify company identities (GLEIF)'
+      - 'Discover additional public wire-cable company names'
+      - 'Discover potential companies in free GLEIF legal-name index'
+    types: [completed]
   workflow_dispatch:
   schedule:
     - cron: '13 7 * * *'
