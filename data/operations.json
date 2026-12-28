@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T18:50:42+00:00",
+  "generated_at": "2026-12-28T18:53:26+00:00",
   "generated_date_tr": "2026-12-28",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -120,6 +120,196 @@
       "sample": []
     }
   },
+  "change_history": [
+    {
+      "date": "2026-12-28",
+      "group": "lei",
+      "count": 451,
+      "sample": [
+        {
+          "name": "Cable Connect s.r.o.",
+          "id": "097900CAKA0000202996",
+          "country": "SK",
+          "source_url": "https://search.gleif.org/#/record/097900CAKA0000202996"
+        },
+        {
+          "name": "VODAFONE KABEL DEUTSCHLAND GMBH",
+          "id": "1AW6P2GG0FOINEBZUQ05",
+          "country": "Almanya",
+          "source_url": "https://search.gleif.org/#/record/1AW6P2GG0FOINEBZUQ05"
+        },
+        {
+          "name": "GULF CABLES SARL",
+          "id": "2138001XOOQHSQXBV902",
+          "country": "LU",
+          "source_url": "https://search.gleif.org/#/record/2138001XOOQHSQXBV902"
+        },
+        {
+          "name": "AEI CABLES LIMITED",
+          "id": "213800HEKZT9IPJHDF28",
+          "country": "Birleşik Krallık",
+          "source_url": "https://search.gleif.org/#/record/213800HEKZT9IPJHDF28"
+        },
+        {
+          "name": "MONDINI CAVI S.P.A.",
+          "id": "213800IM2S8IEIW33C31",
+          "country": "İtalya",
+          "source_url": "https://search.gleif.org/#/record/213800IM2S8IEIW33C31"
+        },
+        {
+          "name": "WIRE OAST LIMITED",
+          "id": "213800LZUP2NQ2224D40",
+          "country": "IM",
+          "source_url": "https://search.gleif.org/#/record/213800LZUP2NQ2224D40"
+        },
+        {
+          "name": "MIDAL KABLO SANAYI VE TICARET ANONIM ŞIRKETI",
+          "id": "213800MGE3ND6QSHSH83",
+          "country": "Türkiye",
+          "source_url": "https://search.gleif.org/#/record/213800MGE3ND6QSHSH83"
+        },
+        {
+          "name": "THE SOCIETY OF RETREAT CONDUCTORS",
+          "id": "213800O1384U5NYRCV60",
+          "country": "Birleşik Krallık",
+          "source_url": "https://search.gleif.org/#/record/213800O1384U5NYRCV60"
+        },
+        {
+          "name": "ORMISTON WIRE LIMITED",
+          "id": "213800PM922OOV5OR971",
+          "country": "Birleşik Krallık",
+          "source_url": "https://search.gleif.org/#/record/213800PM922OOV5OR971"
+        },
+        {
+          "name": "CABLE LIMITED",
+          "id": "213800TKCS3W2ROQZF29",
+          "country": "GG",
+          "source_url": "https://search.gleif.org/#/record/213800TKCS3W2ROQZF29"
+        },
+        {
+          "name": "FONDO PENSIONE COMPLEMENTARE A CAPITALIZZAZIONE PER I LAVORATORI DELL'INDUSTRIA DELLA GOMMA, CAVI ELETTRICI ED AFFINI E DELLE MATERIE PLASTICHE IN FORMA ABBREVIATA FONDO GOMMA PLASTICA",
+          "id": "213800WDQS5DRFGDGX11",
+          "country": "İtalya",
+          "source_url": "https://search.gleif.org/#/record/213800WDQS5DRFGDGX11"
+        },
+        {
+          "name": "KATHIYAWAD WIRES & CABLES",
+          "id": "25490016NOO3L0H82C93",
+          "country": "Hindistan",
+          "source_url": "https://search.gleif.org/#/record/25490016NOO3L0H82C93"
+        },
+        {
+          "name": "WIRE NETWORK, INC.",
+          "id": "2549001ZB7WBUTYT0971",
+          "country": "ABD",
+          "source_url": "https://search.gleif.org/#/record/2549001ZB7WBUTYT0971"
+        },
+        {
+          "name": "BELGIUM CABLE PARK",
+          "id": "2549005Z7FRZ8ZBSBY70",
+          "country": "Belçika",
+          "source_url": "https://search.gleif.org/#/record/2549005Z7FRZ8ZBSBY70"
+        },
+        {
+          "name": "NORTHERN ONTARIO WIRES INC.",
+          "id": "2549006J8DOMITQM1Q58",
+          "country": "Kanada",
+          "source_url": "https://search.gleif.org/#/record/2549006J8DOMITQM1Q58"
+        },
+        {
+          "name": "WIRE 3 LLC",
+          "id": "254900A7GWVCRD0J8N86",
+          "country": "ABD",
+          "source_url": "https://search.gleif.org/#/record/254900A7GWVCRD0J8N86"
+        },
+        {
+          "name": "Oceans & Cables Limited",
+          "id": "254900BO5R4H8RVLJ958",
+          "country": "MT",
+          "source_url": "https://search.gleif.org/#/record/254900BO5R4H8RVLJ958"
+        },
+        {
+          "name": "Avaroa Cables Limited",
+          "id": "254900CCT88JRK4GID43",
+          "country": "CK",
+          "source_url": "https://search.gleif.org/#/record/254900CCT88JRK4GID43"
+        },
+        {
+          "name": "CABLES PTI CABLES INC.",
+          "id": "254900CXPS9DDY8LWQ53",
+          "country": "Kanada",
+          "source_url": "https://search.gleif.org/#/record/254900CXPS9DDY8LWQ53"
+        },
+        {
+          "name": "Giza Cables Company",
+          "id": "254900D70B33FFIEWE41",
+          "country": "Mısır",
+          "source_url": "https://search.gleif.org/#/record/254900D70B33FFIEWE41"
+        },
+        {
+          "name": "LAKE COPPER CONDUCTORS LLC",
+          "id": "254900IHM03URFTIE267",
+          "country": "ABD",
+          "source_url": "https://search.gleif.org/#/record/254900IHM03URFTIE267"
+        },
+        {
+          "name": "KRITIKA WIRES LIMITED",
+          "id": "254900NPC959UFM24J08",
+          "country": "Hindistan",
+          "source_url": "https://search.gleif.org/#/record/254900NPC959UFM24J08"
+        },
+        {
+          "name": "CAVI HOLDING AS",
+          "id": "254900OFSOKBG0CV8H74",
+          "country": "Norveç",
+          "source_url": "https://search.gleif.org/#/record/254900OFSOKBG0CV8H74"
+        },
+        {
+          "name": "CROSS ET CABLE",
+          "id": "254900TRQUQ87ZBOFK92",
+          "country": "Belçika",
+          "source_url": "https://search.gleif.org/#/record/254900TRQUQ87ZBOFK92"
+        },
+        {
+          "name": "Kablo Vrchlabí s.r.o.",
+          "id": "3157002CD0KO0TBU3W58",
+          "country": "CZ",
+          "source_url": "https://search.gleif.org/#/record/3157002CD0KO0TBU3W58"
+        },
+        {
+          "name": "Levare Cable, s.r.o.",
+          "id": "315700DVUS2T59GEB865",
+          "country": "SK",
+          "source_url": "https://search.gleif.org/#/record/315700DVUS2T59GEB865"
+        },
+        {
+          "name": "X-Kabel, s.r.o.",
+          "id": "315700EEPS7FXZV5OQ82",
+          "country": "CZ",
+          "source_url": "https://search.gleif.org/#/record/315700EEPS7FXZV5OQ82"
+        },
+        {
+          "name": "Heneken Conductors, s.r.o.",
+          "id": "315700TURDXCVPD1OY02",
+          "country": "SK",
+          "source_url": "https://search.gleif.org/#/record/315700TURDXCVPD1OY02"
+        },
+        {
+          "name": "MOHAN CABLE HOUSE",
+          "id": "3358000THYAF2PQBCP98",
+          "country": "Hindistan",
+          "source_url": "https://search.gleif.org/#/record/3358000THYAF2PQBCP98"
+        },
+        {
+          "name": "DOGHAT CONDUCTORS INDIA",
+          "id": "3358001ETL74W56WTB73",
+          "country": "Hindistan",
+          "source_url": "https://search.gleif.org/#/record/3358001ETL74W56WTB73"
+        }
+      ],
+      "note": "Initial research-index import. These are NOT newly established companies or verified manufacturers."
+    }
+  ],
   "alerts": [
     {
       "severity": "warning",
