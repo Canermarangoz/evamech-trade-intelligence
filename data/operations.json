@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "generated_at": null,
+  "generated_date_tr": null,
+  "counts": {},
+  "sources": [],
+  "alerts": [
+    {
+      "severity": "information",
+      "message": "İlk günlük rapor GitHub Actions ile oluşturulacak."
+    }
+  ],
+  "new_since_previous_snapshot": {},
+  "seen_ids": {},
+  "limitations": [
+    "Country trade statistics are not company-specific purchases."
+  ]
+}
