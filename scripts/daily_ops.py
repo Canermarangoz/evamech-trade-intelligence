@@ -112,6 +112,13 @@ def main():
                 "sample":[describe(group,x) for x in values[:30]]}
                for group,values in new.items() if values]
     history=(recent+additions)[-150:]
+    # Preserve the first newly imported legal-name research batch in the
+    # history even if the dashboard format was upgraded after its first run.
+    lei_stamp=str(lei.get("checked_at") or "")[:10]
+    if not history and lei_stamp==today and ids.get("lei"):
+        history=[{"date":today,"group":"lei","count":len(ids["lei"]),
+                  "sample":[describe("lei",x) for x in ids["lei"][:30]],
+                  "note":"Initial research-index import. These are NOT newly established companies or verified manufacturers."}]
     alerts=[]
     for item in sources:
         if item["status"]=="needs_check":
