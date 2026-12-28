@@ -1,0 +1,65 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aylık Resmî Ticaret Takibi | Evamech</title><link rel="stylesheet" href="./assets/site.css">
+<style>.chart-row{display:grid;grid-template-columns:95px 1fr 135px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #e9eef5}.chart-bar{height:17px;background:#dfe9f6;border-radius:6px;overflow:hidden}.chart-fill{height:100%;background:#3b74b7;border-radius:6px}.statline{display:flex;align-items:center;gap:10px}
+@media(max-width:600px){.chart-row{grid-template-columns:70px 1fr 90px;gap:5px}.chart-row>span{font-size:11px}}</style></head><body>
+<header><div class="head"><div class="brand">EVAMECH<small>MONTHLY TRADE INTELLIGENCE</small></div><a href="./cockpit.html" style="color:#e6f0ff">Günlük Satış Komuta Merkezi</a></div></header>
+<nav id="global-nav"></nav>
+<main><h1>Aylık ithalat–ihracat hareketleri</h1><p class="subtitle">UN Comtrade resmî verilerini son altı raporlama ayı için ülke ve HS kodu bazında izleyin. Yeni ay verisi yayımlandıkça otomatik sorgulanır.</p>
+<div class="notice warn"><b>Veri kapsamı:</b> Bu ülke/ürün bazında aylık toplamdır. Firma ismi, tedarikçisi veya gerçek fatura birim fiyatı içermez. Bir ülkede ay henüz yayımlanmamışsa bunu sıfır ticaret olarak değerlendirmeyin.</div>
+<div id="status" class="notice">Resmî veri dosyası yükleniyor…</div>
+<section class="panel"><h2>Aylık pazar araştırması</h2><div class="filters">
+<div class="field"><label for="country">Raporlayan ülke</label><select id="country"></select></div>
+<div class="field"><label for="hs">HS6 / ürün grubu</label><select id="hs"></select></div>
+<div class="field"><label for="flow">Ticaret yönü</label><select id="flow"><option value="M">İthalat</option><option value="X">İhracat</option></select></div>
+<div class="field"><label for="metric">Gösterilen ölçü</label><select id="metric"><option value="value_usd">Toplam USD değer</option><option value="net_weight_kg">Net kg (varsa)</option><option value="average_usd_kg">Hesaplanan USD/kg (fatura fiyatı değil)</option></select></div>
+</div><div class="actions"><button class="primary" id="export">Filtrelenmiş aylık verileri CSV indir</button><button id="reload">Veriyi yeniden kontrol et</button></div></section>
+<div class="cards" style="margin-top:17px">
+<div class="kpi"><label>Seçili yayımlanmış ay sayısı</label><strong id="months">—</strong></div>
+<div class="kpi"><label>Seçili aylarda toplam USD</label><strong id="total">—</strong></div>
+<div class="kpi"><label>Son veri dönemi</label><strong id="latest">—</strong></div>
+</div>
+<section class="panel"><h2>Ay bazında yayımlanan değerler</h2><div id="chart"><p class="muted">Veriler yükleniyor…</p></div></section>
+<section class="panel"><h2>Resmî aylık kayıtlar</h2><div class="tablewrap"><table><thead><tr><th>Ay</th><th>Ülke</th><th>HS</th><th>İthalat / ihracat</th><th>USD toplam</th><th>Net kg</th><th>USD/kg*</th><th>Kaynak</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="panel"><h2>Veri yorumlama</h2><p>Aylık raporların açıklanması gecikebilir. Son altı ayda farklı ülkelerin farklı ayları yayımlanmış olabilir; eksik veri aylarını birbirleriyle karşılaştırırken dikkatli olun. <b>USD/kg</b> toplam beyan edilen ticaret değerinin net ağırlığa bölünmesidir; ürünler farklı kalite ve tiplerden oluşabileceği için tedarikçi fiyatı yerine kullanılamaz.</p><a href="./global.html" class="btn">Bu pazardaki üretici adaylarını araştır</a></section>
+</main><div class="footer">UN Comtrade aylık resmî HS6 toplamları · EVAMECH Trade Intelligence</div>
+<script src="./assets/common.js"></script>
+<script>
+'use strict';
+const {$,h,n,usd,json,selectOptions,csv,status}=TI;
+let data=null,view=[];
+function render(){
+ if(!data)return;
+ const country=$('country').value,hs=$('hs').value,flow=$('flow').value,metric=$('metric').value;
+ const all=(data.records||[]).filter(r=>r.reporter===country&&r.hs===hs&&r.flow===flow).sort((a,b)=>a.period.localeCompare(b.period));
+ view=all;
+ const days=(data.periods||[]).slice().reverse();
+ const vals=new Map(all.map(r=>[r.period,r]));
+ $('months').textContent=n(all.length);
+ $('total').textContent=all.length?usd(all.reduce((s,x)=>s+x.value_usd,0)):'—';
+ $('latest').textContent=all.length?all[all.length-1].period.slice(0,4)+'-'+all[all.length-1].period.slice(4):'Veri yok';
+ const max=Math.max(1,...all.map(r=>typeof r[metric]==='number'?r[metric]:0));
+ $('chart').innerHTML=days.length?days.map(p=>{
+ const r=vals.get(p),value=r&&typeof r[metric]==='number'?r[metric]:null;
+ const display=value===null?'Henüz yayımlanmadı':metric==='value_usd'?usd(value):metric==='average_usd_kg'?'$'+n(value):n(value)+' kg';
+ const fraction=value===null?0:Math.round(100*value/max);
+ return '<div class="chart-row"><span>'+h(p.slice(0,4)+'-'+p.slice(4))+'</span><div class="chart-bar"><div class="chart-fill" style="width:'+fraction+'%"></div></div><span style="font-size:12px;text-align:right">'+h(display)+'</span></div>';
+ }).join(''):'<div class="empty">Henüz aylık veriler indirilmedi.</div>';
+ $('rows').innerHTML=all.length?all.slice().reverse().map(r=>'<tr><td>'+h(r.period.slice(0,4)+'-'+r.period.slice(4))+'</td><td>'+h(r.country)+'</td><td>'+h(r.hs)+'</td><td>'+(r.flow==='M'?'İthalat':'İhracat')+'</td><td>'+usd(r.value_usd)+'</td><td>'+n(r.net_weight_kg)+'</td><td>'+ (typeof r.average_usd_kg==='number'?'$'+n(r.average_usd_kg):'—')+'</td><td><a target="_blank" rel="noopener noreferrer" href="'+h(r.source_url)+'">UN Comtrade</a></td></tr>').join(''):'<tr><td colspan="8" class="empty">Bu ülke ve ürün için yayımlanmış kayıt bulunmuyor; sıfır ticaret sonucu çıkarılmaz.</td></tr>';
+}
+async function load(){
+ try{const d=await json('./data/monthly.json');if(d.type!=='official_monthly_country_aggregate')throw Error('Veri biçimi geçersiz');data=d;
+ selectOptions('country',Object.entries(d.reporters||{}).map(([k,v])=>[k,v]));
+ selectOptions('hs',(d.hs_codes||[]).map(x=>[x,'HS '+x]));
+ const count=(d.records||[]).length;
+ status(count?count+' resmî aylık ülke toplamı · Son başarılı API sorgusu: '+TI.date(d.last_success)+' · Hatalı alt sorgu: '+(d.query_errors||[]).length:'İlk aylık API senkronizasyonu henüz tamamlanmadı; veri dosyası boş.',count?'good':'warn');
+ render();
+ }catch(e){status('Aylık veri yüklenemedi: '+e.message,'error');}
+}
+for(const id of ['country','hs','flow','metric'])$(id).addEventListener('change',render);
+$('reload').addEventListener('click',load);
+$('export').addEventListener('click',()=>csv('evamech-aylik-pazar-'+new Date().toISOString().slice(0,10)+'.csv',
+ ['Ay','Ülke','HS6','Yön','USD toplam','Net kg','Hesaplanan USD/kg (fatura fiyatı değil)','Kaynak'],
+ view.map(r=>[r.period,r.country,r.hs,r.flow,r.value_usd,r.net_weight_kg,r.average_usd_kg,r.source_url])));
+load();
+</script>
+</body></html>
