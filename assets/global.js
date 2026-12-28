@@ -145,7 +145,15 @@ function dossier(c){
  (vals.length?vals.map(code=>{const f=FAMILY.find(x=>x[0]===code);return '<tr><td><b>'+h(f?.[1]||code)+'</b></td><td>'+h(DETAILS_HINT[code]||'Teknik uygunluk incelenmeli.')+'</td></tr>';}).join(''):'<tr><td colspan="2">Üretim prosesinin doğrulanması gerekiyor; henüz ürün önerisi yok.</td></tr>')+'</tbody></table></div>';
  out+='<h3 style="margin:22px 0 8px">Alıcı / satıcı ve işlem kanıtları</h3>';
  out+='<p class="muted">Kaynaklı ithalatçı olarak '+received.length+' kayıt, kaynaklı gönderici olarak '+sent.length+' kayıt bulunuyor. Bu sayı tam ithalat geçmişi değildir.</p>';
- if(related.length)out+='<div class="tablewrap"><table><thead><tr><th>Tarih</th><th>İşlem yönü</th><th>Ürün</th><th>Karşı firma / kaynak</th></tr></thead><tbody>'+related.slice(0,12).map(x=>'<tr><td>'+h(x.arrival_date)+'</td><td>'+h(sameName(x.importer,c.name)?'Alıcı':'Gönderici')+'</td><td>'+h(x.product_description)+'</td><td>'+h(sameName(x.importer,c.name)?x.supplier:x.importer)+' '+(safeUrl(x.source_url)?'<a target="_blank" rel="noopener" href="'+h(x.source_url)+'">Kaynak</a>':'')+'</td></tr>').join('')+'</tbody></table></div>';
+ if(related.length)out+='<div class="tablewrap"><table><thead><tr><th>Tarih / belge</th><th>İşlem yönü</th><th>Ürün ve malzeme</th><th>Karşı firma</th><th>Miktar / ağırlık</th><th>Açıklanan değer</th><th>Kaynak</th></tr></thead><tbody>'+related.slice(0,20).map(x=>
+ '<tr><td>'+h(x.arrival_date)+'<small>'+h(x.bill_of_lading||'Belge numarası açıklanmıyor')+'</small></td>'+
+ '<td>'+h(sameName(x.importer,c.name)?'Alıcı / ithalatçı':'Gönderici / ihracatçı')+'</td>'+
+ '<td>'+h(x.product_description)+'<small>'+h(x.hs_code?'HS '+x.hs_code:'HS açıklanmıyor')+'</small></td>'+
+ '<td>'+h(sameName(x.importer,c.name)?(x.supplier||'Açıklanmıyor'):(x.importer||'Açıklanmıyor'))+'</td>'+
+ '<td>'+h(x.quantity_text||'—')+(typeof x.gross_weight_kg==='number'?'<small>Brüt '+n(x.gross_weight_kg)+' kg</small>':'')+'</td>'+
+ '<td>'+(typeof x.trade_value_usd==='number'?usd(x.trade_value_usd)+'<small>Önizleme toplamı; fatura fiyatı değil</small>':'<span class="tag warn">Fiyat açıklanmıyor</span>')+'</td>'+
+ '<td>'+(safeUrl(x.source_url)?'<a target="_blank" rel="noopener noreferrer" href="'+h(x.source_url)+'">Belge kaynağı</a>':'—')+'</td></tr>'
+ ).join('')+'</tbody></table></div>';
  else out+='<div class="notice warn">Bu firmaya ait doğrulanmış alıcı/satıcı adı taşıyan açık sevkiyat kaydı henüz veri tabanımızda bulunamadı. Fiyat ve tedarikçi uydurulmuyor.</div>';
  if(tradeLinks.length)out+='<h3 style="margin:17px 0 8px">Açık ticaret profillerinde adı geçen firmalar</h3><div class="tablewrap"><table><tbody>'+tradeLinks.map(l=>'<tr><td>'+h(l.other_company)+'</td><td>'+h(l.role)+'</td><td><a target="_blank" rel="noopener" href="'+h(l.source_url)+'">Kaynak</a></td></tr>').join('')+'</tbody></table></div><p class="muted">Bunlar tekil sevkiyat veya fatura kanıtı değildir.</p>';
  out+='<h3 style="margin:22px 0 7px">Firma özelinde açık kaynak araştırması</h3><div class="dossier-line">'+
