@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/daily-ops.yml'
+      - 'scripts/daily_ops.py'
       - 'data/monthly.json'
       - 'data/lei_discovery.json'
       - 'data/trade.json'
