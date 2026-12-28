@@ -52,7 +52,7 @@ def main():
     DATA.mkdir(exist_ok=True)
     now=datetime.now(timezone.utc)
     today=now.astimezone(TR).date().isoformat()
-    trade=read("trade.json");bilateral=read("bilateral.json");reg=read("registry.json")
+    trade=read("trade.json");bilateral=read("bilateral.json");reg=read("registry.json");monthly=read("monthly.json")
     company=read("companies.json");market=read("global_leads.json")
     shipments=read("shipments.json");relations=read("relations.json")
     wikimedia=read("discovery_queue.json");lei=read("lei_discovery.json")
@@ -66,6 +66,8 @@ def main():
            max_days=8,kind="annual_country_HS_aggregate",errors=trade.get("query_errors")),
        source("comtrade_partners",bilateral,bilateral.get("last_success"),len(bilateral.get("records") or []),
            max_days=9,kind="annual_country_partner_HS_aggregate",errors=len(bilateral.get("errors") or [])),
+       source("comtrade_monthly",monthly,monthly.get("last_success"),len(monthly.get("records") or []),
+           max_days=3,kind="monthly_country_HS_aggregate",errors=len(monthly.get("query_errors") or [])),
        source("company_registry",reg,reg.get("checked_at"),len(reg.get("records") or []),
            max_days=9,kind="legal_entity_matches_only",errors=len(reg.get("failed_searches") or [])),
        source("sector_directory",market,market.get("refreshed_at"),len(markets),
@@ -109,6 +111,7 @@ def main():
         "curated_countries":len({x.get("country") for x in markets if x.get("country")}),
         "official_country_aggregates":len(trade.get("records") or []),
         "official_bilateral_aggregates":len(bilateral.get("records") or []),
+        "official_monthly_aggregates":len(monthly.get("records") or []),
         "open_shipment_previews":len(docs),
         "named_parties_shipment_previews":len(confirmed_docs),
         "public_relation_overviews":len(relations.get("links") or []),
