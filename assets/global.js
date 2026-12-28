@@ -134,7 +134,7 @@ function dossier(c){
  const publicAvailable=!!c.source_url;
  let out='<div class="dossier-line"><span class="score-chip">Teknik uyum '+fit(c)+'/100</span>'+stagePill(c)+'</div>';
  out+='<h2 style="margin:14px 0 6px">'+h(c.name)+'</h2><p class="muted">'+h(c.country)+' · '+h(c.region)+' · '+h(SEG[c.segment]||'Üretim prosesi kontrol edilecek')+'</p>';
- out+='<div class="dossier-line">'+htmlLink(c.website,'Resmî web sitesi')+htmlLink(c.source_url,'Firma kaynağı')+htmlLink(linkSearch(c,'manufacturing plant wire drawing cable production'),'Üretim tesisi ara')+htmlLink(linkSearch(c,'wire drawing dies customs import shipment','importgenius.com'),'Konşimento ara')+'</div>';
+ out+='<div class="dossier-line"><a class="btn primary" href="./cockpit.html?lead='+encodeURIComponent(c.name)+'">Satış aksiyonuna ekle</a>'+htmlLink(c.website,'Resmî web sitesi')+htmlLink(c.source_url,'Firma kaynağı')+htmlLink(linkSearch(c,'manufacturing plant wire drawing cable production'),'Üretim tesisi ara')+htmlLink(linkSearch(c,'wire drawing dies customs import shipment','importgenius.com'),'Konşimento ara')+'</div>';
  out+='<div class="mini-note"><b>Kaynak düzeyi:</b> '+h(c.source_class||'Bilinmiyor')+'. Teknik ürün eşleşmesi üretim türünden türetilmiştir. Satın alma veya tedarikçi kanıtı değildir.</div>';
  if(c.country==='Almanya'){out+='<div class="notice warn"><b>Almanya pazar kısıtı:</b> Voge bow ve DeMa haddeleri için mevcut distribütör/satış bölgesi kısıtları dikkate alınmalı. Bu ekranda bu iki ürün grubu Almanya adayları için filtrelenmiştir; filtre ve diğer uygun ürünler ayrıca değerlendirilir.</div>';}
  if(c.private_record){
