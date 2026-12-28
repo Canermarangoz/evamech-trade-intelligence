@@ -40,6 +40,7 @@ function sourceLabel(key){
  return ({
  comtrade_countries:'UN Comtrade · ülke/HS',
  comtrade_partners:'UN Comtrade · ticaret ortakları',
+ comtrade_monthly:'UN Comtrade · aylık HS pazarı',
  company_registry:'GLEIF · tüzel kişi kontrolü',
  sector_directory:'Üretici kaynak havuzu',
  company_profiles:'Şirket faaliyet profilleri',
