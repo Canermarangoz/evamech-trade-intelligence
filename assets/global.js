@@ -55,7 +55,7 @@ const DETAILS_HINT={
  machinery:'Mevcut kapasite, makine parkı ve yatırım programına göre yeni hat veya yenileme görüşülebilir.',
  guides:'Aşınma ve tel yoluna göre seramik, zirkonya ve tungsten karbür kılavuzlar değerlendirilebilir.'
 };
-let leads=[],publicCompanies=[],shipments=[],relations=[],personal=[],chosen=null,view=[],privateLoaded=false;
+let leads=[],publicCompanies=[],shipments=[],relations=[],personal=[],chosen=null,view=[],privateLoaded=false,routeApplied=false;
 function norm(s){return String(s||'').toLowerCase().replace(/ı/g,'i').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');}
 function sameName(a,b){let x=norm(a),y=norm(b);if(!x||!y)return false;return x===y||(Math.min(x.length,y.length)>=6&&(x.startsWith(y)||y.startsWith(x))&&(Math.min(x.length,y.length)/Math.max(x.length,y.length)>.20));}
 function isSupplier(c){return /tedarikçi|supplier|solution partner/i.test(c.relationship||'')||c.segment==='technical_supplier';}
@@ -187,7 +187,7 @@ function render(){
 }
 function configure(){
  $('totalCompanies').textContent=n(leads.filter(x=>!isSupplier(x)&&!['wikimedia_category_lead','gleif_legal_name_research'].includes(x.source_class)).length);
- $('totalCountries').textContent=n(new Set(leads.filter(x=>!isSupplier(x)&&x.source_class!=='wikimedia_category_lead').map(x=>x.country)).size);
+ $('totalCountries').textContent=n(new Set(leads.filter(x=>!isSupplier(x)&&!['wikimedia_category_lead','gleif_legal_name_research'].includes(x.source_class)).map(x=>x.country)).size);
  selectOptions('region',[['all','Tüm bölgeler'],...[...new Set(leads.map(x=>x.region))].sort().map(x=>[x,x])]);
  selectOptions('country',[['all','Tüm ülkeler'],...[...new Set(leads.map(x=>x.country))].sort().map(x=>[x,x])]);
  selectOptions('segment',[['all','Tüm üretim alanları'],...[...new Set(leads.map(x=>x.segment))].sort().map(x=>[x,SEG[x]||x])]);
@@ -195,6 +195,12 @@ function configure(){
  selectOptions('source',[['all','Tüm kaynaklar'],['association','Sektör birliği'],['manufacturer','Üreticinin resmî sitesi'],['public','Kamuya açık firma profili'],['private','Benim özel listem'],['research','Doğrulanmamış araştırma (Wiki / GLEIF)']]);
  const stages=[...new Set(leads.filter(x=>x.private_record).map(x=>x.relationship).filter(Boolean))].sort();
  selectOptions('relstatus',[['all','Tüm müşteri adayları'],['known','Özel listemde olanlar'],['new','Özel listemde olmayanlar'],['suppliers','Sadece tedarikçiler'],...stages.filter(x=>x!=='Tedarikçi').map(x=>[x,x])]);
+ if(!routeApplied){
+   const params=new URLSearchParams(window.location?.search||'');
+   const q=params.get('q');if(q&&q.length<=160)$('query').value=q;
+   if(params.get('source')==='research')$('source').value='research';
+   routeApplied=true;
+ }
  render();
 }
 async function load(){
