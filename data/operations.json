@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28T18:53:26+00:00",
+  "generated_at": "2026-12-28T18:56:07+00:00",
   "generated_date_tr": "2026-12-28",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -9,7 +9,7 @@
     "curated_countries": 37,
     "official_country_aggregates": 389,
     "official_bilateral_aggregates": 1478,
-    "official_monthly_aggregates": 0,
+    "official_monthly_aggregates": 577,
     "open_shipment_previews": 29,
     "named_parties_shipment_previews": 22,
     "public_relation_overviews": 6,
@@ -37,10 +37,10 @@
     {
       "id": "comtrade_monthly",
       "record_type": "monthly_country_HS_aggregate",
-      "records": 0,
-      "checked_at": null,
-      "age_days": null,
-      "status": "not_run",
+      "records": 577,
+      "checked_at": "2026-12-28T18:54:35+00:00",
+      "age_days": 0.0,
+      "status": "checked_recently",
       "error_count": 0
     },
     {
@@ -92,7 +92,7 @@
       "id": "lei_research",
       "record_type": "UNVERIFIED_LEGAL_NAME_CANDIDATES",
       "records": 451,
-      "checked_at": "2026-12-28T18:48:25+00:00",
+      "checked_at": "2026-12-28T18:53:47+00:00",
       "age_days": 0.0,
       "status": "checked_recently",
       "error_count": null
@@ -310,13 +310,7 @@
       "note": "Initial research-index import. These are NOT newly established companies or verified manufacturers."
     }
   ],
-  "alerts": [
-    {
-      "severity": "warning",
-      "source_id": "comtrade_monthly",
-      "message": "Bu kaynak için başarılı otomatik kontrol kaydı henüz yok."
-    }
-  ],
+  "alerts": [],
   "seen_ids": {
     "curated": [
       "G0001",
