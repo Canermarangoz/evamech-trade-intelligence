@@ -65,15 +65,26 @@ function renderPublic(){
  '</tbody></table></div>':'<p class="muted">İlk günlük veri denetimi henüz yayımlanmadı. Önceki kayıtlar geçerli olabilir; yeni kontrol bekleniyor.</p>';
  $('alertList').innerHTML=(op.alerts||[]).map(a=>'<div class="alert">'+h(sourceLabel(a.source_id||''))+' · '+h(a.message)+'</div>').join('');
  const newly=op.new_since_previous_snapshot||{};
- const groups=[
- ['curated','Kaynaklı üretici listesine yeni eklenenler'],
- ['company_profiles','Yeni kaynaklı firma profilleri'],
- ['shipments','Yeni eklenen açık sevkiyat önizlemeleri'],
- ['wikimedia','Doğrulanmamış sektör araştırma adayları'],
- ['lei','Doğrulanmamış GLEIF isim araştırmaları']];
- const active=groups.filter(([id])=>newly[id]&&newly[id].count>0);
- const info=active.length?active.map(([id,label])=>'<div style="margin:14px 0"><b>'+h(label)+': '+n(newly[id].count)+'</b><small style="display:block;color:#69788c">Önceki günlük veri dosyasına göre yeni; bugün ithalat yapıldığı anlamına gelmez.</small>'+
- ((newly[id].sample||[]).length?'<div class="muted">'+h((newly[id].sample||[]).slice(0,8).map(t=>String(t)).join(' · '))+'</div>':'')+'</div>').join(''):'<div class="notice">Bir önceki rapora göre yeni kayıt tespit edilmedi veya ilk başlangıç raporu oluşturuluyor. Bu durum piyasada yeni faaliyet olmadığı anlamına gelmez.</div>';
+ const labels={
+  curated:'Yeni kaynaklı üretici',
+  company_profiles:'Yeni şirket profili',
+  shipments:'Kaynaklı sevkiyat önizlemesi',
+  wikimedia:'Doğrulanmamış sektör adı',
+  lei:'Doğrulanmamış GLEIF tüzel kişi'
+ };
+ const todayEntries=Object.entries(newly).filter(([k,v])=>v&&v.count>0);
+ const entries=(op.change_history||[]).slice().reverse();
+ const recent=entries.length?entries:todayEntries.map(([group,v])=>({date:op.generated_date_tr,group,count:v.count,sample:v.sample||[]}));
+ const info=recent.length?recent.slice(0,20).map(e=>{
+   const group=e.group,label=labels[group]||group;
+   const sample=(e.sample||[]).slice(0,7);
+   const rows=sample.map(x=>{
+      const name=typeof x==='string'?x:(x.name||x.id||'Firma');
+      const url=group==='shipments'?'./shipments.html':'./global.html?'+(group==='wikimedia'||group==='lei'?'source=research&':'')+'q='+encodeURIComponent(name);
+      return '<a href="'+h(url)+'" style="display:inline-block;margin:4px 7px 4px 0">'+h(name)+'</a>';
+   }).join('');
+   return '<div style="margin:12px 0 16px"><b>'+h(e.date||'')+' · '+h(label)+' ('+n(e.count)+')</b><div class="muted">'+rows+'</div></div>';
+ }).join(''):'<div class="notice">Önceki rapora göre yeni kaynaklı ad tespit edilmedi veya ilk başlangıç raporu oluşturuluyor. Otomatik kontroller çalışsa bile her gün yeni firma veya işlem verisi gelmeyebilir.</div>';
  $('newLeads').innerHTML=info;
 }
 async function loadPublic(){
