@@ -7,6 +7,14 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/daily-ops.yml'
+      - 'data/lei_discovery.json'
+      - 'data/trade.json'
+      - 'data/bilateral.json'
+      - 'data/global_leads.json'
+      - 'data/companies.json'
+      - 'data/shipments.json'
+      - 'data/discovery_queue.json'
+      - 'data/registry.json'
 permissions:
   contents: write
 concurrency:
