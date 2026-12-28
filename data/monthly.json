@@ -1,0 +1,12 @@
+{
+  "provider": "UN Comtrade",
+  "type": "official_monthly_country_aggregate",
+  "last_success": null,
+  "periods": [],
+  "reporters": {},
+  "hs_codes": [],
+  "successful_queries": 0,
+  "query_errors": [],
+  "records": [],
+  "notice": "İlk resmî aylık veri sorgusu henüz çalışmadı. Eksik ay verisi sıfır ticaret anlamına gelmez."
+}
