@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T06:39:31+00:00",
+  "generated_at": "2026-12-29T06:50:11+00:00",
   "generated_date_tr": "2026-12-29",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -92,8 +92,8 @@
       "id": "lei_research",
       "record_type": "UNVERIFIED_LEGAL_NAME_CANDIDATES",
       "records": 451,
-      "checked_at": "2026-12-28T18:53:47+00:00",
-      "age_days": 0.5,
+      "checked_at": "2026-12-29T06:49:58+00:00",
+      "age_days": 0.0,
       "status": "checked_recently",
       "error_count": null
     }
@@ -116,8 +116,21 @@
       "sample": []
     },
     "lei": {
-      "count": 0,
-      "sample": []
+      "count": 2,
+      "sample": [
+        {
+          "name": "INTERNATIONAL POWER CONDUCTORS, INC.",
+          "id": "254900XHOAX1NASEEL60",
+          "country": "ABD",
+          "source_url": "https://search.gleif.org/#/record/254900XHOAX1NASEEL60"
+        },
+        {
+          "name": "NIRMALA CABLE",
+          "id": "648800AGNRAQFYHOC943",
+          "country": "Hindistan",
+          "source_url": "https://search.gleif.org/#/record/648800AGNRAQFYHOC943"
+        }
+      ]
     }
   },
   "change_history": [
@@ -308,6 +321,25 @@
         }
       ],
       "note": "Initial research-index import. These are NOT newly established companies or verified manufacturers."
+    },
+    {
+      "date": "2026-12-29",
+      "group": "lei",
+      "count": 2,
+      "sample": [
+        {
+          "name": "INTERNATIONAL POWER CONDUCTORS, INC.",
+          "id": "254900XHOAX1NASEEL60",
+          "country": "ABD",
+          "source_url": "https://search.gleif.org/#/record/254900XHOAX1NASEEL60"
+        },
+        {
+          "name": "NIRMALA CABLE",
+          "id": "648800AGNRAQFYHOC943",
+          "country": "Hindistan",
+          "source_url": "https://search.gleif.org/#/record/648800AGNRAQFYHOC943"
+        }
+      ]
     }
   ],
   "alerts": [],
@@ -591,7 +623,6 @@
       "213800IM2S8IEIW33C31",
       "213800LZUP2NQ2224D40",
       "213800MGE3ND6QSHSH83",
-      "213800O1384U5NYRCV60",
       "213800PM922OOV5OR971",
       "213800TKCS3W2ROQZF29",
       "213800WDQS5DRFGDGX11",
@@ -608,6 +639,7 @@
       "254900NPC959UFM24J08",
       "254900OFSOKBG0CV8H74",
       "254900TRQUQ87ZBOFK92",
+      "254900XHOAX1NASEEL60",
       "3157002CD0KO0TBU3W58",
       "315700DVUS2T59GEB865",
       "315700EEPS7FXZV5OQ82",
@@ -714,7 +746,6 @@
       "335800RET7ITF9JFVD50",
       "335800RS2X5W4IQIBB54",
       "335800S981ZYE36A5Y66",
-      "335800T775OQ1TL81Y21",
       "335800TLQC14S2X1K838",
       "335800TOJU9JHWNDRJ81",
       "335800TPNE6DTJEQDV27",
@@ -779,6 +810,7 @@
       "558600YXJRKRDXCYNN25",
       "6488001GPXS0613ZC173",
       "6488002ZZ2OVAIZQQS71",
+      "648800AGNRAQFYHOC943",
       "648800EE5E801LF9IK37",
       "648800EXOEQVWAPT8L14",
       "648800J35YLUHP17N904",
