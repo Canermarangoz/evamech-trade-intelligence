@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T06:50:11+00:00",
+  "generated_at": "2026-12-29T06:56:16+00:00",
   "generated_date_tr": "2026-12-29",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -116,21 +116,8 @@
       "sample": []
     },
     "lei": {
-      "count": 2,
-      "sample": [
-        {
-          "name": "INTERNATIONAL POWER CONDUCTORS, INC.",
-          "id": "254900XHOAX1NASEEL60",
-          "country": "ABD",
-          "source_url": "https://search.gleif.org/#/record/254900XHOAX1NASEEL60"
-        },
-        {
-          "name": "NIRMALA CABLE",
-          "id": "648800AGNRAQFYHOC943",
-          "country": "Hindistan",
-          "source_url": "https://search.gleif.org/#/record/648800AGNRAQFYHOC943"
-        }
-      ]
+      "count": 0,
+      "sample": []
     }
   },
   "change_history": [
