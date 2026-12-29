@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29T06:56:16+00:00",
+  "generated_at": "2026-12-29T07:53:59+00:00",
   "generated_date_tr": "2026-12-29",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -48,7 +48,7 @@
       "record_type": "legal_entity_matches_only",
       "records": 2,
       "checked_at": "2026-12-29T06:01:05.100474+00:00",
-      "age_days": 0.0,
+      "age_days": 0.1,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -84,7 +84,7 @@
       "record_type": "UNVERIFIED_RESEARCH_NAMES",
       "records": 41,
       "checked_at": "2026-12-29T06:05:40.490058+00:00",
-      "age_days": 0.0,
+      "age_days": 0.1,
       "status": "checked_recently",
       "error_count": null
     },
