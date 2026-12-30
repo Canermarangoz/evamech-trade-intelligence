@@ -1,7 +1,7 @@
 {
   "provider": "UN Comtrade",
   "type": "official_country_aggregate",
-  "last_success": "2026-12-23T11:48:15+00:00",
+  "last_success": "2026-12-30T06:38:37+00:00",
   "coverage_years": [
     2024,
     2025
