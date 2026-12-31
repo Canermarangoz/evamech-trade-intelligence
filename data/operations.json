@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T06:05:40+00:00",
+  "generated_at": "2026-12-31T06:22:22+00:00",
   "generated_date_tr": "2026-12-31",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -92,8 +92,8 @@
       "id": "lei_research",
       "record_type": "UNVERIFIED_LEGAL_NAME_CANDIDATES",
       "records": 451,
-      "checked_at": "2026-12-30T06:20:04+00:00",
-      "age_days": 1.0,
+      "checked_at": "2026-12-31T06:21:48+00:00",
+      "age_days": 0.0,
       "status": "checked_recently",
       "error_count": null
     }
@@ -116,8 +116,15 @@
       "sample": []
     },
     "lei": {
-      "count": 0,
-      "sample": []
+      "count": 1,
+      "sample": [
+        {
+          "name": "WIRE MASTERS INDIA",
+          "id": "648800A5IA9HNJJUDU39",
+          "country": "Hindistan",
+          "source_url": "https://search.gleif.org/#/record/648800A5IA9HNJJUDU39"
+        }
+      ]
     }
   },
   "change_history": [
@@ -325,6 +332,19 @@
           "id": "648800AGNRAQFYHOC943",
           "country": "Hindistan",
           "source_url": "https://search.gleif.org/#/record/648800AGNRAQFYHOC943"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "group": "lei",
+      "count": 1,
+      "sample": [
+        {
+          "name": "WIRE MASTERS INDIA",
+          "id": "648800A5IA9HNJJUDU39",
+          "country": "Hindistan",
+          "source_url": "https://search.gleif.org/#/record/648800A5IA9HNJJUDU39"
         }
       ]
     }
@@ -651,7 +671,6 @@
       "33580084Z7WMXJLMKT85",
       "3358008N2N43K598MC82",
       "3358008Z6WZPVCURYQ33",
-      "33580092GD79F52RR923",
       "3358009FJK5P8ZLCFN29",
       "3358009R2X3MLNJQ9B10",
       "3358009T21CKJHD5YO49",
@@ -797,6 +816,7 @@
       "558600YXJRKRDXCYNN25",
       "6488001GPXS0613ZC173",
       "6488002ZZ2OVAIZQQS71",
+      "648800A5IA9HNJJUDU39",
       "648800AGNRAQFYHOC943",
       "648800EE5E801LF9IK37",
       "648800EXOEQVWAPT8L14",
