@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T06:22:22+00:00",
+  "generated_at": "2026-12-31T06:39:04+00:00",
   "generated_date_tr": "2026-12-31",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -39,7 +39,7 @@
       "record_type": "monthly_country_HS_aggregate",
       "records": 577,
       "checked_at": "2026-12-30T07:48:27+00:00",
-      "age_days": 0.9,
+      "age_days": 1.0,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -48,7 +48,7 @@
       "record_type": "legal_entity_matches_only",
       "records": 2,
       "checked_at": "2026-12-31T05:15:46.461700+00:00",
-      "age_days": 0.0,
+      "age_days": 0.1,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -84,7 +84,7 @@
       "record_type": "UNVERIFIED_RESEARCH_NAMES",
       "records": 41,
       "checked_at": "2026-12-31T05:25:28.695370+00:00",
-      "age_days": 0.0,
+      "age_days": 0.1,
       "status": "checked_recently",
       "error_count": null
     },
@@ -116,15 +116,8 @@
       "sample": []
     },
     "lei": {
-      "count": 1,
-      "sample": [
-        {
-          "name": "WIRE MASTERS INDIA",
-          "id": "648800A5IA9HNJJUDU39",
-          "country": "Hindistan",
-          "source_url": "https://search.gleif.org/#/record/648800A5IA9HNJJUDU39"
-        }
-      ]
+      "count": 0,
+      "sample": []
     }
   },
   "change_history": [
