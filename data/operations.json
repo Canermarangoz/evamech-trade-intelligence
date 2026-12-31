@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T05:26:00+00:00",
+  "generated_at": "2026-12-31T06:05:40+00:00",
   "generated_date_tr": "2026-12-31",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -21,7 +21,7 @@
       "record_type": "annual_country_HS_aggregate",
       "records": 389,
       "checked_at": "2026-12-30T06:38:37+00:00",
-      "age_days": 0.9,
+      "age_days": 1.0,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -57,7 +57,7 @@
       "record_type": "manually_curated_public_manufacturers",
       "records": 159,
       "checked_at": "2026-12-23T00:00:00+00:00",
-      "age_days": 8.2,
+      "age_days": 8.3,
       "status": "checked_recently",
       "error_count": null
     },
@@ -66,7 +66,7 @@
       "record_type": "manually_reviewed_company_profiles",
       "records": 34,
       "checked_at": "2026-12-23T00:00:00+00:00",
-      "age_days": 8.2,
+      "age_days": 8.3,
       "status": "checked_recently",
       "error_count": null
     },
@@ -75,7 +75,7 @@
       "record_type": "public_partial_shipment_previews",
       "records": 29,
       "checked_at": "2026-12-23T00:00:00+00:00",
-      "age_days": 8.2,
+      "age_days": 8.3,
       "status": "checked_recently",
       "error_count": null
     },
