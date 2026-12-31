@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-31T07:52:35+00:00",
+  "generated_at": "2026-12-31T08:17:26+00:00",
   "generated_date_tr": "2026-12-31",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
