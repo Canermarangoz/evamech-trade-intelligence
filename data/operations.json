@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-02T05:14:02+00:00",
+  "generated_at": "2027-01-02T05:55:04+00:00",
   "generated_date_tr": "2027-01-02",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -21,7 +21,7 @@
       "record_type": "annual_country_HS_aggregate",
       "records": 389,
       "checked_at": "2026-12-30T06:38:37+00:00",
-      "age_days": 2.9,
+      "age_days": 3.0,
       "status": "checked_recently",
       "error_count": 0
     },
