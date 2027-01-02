@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-02T06:20:08+00:00",
+  "generated_at": "2027-01-02T07:35:56+00:00",
   "generated_date_tr": "2027-01-02",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -30,7 +30,7 @@
       "record_type": "annual_country_partner_HS_aggregate",
       "records": 1478,
       "checked_at": "2026-12-28T05:27:09+00:00",
-      "age_days": 5.0,
+      "age_days": 5.1,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -38,8 +38,8 @@
       "id": "comtrade_monthly",
       "record_type": "monthly_country_HS_aggregate",
       "records": 439,
-      "checked_at": "2027-01-01T07:51:26+00:00",
-      "age_days": 0.9,
+      "checked_at": "2027-01-02T07:35:45+00:00",
+      "age_days": 0.0,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -84,7 +84,7 @@
       "record_type": "UNVERIFIED_RESEARCH_NAMES",
       "records": 41,
       "checked_at": "2027-01-02T05:13:51.646346+00:00",
-      "age_days": 0.0,
+      "age_days": 0.1,
       "status": "checked_recently",
       "error_count": null
     },
@@ -93,7 +93,7 @@
       "record_type": "UNVERIFIED_LEGAL_NAME_CANDIDATES",
       "records": 451,
       "checked_at": "2027-01-02T06:09:44+00:00",
-      "age_days": 0.0,
+      "age_days": 0.1,
       "status": "checked_recently",
       "error_count": null
     }
