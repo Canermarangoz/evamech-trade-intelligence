@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T08:17:47+00:00",
-  "generated_date_tr": "2027-01-01",
+  "generated_at": "2027-01-02T05:04:08+00:00",
+  "generated_date_tr": "2027-01-02",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
     "curated_public_firms": 159,
@@ -21,7 +21,7 @@
       "record_type": "annual_country_HS_aggregate",
       "records": 389,
       "checked_at": "2026-12-30T06:38:37+00:00",
-      "age_days": 2.1,
+      "age_days": 2.9,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -30,7 +30,7 @@
       "record_type": "annual_country_partner_HS_aggregate",
       "records": 1478,
       "checked_at": "2026-12-28T05:27:09+00:00",
-      "age_days": 4.1,
+      "age_days": 5.0,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -39,7 +39,7 @@
       "record_type": "monthly_country_HS_aggregate",
       "records": 439,
       "checked_at": "2027-01-01T07:51:26+00:00",
-      "age_days": 0.0,
+      "age_days": 0.9,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -47,8 +47,8 @@
       "id": "company_registry",
       "record_type": "legal_entity_matches_only",
       "records": 2,
-      "checked_at": "2027-01-01T05:17:38.311686+00:00",
-      "age_days": 0.1,
+      "checked_at": "2027-01-02T05:03:55.770742+00:00",
+      "age_days": 0.0,
       "status": "checked_recently",
       "error_count": 0
     },
@@ -57,7 +57,7 @@
       "record_type": "manually_curated_public_manufacturers",
       "records": 159,
       "checked_at": "2026-12-23T00:00:00+00:00",
-      "age_days": 9.3,
+      "age_days": 10.2,
       "status": "checked_recently",
       "error_count": null
     },
@@ -66,7 +66,7 @@
       "record_type": "manually_reviewed_company_profiles",
       "records": 34,
       "checked_at": "2026-12-23T00:00:00+00:00",
-      "age_days": 9.3,
+      "age_days": 10.2,
       "status": "checked_recently",
       "error_count": null
     },
@@ -75,7 +75,7 @@
       "record_type": "public_partial_shipment_previews",
       "records": 29,
       "checked_at": "2026-12-23T00:00:00+00:00",
-      "age_days": 9.3,
+      "age_days": 10.2,
       "status": "checked_recently",
       "error_count": null
     },
@@ -84,7 +84,7 @@
       "record_type": "UNVERIFIED_RESEARCH_NAMES",
       "records": 41,
       "checked_at": "2027-01-01T05:26:05.395837+00:00",
-      "age_days": 0.1,
+      "age_days": 1.0,
       "status": "checked_recently",
       "error_count": null
     },
@@ -93,7 +93,7 @@
       "record_type": "UNVERIFIED_LEGAL_NAME_CANDIDATES",
       "records": 451,
       "checked_at": "2027-01-01T06:22:29+00:00",
-      "age_days": 0.1,
+      "age_days": 0.9,
       "status": "checked_recently",
       "error_count": null
     }
