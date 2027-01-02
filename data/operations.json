@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-02T05:04:08+00:00",
+  "generated_at": "2027-01-02T05:14:02+00:00",
   "generated_date_tr": "2027-01-02",
   "status_definition": "Checked recently means automation successfully queried/saved a snapshot. It does NOT mean new import-export transactions were published today.",
   "counts": {
@@ -83,8 +83,8 @@
       "id": "wikimedia_research",
       "record_type": "UNVERIFIED_RESEARCH_NAMES",
       "records": 41,
-      "checked_at": "2027-01-01T05:26:05.395837+00:00",
-      "age_days": 1.0,
+      "checked_at": "2027-01-02T05:13:51.646346+00:00",
+      "age_days": 0.0,
       "status": "checked_recently",
       "error_count": null
     },
@@ -93,7 +93,7 @@
       "record_type": "UNVERIFIED_LEGAL_NAME_CANDIDATES",
       "records": 451,
       "checked_at": "2027-01-01T06:22:29+00:00",
-      "age_days": 0.9,
+      "age_days": 1.0,
       "status": "checked_recently",
       "error_count": null
     }
